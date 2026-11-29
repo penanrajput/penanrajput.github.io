@@ -297,7 +297,8 @@ export function renderWhyHireMeView(container, data = {}) {
       </div>
 
       <div class="cascade-shell">
-        <div class="cascade-columns-layout" id="why-cascade-layout">
+        <div class="cascade-scroll-wrap" id="why-scroll-wrap">
+          <div class="cascade-columns-layout" id="why-cascade-layout">
           <svg class="cascade-svg-overlay" id="why-cascade-svg">
             <defs>
               <marker id="arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -370,6 +371,7 @@ export function renderWhyHireMeView(container, data = {}) {
           </div>
         </div>
       </div>
+    </div>
 
       <div id="why-detail-container"></div>
     `;
@@ -478,7 +480,7 @@ export function renderWhyHireMeView(container, data = {}) {
 
     if (!layout || !path1 || !path2) return;
 
-    if (window.innerWidth <= 1080 || !isL1Expanded) {
+    if (!isL1Expanded) {
       path1.setAttribute('d', '');
       path2.setAttribute('d', '');
       if (path3) path3.setAttribute('d', '');
@@ -548,6 +550,10 @@ export function renderWhyHireMeView(container, data = {}) {
   }
 
   window.addEventListener('resize', drawWhyConnectorPaths);
+  const scrollWrap = container.querySelector('#why-scroll-wrap');
+  if (scrollWrap) {
+    scrollWrap.addEventListener('scroll', drawWhyConnectorPaths, { passive: true });
+  }
 
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.cascade-node') && !e.target.closest('#cascade-hover-popover')) {
