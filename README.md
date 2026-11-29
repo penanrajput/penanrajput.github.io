@@ -17,5 +17,12 @@ python -m http.server 8000
 ```
 Then open `http://localhost:8000`.
 
-## Deployment
-Push to `main` — `.github/workflows/deploy.yml` automatically deploys the site to GitHub Pages.
+## Architecture & Single Source of Truth
+All content, text, metrics, and bullets live exclusively in `assets/data/*.json`. To update any information, edit only the corresponding JSON file:
+- `assets/data/portfolio.json`: Name, designation, experience pill, summary bio, location, contact, social links, KPIs, education.
+- `assets/data/why_hire_me.json`: Recruiter value proposition cards, badges, and points.
+- `assets/data/experience.json`: Companies, career ladder, client projects, metrics, tech stack, contributions.
+- `assets/data/domains_skills.json`: Backend domains, icons, descriptions, and skill chips.
+- `assets/data/awards.json`: 5 Tech Mahindra honors and awards.
+
+`index.html` serves strictly as the semantic layout skeleton and CSS styling container.

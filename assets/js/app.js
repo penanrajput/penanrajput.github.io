@@ -24,26 +24,35 @@ async function fetchJson(path) {
 
 function renderHero(portfolio) {
   const navAvatar = document.getElementById('nav-avatar');
+  const navBrandName = document.getElementById('nav-brand-name');
   const heroAvatar = document.getElementById('hero-avatar');
   const heroName = document.getElementById('hero-name');
   const heroTitle = document.getElementById('hero-title');
+  const heroExpPill = document.getElementById('hero-exp-pill');
   const heroBio = document.getElementById('hero-bio');
   const getInTouchBtn = document.getElementById('btn-get-in-touch');
   const navTouchBtn = document.getElementById('nav-touch-btn');
   const downloadResumeBtn = document.getElementById('btn-download-resume');
   const navResumeBtn = document.getElementById('nav-resume-btn');
   const socialStrip = document.getElementById('hero-social-strip');
+  const footerTitle = document.getElementById('footer-title');
 
   if (navAvatar && portfolio.avatarUrl) navAvatar.src = portfolio.avatarUrl;
+  if (navBrandName && portfolio.fullName) navBrandName.textContent = portfolio.fullName;
   if (heroAvatar && portfolio.avatarUrl) heroAvatar.src = portfolio.avatarUrl;
-  if (heroName) heroName.textContent = portfolio.fullName;
-  if (heroTitle) heroTitle.textContent = portfolio.designation;
-  if (heroBio) heroBio.textContent = portfolio.profileSummary;
+  if (heroName && portfolio.fullName) heroName.textContent = portfolio.fullName;
+  if (heroTitle && portfolio.designation) heroTitle.textContent = portfolio.designation;
+  if (heroExpPill && portfolio.experiencePill) heroExpPill.textContent = portfolio.experiencePill;
+  if (heroBio && portfolio.profileSummary) heroBio.textContent = portfolio.profileSummary;
 
   if (getInTouchBtn) getInTouchBtn.href = `mailto:${portfolio.email}`;
   if (navTouchBtn) navTouchBtn.href = `mailto:${portfolio.email}`;
   if (downloadResumeBtn) downloadResumeBtn.href = portfolio.resumeUrl;
   if (navResumeBtn) navResumeBtn.href = portfolio.resumeUrl;
+
+  if (footerTitle && portfolio.fullName && portfolio.designation) {
+    footerTitle.innerHTML = `<strong>${esc(portfolio.fullName)}</strong> • ${esc(portfolio.designation)}`;
+  }
 
   if (socialStrip) {
     socialStrip.innerHTML = `
@@ -101,8 +110,9 @@ async function init() {
   const eduSection = document.getElementById('education-section');
 
   try {
-    const [portfolio, experience, domains, awards] = await Promise.all([
+    const [portfolio, whyHireMe, experience, domains, awards] = await Promise.all([
       fetchJson('assets/data/portfolio.json'),
+      fetchJson('assets/data/why_hire_me.json'),
       fetchJson('assets/data/experience.json'),
       fetchJson('assets/data/domains_skills.json'),
       fetchJson('assets/data/awards.json')
@@ -117,7 +127,7 @@ async function init() {
     // 3. Render Top-to-Down Sections:
     // First: Why You Should Hire Me
     if (whyHireMeSection) {
-      renderWhyHireMeView(whyHireMeSection);
+      renderWhyHireMeView(whyHireMeSection, whyHireMe);
     }
 
     // Second: Work Experience & Multi-Client Projects
