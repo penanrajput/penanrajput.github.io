@@ -37,7 +37,7 @@ function renderHero(portfolio) {
   if (navAvatar && portfolio.avatarUrl) navAvatar.src = portfolio.avatarUrl;
   if (heroAvatar && portfolio.avatarUrl) heroAvatar.src = portfolio.avatarUrl;
   if (heroName) heroName.textContent = portfolio.fullName;
-  if (heroTitle) heroTitle.textContent = `${portfolio.designation} • ${portfolio.companyName}`;
+  if (heroTitle) heroTitle.textContent = portfolio.designation;
   if (heroBio) heroBio.textContent = portfolio.profileSummary;
 
   if (getInTouchBtn) getInTouchBtn.href = `mailto:${portfolio.email}`;
