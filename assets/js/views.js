@@ -313,7 +313,10 @@ export function renderWhyHireMeView(container, data = {}) {
     const activeL1 = container.querySelector(`.l1-node[data-id="${activeL1Id}"]`);
     if (!activeL1 || !col1List) return;
 
-    const offsetL1 = activeL1.offsetTop;
+    // Accurate relative offset using getBoundingClientRect (immune to offsetParent)
+    const col1Rect = col1List.getBoundingClientRect();
+    const activeL1Rect = activeL1.getBoundingClientRect();
+    const offsetL1 = Math.max(0, Math.round(activeL1Rect.top - col1Rect.top));
     const cardH1 = activeL1.offsetHeight || 44;
     const arrowCenter1 = Math.max(0, offsetL1 + Math.round(cardH1 / 2) - 8);
 
@@ -326,7 +329,9 @@ export function renderWhyHireMeView(container, data = {}) {
 
     const activeL2 = container.querySelector(`.l2-node[data-id="${activeL2Id}"]`);
     if (activeL2 && col2List) {
-      const offsetL2 = activeL2.offsetTop;
+      const col2Rect = col2List.getBoundingClientRect();
+      const activeL2Rect = activeL2.getBoundingClientRect();
+      const offsetL2 = Math.max(0, Math.round(activeL2Rect.top - col2Rect.top));
       const cardH2 = activeL2.offsetHeight || 44;
       const totalOffsetL3 = offsetL1 + offsetL2;
       const arrowCenter2 = Math.max(0, totalOffsetL3 + Math.round(cardH2 / 2) - 8);
