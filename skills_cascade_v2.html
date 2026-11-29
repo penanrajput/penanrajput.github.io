@@ -901,7 +901,26 @@
        SECTION: Technical Skills (Level 3 Only, Minimal Cards, No Badges, No Popup)
        ========================================================================== */
     function renderSkillsLevel3(container, data = {}) {
-      const groups = data.skills || data.skillsLevel3Groups || [];
+      // Auto-derive skills directly from stages so you ONLY ever edit `stages` in why_hire_me.json!
+      let groups = data.skills;
+      if (!groups || groups.length === 0) {
+        groups = [];
+        (data.stages || []).forEach(stage => {
+          (stage.domains || []).forEach(dm => {
+            if (dm.techs && dm.techs.length > 0) {
+              groups.push({
+                domain: dm.title,
+                icon: dm.icon || '⚡',
+                stage: stage.title,
+                techs: dm.techs.map(tc => ({
+                  title: tc.title,
+                  icon: tc.icon || '⚡'
+                }))
+              });
+            }
+          });
+        });
+      }
 
       const groupsHtml = groups.map(group => {
         const domainTitle = group.domain || group.domainTitle || '';
