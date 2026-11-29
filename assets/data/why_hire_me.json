@@ -5,2217 +5,454 @@
     "title": "I am more than my resume.",
     "subtitle": "I am hardworking — recognized with 5 work awards from Tech Mahindra. When an issue happens in production at odd hours, I don't pass the buck: I dig into the logs, find the root cause, and fix it. That mindset of taking end-to-end ownership is why leadership recognized me with 5 work awards."
   },
-  "whyHireMe": {
-    "title": "Why You Should Hire Me — Cascading Engineering Pipeline",
-    "subtitle": "Click any Stage (Level 1) to cascade open its Domains (Level 2), then click any Domain to open its Technologies (Level 3).",
-    "stages": [
-      {
-        "id": "l1-req",
-        "title": "1. Getting Requirement",
-        "icon": "📋",
-        "badge": "Stage 1",
-        "desc": "Telecom business scope & SLA boundaries",
-        "domains": [
-          {
-            "id": "l2-req-specs",
-            "title": "Domain & Scale Specifications",
-            "icon": "📐",
-            "badge": "Core Domain",
-            "desc": "High-throughput telemetry capacity modeling",
-            "techs": [
-              {
-                "id": "l3-req-telecom",
-                "title": "Telecom Workflows",
-                "icon": "📶",
-                "badge": "Domain",
-                "desc": "BT Group & 3UK network event lifecycles"
-              },
-              {
-                "id": "l3-req-hld",
-                "title": "HLD & 10× Sizing",
-                "icon": "🌐",
-                "badge": "Architecture",
-                "desc": "Stateless capacity planning for 10× spikes"
-              },
-              {
-                "id": "l3-req-sla",
-                "title": "SLA & Alert Boundaries",
-                "icon": "⏱️",
-                "badge": "Reliability",
-                "desc": "Strict p95/p99 latency thresholds & uptimes"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "l1-design",
-        "title": "2. Backend Design",
-        "icon": "🏛️",
-        "badge": "Stage 2",
-        "desc": "Microservice architecture & low-level design",
-        "domains": [
-          {
-            "id": "l2-des-microservices",
-            "title": "Spring Boot & Framework Design",
-            "icon": "🍃",
-            "badge": "Backend Core",
-            "desc": "Enterprise REST APIs & JPA database layers",
-            "techs": [
-              {
-                "id": "l3-des-spring",
-                "title": "Spring Boot Microservices",
-                "icon": "☕",
-                "badge": "Framework",
-                "desc": "Production REST services, security & JPA"
-              },
-              {
-                "id": "l3-des-corejava",
-                "title": "Core Java & JVM Internals",
-                "icon": "⚙️",
-                "badge": "Foundations",
-                "desc": "Thread pools, memory allocations & GC tuning"
-              }
-            ]
-          },
-          {
-            "id": "l2-des-patterns",
-            "title": "Distributed Design Patterns",
-            "icon": "🔄",
-            "badge": "Resilience",
-            "desc": "Saga workflows & object-oriented design patterns",
-            "techs": [
-              {
-                "id": "l3-des-saga",
-                "title": "Orchestration Saga Pattern",
-                "icon": "🔀",
-                "badge": "Transactions",
-                "desc": "Compensating rollbacks without 2PC DB locks"
-              },
-              {
-                "id": "l3-des-gof",
-                "title": "Factory, Adapter & Singleton",
-                "icon": "🧩",
-                "badge": "Clean Code",
-                "desc": "Modular and extensible backend patterns"
-              }
-            ]
-          },
-          {
-            "id": "l2-des-dsa",
-            "title": "Algorithmic Problem Solving",
-            "icon": "⚡",
-            "badge": "Rigor",
-            "desc": "Data structures & in-memory optimization",
-            "techs": [
-              {
-                "id": "l3-des-dsa",
-                "title": "DSA (469+ LeetCode Solved)",
-                "icon": "🏆",
-                "badge": "Algorithms",
-                "desc": "Arrays, Trees, Graphs, DP & lookup speed"
-              },
-              {
-                "id": "l3-des-complexity",
-                "title": "Time & Space Optimization",
-                "icon": "⏱️",
-                "badge": "Efficiency",
-                "desc": "Eliminating accidental O(N²) nested loops"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "l1-data",
-        "title": "3. Database & Messaging",
-        "icon": "🗄️",
-        "badge": "Stage 3",
-        "desc": "High-speed ingestion, analytical schemas & caching",
-        "domains": [
-          {
-            "id": "l2-data-olap",
-            "title": "High-Throughput Analytical Storage",
-            "icon": "📊",
-            "badge": "OLAP Engine",
-            "desc": "Columnar telemetry databases at massive scale",
-            "techs": [
-              {
-                "id": "l3-dat-clickhouse",
-                "title": "ClickHouse Analytical Schemas",
-                "icon": "📈",
-                "badge": "Columnar DB",
-                "desc": "ReplicatedMergeTree & ReplicatedReplacingMergeTree"
-              },
-              {
-                "id": "l3-dat-sql",
-                "title": "PostgreSQL & NoSQL Models",
-                "icon": "🗄️",
-                "badge": "Persistence",
-                "desc": "ACID compliance & polymorphic document storage"
-              }
-            ]
-          },
-          {
-            "id": "l2-data-cache",
-            "title": "In-Memory Caching Tier",
-            "icon": "⚡",
-            "badge": "Speed",
-            "desc": "Sub-millisecond data retrieval & load reduction",
-            "techs": [
-              {
-                "id": "l3-dat-redis",
-                "title": "Redis Caching Layer",
-                "icon": "⚡",
-                "badge": "Cache",
-                "desc": "Cache-Aside, LRU eviction, TTL & stampede guards"
-              }
-            ]
-          },
-          {
-            "id": "l2-data-kafka",
-            "title": "Distributed Event Streaming",
-            "icon": "📨",
-            "badge": "Pub / Sub",
-            "desc": "Decoupled real-time message streams",
-            "techs": [
-              {
-                "id": "l3-dat-kafka",
-                "title": "Apache Kafka Event Pipelines",
-                "icon": "🌊",
-                "badge": "Streaming",
-                "desc": "Partition keys, consumer groups & backpressure"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "l1-qa",
-        "title": "4. Quality & Testing",
-        "icon": "🛡️",
-        "badge": "Stage 4",
-        "desc": "Automated test suites & security quality gates",
-        "domains": [
-          {
-            "id": "l2-qa-automated",
-            "title": "Automated Unit & Integration Tests",
-            "icon": "🧪",
-            "badge": "Testing",
-            "desc": "Isolated mock testing & end-to-end API verification",
-            "techs": [
-              {
-                "id": "l3-qa-junit",
-                "title": "JUnit 5 & Mockito Suites",
-                "icon": "🎯",
-                "badge": "Unit Tests",
-                "desc": "Parameterized tests, mock slices & async tests"
-              }
-            ]
-          },
-          {
-            "id": "l2-qa-security",
-            "title": "Static Analysis & Security Scanning",
-            "icon": "🔍",
-            "badge": "Security",
-            "desc": "Zero code smells & vulnerability audits",
-            "techs": [
-              {
-                "id": "l3-qa-sonar",
-                "title": "SonarQube & Snyk Security",
-                "icon": "🛡️",
-                "badge": "Code Gates",
-                "desc": "CVE scans & maintainability ratings"
-              }
-            ]
-          },
-          {
-            "id": "l2-qa-standards",
-            "title": "Coverage & Code Standards",
-            "icon": "📏",
-            "badge": "Compliance",
-            "desc": "Strict branch coverage & uniform Java formatting",
-            "techs": [
-              {
-                "id": "l3-qa-jacoco",
-                "title": "JaCoCo & Checkstyle Enforcement",
-                "icon": "✅",
-                "badge": "Coverage",
-                "desc": "85%+ branch coverage & standardized syntax"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "l1-cicd",
-        "title": "5. Build & CI/CD",
-        "icon": "⚙️",
-        "badge": "Stage 5",
-        "desc": "Artifact governance & automated zero-touch release",
-        "domains": [
-          {
-            "id": "l2-ci-nexus",
-            "title": "Artifact Governance & Shared Libraries",
-            "icon": "📦",
-            "badge": "Repository",
-            "desc": "Centralized Maven dependencies & shared utilities",
-            "techs": [
-              {
-                "id": "l3-ci-nexus",
-                "title": "Sonatype Nexus Private Registry",
-                "icon": "🏛️",
-                "badge": "Artifacts",
-                "desc": "Semantic versioning & reusable team utilities"
-              }
-            ]
-          },
-          {
-            "id": "l2-ci-pipelines",
-            "title": "Automated Release Pipelines",
-            "icon": "🚀",
-            "badge": "CI / CD",
-            "desc": "Zero-downtime deployment triggers on merge",
-            "techs": [
-              {
-                "id": "l3-ci-jenkins",
-                "title": "Jenkins & GitLab CI Pipelines",
-                "icon": "🔧",
-                "badge": "Automation",
-                "desc": "Automated build, test, package & deploy stages"
-              },
-              {
-                "id": "l3-ci-ansible",
-                "title": "Ansible & OpenAPI / Swagger Specs",
-                "icon": "📄",
-                "badge": "Provisioning",
-                "desc": "Configuration automation & interactive API contracts"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "l1-deploy",
-        "title": "6. Deploying & Observability",
-        "icon": "🚢",
-        "badge": "Stage 6",
-        "desc": "Container orchestration, health telemetry & alerting",
-        "domains": [
-          {
-            "id": "l2-dep-k8s",
-            "title": "Container & Pod Orchestration",
-            "icon": "☸️",
-            "badge": "Cloud Platform",
-            "desc": "Multi-stage Docker builds & Kubernetes deployments",
-            "techs": [
-              {
-                "id": "l3-dep-k8s",
-                "title": "Docker & Kubernetes Pod Workloads",
-                "icon": "🐳",
-                "badge": "Kubernetes",
-                "desc": "Harbor registry, rolling updates & health probes"
-              }
-            ]
-          },
-          {
-            "id": "l2-dep-monitoring",
-            "title": "Full-Stack Production Observability",
-            "icon": "📈",
-            "badge": "Metrics & Logs",
-            "desc": "Centralized log tracing & performance dashboards",
-            "techs": [
-              {
-                "id": "l3-dep-grafana",
-                "title": "Grafana & ELK Stack Tracing",
-                "icon": "📊",
-                "badge": "Observability",
-                "desc": "API error rates, p95 latencies & JVM heap health"
-              }
-            ]
-          },
-          {
-            "id": "l2-dep-alerting",
-            "title": "Automated Production Incident Alerting",
-            "icon": "🚨",
-            "badge": "Incident Routing",
-            "desc": "Proactive detection of ingestion lag & volume drops",
-            "techs": [
-              {
-                "id": "l3-dep-alertingapp",
-                "title": "Alerting App: Email, JIRA & Teams",
-                "icon": "⚡",
-                "badge": "Kafka Automation",
-                "desc": "Centralized alerts for data loss & volume drops <20%"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
   "stages": [
     {
-      "id": "l1-req",
       "title": "1. Getting Requirement",
       "icon": "📋",
-      "badge": "Stage 1",
-      "desc": "Telecom business scope & SLA boundaries",
       "domains": [
         {
-          "id": "l2-req-specs",
           "title": "Domain & Scale Specifications",
           "icon": "📐",
-          "badge": "Core Domain",
-          "desc": "High-throughput telemetry capacity modeling",
           "techs": [
             {
-              "id": "l3-req-telecom",
               "title": "Telecom Workflows",
               "icon": "📶",
-              "badge": "Domain",
-              "desc": "BT Group & 3UK network event lifecycles"
+              "done": "Captured network event lifecycles, billing mediation, and customer provisioning flows across British Telecom systems.",
+              "knowledge": "Learned end-to-end telecom operational realities and regulatory data retention compliance.",
+              "impact": "Delivered domain-aligned backend microservices adopted across multiple internal operational teams."
             },
             {
-              "id": "l3-req-hld",
               "title": "HLD & 10× Sizing",
               "icon": "🌐",
-              "badge": "Architecture",
-              "desc": "Stateless capacity planning for 10× spikes"
+              "done": "Created High-Level Design (HLD) capacity models designed to handle 10× volume growth over multi-year operational cycles.",
+              "knowledge": "Trade-off analysis across stateless services, database partitioning, sharding keys, and memory budgeting.",
+              "impact": "Backend systems comfortably absorbed 10× platform growth without needing emergency architectural rewrites."
             },
             {
-              "id": "l3-req-sla",
               "title": "SLA & Alert Boundaries",
               "icon": "⏱️",
-              "badge": "Reliability",
-              "desc": "Strict p95/p99 latency thresholds & uptimes"
+              "done": "Defined strict p95 and p99 latency thresholds alongside maximum allowable downtime metrics for telecom APIs.",
+              "knowledge": "Understood business consequences of breached SLAs and how to set proactive warning thresholds before outages occur.",
+              "impact": "Maintained 99.9% uptime compliance across mission-critical customer-facing endpoints."
             }
           ]
         }
       ]
     },
     {
-      "id": "l1-design",
       "title": "2. Backend Design",
       "icon": "🏛️",
-      "badge": "Stage 2",
-      "desc": "Microservice architecture & low-level design",
       "domains": [
         {
-          "id": "l2-des-microservices",
           "title": "Spring Boot & Framework Design",
           "icon": "🍃",
-          "badge": "Backend Core",
-          "desc": "Enterprise REST APIs & JPA database layers",
           "techs": [
             {
-              "id": "l3-des-spring",
               "title": "Spring Boot Microservices",
               "icon": "☕",
-              "badge": "Framework",
-              "desc": "Production REST services, security & JPA"
+              "done": "Designed and coded production microservices from scratch for major UK telecom clients (BT Group and 3UK).",
+              "knowledge": "Mastered auto-configuration, Spring Security, JPA/Hibernate, REST API design, and distributed transaction handling.",
+              "impact": "Accelerated feature delivery on tight sprint deadlines and comfortably supported 10× platform growth."
             },
             {
-              "id": "l3-des-corejava",
               "title": "Core Java & JVM Internals",
               "icon": "⚙️",
-              "badge": "Foundations",
-              "desc": "Thread pools, memory allocations & GC tuning"
+              "done": "Built foundational backend services, standalone batch tools, and socket processors using pure Core Java before touching heavy frameworks.",
+              "knowledge": "Deep understanding of JVM internals, multithreading, memory management, garbage collection, and how Java executes without framework magic.",
+              "impact": "Delivered stable, low-overhead core services and strong debugging capability down to the thread and memory level during production incidents."
             }
           ]
         },
         {
-          "id": "l2-des-patterns",
           "title": "Distributed Design Patterns",
           "icon": "🔄",
-          "badge": "Resilience",
-          "desc": "Saga workflows & object-oriented design patterns",
           "techs": [
             {
-              "id": "l3-des-saga",
               "title": "Orchestration Saga Pattern",
               "icon": "🔀",
-              "badge": "Transactions",
-              "desc": "Compensating rollbacks without 2PC DB locks"
+              "done": "Implemented orchestrator services to coordinate multi-service transactions with compensating rollback actions on failures.",
+              "knowledge": "Learned how to guarantee data reliability in distributed microservices without distributed database locks.",
+              "impact": "Zero corrupted or half-processed customer transaction states across multi-service calls."
             },
             {
-              "id": "l3-des-gof",
               "title": "Factory, Adapter & Singleton",
               "icon": "🧩",
-              "badge": "Clean Code",
-              "desc": "Modular and extensible backend patterns"
+              "done": "Applied Gang of Four patterns to decouple external telecom vendor protocols into standard internal data contracts.",
+              "knowledge": "Writing code open for extension but closed for modification, preventing brittle copy-pasting.",
+              "impact": "Adding a new telecom vendor or format integration takes 2 days instead of rewriting existing code."
             }
           ]
         },
         {
-          "id": "l2-des-dsa",
           "title": "Algorithmic Problem Solving",
           "icon": "⚡",
-          "badge": "Rigor",
-          "desc": "Data structures & in-memory optimization",
           "techs": [
             {
-              "id": "l3-des-dsa",
               "title": "DSA (469+ LeetCode Solved)",
               "icon": "🏆",
-              "badge": "Algorithms",
-              "desc": "Arrays, Trees, Graphs, DP & lookup speed"
+              "done": "Consistently solved 469+ LeetCode problems covering Arrays, HashMaps, Trees, Graphs, Heap, and Dynamic Programming.",
+              "knowledge": "Fast algorithmic problem decomposition, selecting optimal data structures for lookup, insertion, and traversal.",
+              "impact": "I write clean, efficient production code on the first attempt without performance bottlenecks."
             },
             {
-              "id": "l3-des-complexity",
               "title": "Time & Space Optimization",
               "icon": "⏱️",
-              "badge": "Efficiency",
-              "desc": "Eliminating accidental O(N²) nested loops"
+              "done": "Profiled memory allocation and collection lookups in critical API paths to optimize performance.",
+              "knowledge": "Replacing nested loop lookups with HashMap/HashSet lookups (O(1)), streaming pipelines, and memory footprint management.",
+              "impact": "Cut processing latency by 60% on heavy multi-thousand row batch lookups."
             }
           ]
         }
       ]
     },
     {
-      "id": "l1-data",
       "title": "3. Database & Messaging",
       "icon": "🗄️",
-      "badge": "Stage 3",
-      "desc": "High-speed ingestion, analytical schemas & caching",
       "domains": [
         {
-          "id": "l2-data-olap",
           "title": "High-Throughput Analytical Storage",
           "icon": "📊",
-          "badge": "OLAP Engine",
-          "desc": "Columnar telemetry databases at massive scale",
           "techs": [
             {
-              "id": "l3-dat-clickhouse",
               "title": "ClickHouse Analytical Schemas",
               "icon": "📈",
-              "badge": "Columnar DB",
-              "desc": "ReplicatedMergeTree & ReplicatedReplacingMergeTree"
+              "done": "Handled high-volume time-series telemetry ingestion and created ReplicatedMergeTree & ReplicatedReplacingMergeTree tables.",
+              "knowledge": "Deep understanding of columnar storage, primary and sorting key indexing, sharding, replication across nodes, and deduplication mechanics.",
+              "impact": "Sub-second analytical queries over massive time-series datasets with zero data loss across nodes."
             },
             {
-              "id": "l3-dat-sql",
               "title": "PostgreSQL & NoSQL Models",
               "icon": "🗄️",
-              "badge": "Persistence",
-              "desc": "ACID compliance & polymorphic document storage"
+              "done": "Designed relational schemas in PostgreSQL and document storage in MongoDB for user profiles and configuration metadata.",
+              "knowledge": "Index tuning, query optimization, foreign key integrity, and document schema evolution.",
+              "impact": "Rock-solid data integrity for core customer accounts and fast schema iteration for unstructured configs."
             }
           ]
         },
         {
-          "id": "l2-data-cache",
           "title": "In-Memory Caching Tier",
           "icon": "⚡",
-          "badge": "Speed",
-          "desc": "Sub-millisecond data retrieval & load reduction",
           "techs": [
             {
-              "id": "l3-dat-redis",
               "title": "Redis Caching Layer",
               "icon": "⚡",
-              "badge": "Cache",
-              "desc": "Cache-Aside, LRU eviction, TTL & stampede guards"
+              "done": "Added distributed Redis caching for customer lookups and frequently hit telecom operational data.",
+              "knowledge": "Setting sensible TTLs, LRU eviction policies, key serialization, and avoiding cache thundering herds during spikes.",
+              "impact": "Brought data retrieval speed up by 90% and took massive read pressure off our primary databases."
             }
           ]
         },
         {
-          "id": "l2-data-kafka",
           "title": "Distributed Event Streaming",
           "icon": "📨",
-          "badge": "Pub / Sub",
-          "desc": "Decoupled real-time message streams",
           "techs": [
             {
-              "id": "l3-dat-kafka",
               "title": "Apache Kafka Event Pipelines",
               "icon": "🌊",
-              "badge": "Streaming",
-              "desc": "Partition keys, consumer groups & backpressure"
+              "done": "Built event-driven publishers and consumers processing real-time network alerts and operational telemetry.",
+              "knowledge": "Kafka consumer groups, topic partitioning, manual offset management, and idempotent consumer design.",
+              "impact": "High-throughput asynchronous event handling with zero message loss and complete decoupling between microservices."
             }
           ]
         }
       ]
     },
     {
-      "id": "l1-qa",
       "title": "4. Quality & Testing",
       "icon": "🛡️",
-      "badge": "Stage 4",
-      "desc": "Automated test suites & security quality gates",
       "domains": [
         {
-          "id": "l2-qa-automated",
           "title": "Automated Unit & Integration Tests",
           "icon": "🧪",
-          "badge": "Testing",
-          "desc": "Isolated mock testing & end-to-end API verification",
           "techs": [
             {
-              "id": "l3-qa-junit",
               "title": "JUnit 5 & Mockito Suites",
               "icon": "🎯",
-              "badge": "Unit Tests",
-              "desc": "Parameterized tests, mock slices & async tests"
+              "done": "Built automated unit and slice tests verifying service logic, boundary conditions, and error handlers.",
+              "knowledge": "Mocking HTTP clients, database repositories, Kafka producers, and testing transactional rollbacks.",
+              "impact": "Caught regressions immediately in local dev and CI before code could ever be merged."
             }
           ]
         },
         {
-          "id": "l2-qa-security",
           "title": "Static Analysis & Security Scanning",
           "icon": "🔍",
-          "badge": "Security",
-          "desc": "Zero code smells & vulnerability audits",
           "techs": [
             {
-              "id": "l3-qa-sonar",
               "title": "SonarQube & Snyk Security",
               "icon": "🛡️",
-              "badge": "Code Gates",
-              "desc": "CVE scans & maintainability ratings"
+              "done": "Enforced zero blocker / critical bugs and zero high-severity third-party dependencies before build promotion.",
+              "knowledge": "Interpreting static analysis security rules, dependency vulnerability patching, and code smell remediation.",
+              "impact": "Clean, audit-ready codebases meeting strict British Telecom security guidelines."
             }
           ]
         },
         {
-          "id": "l2-qa-standards",
           "title": "Coverage & Code Standards",
           "icon": "📏",
-          "badge": "Compliance",
-          "desc": "Strict branch coverage & uniform Java formatting",
           "techs": [
             {
-              "id": "l3-qa-jacoco",
               "title": "JaCoCo & Checkstyle Enforcement",
               "icon": "✅",
-              "badge": "Coverage",
-              "desc": "85%+ branch coverage & standardized syntax"
+              "done": "Configured build gates to fail if instruction or branch coverage drops below agreed project thresholds.",
+              "knowledge": "Measuring line vs branch coverage, configuring Checkstyle XML rule definitions, and team linting.",
+              "impact": "Eliminated code style arguments in pull requests and ensured continuous test coverage."
             }
           ]
         }
       ]
     },
     {
-      "id": "l1-cicd",
       "title": "5. Build & CI/CD",
       "icon": "⚙️",
-      "badge": "Stage 5",
-      "desc": "Artifact governance & automated zero-touch release",
       "domains": [
         {
-          "id": "l2-ci-nexus",
           "title": "Artifact Governance & Shared Libraries",
           "icon": "📦",
-          "badge": "Repository",
-          "desc": "Centralized Maven dependencies & shared utilities",
           "techs": [
             {
-              "id": "l3-ci-nexus",
               "title": "Sonatype Nexus Private Registry",
               "icon": "🏛️",
-              "badge": "Artifacts",
-              "desc": "Semantic versioning & reusable team utilities"
+              "done": "Managed private Maven artifact repositories, publishing versioned JARs for cross-service consumption.",
+              "knowledge": "Snapshot vs release repositories, Maven settings security, and dependency caching proxies.",
+              "impact": "Clean dependency management across multiple telecom microservices without version conflicts."
             }
           ]
         },
         {
-          "id": "l2-ci-pipelines",
           "title": "Automated Release Pipelines",
           "icon": "🚀",
-          "badge": "CI / CD",
-          "desc": "Zero-downtime deployment triggers on merge",
           "techs": [
             {
-              "id": "l3-ci-jenkins",
               "title": "Jenkins & GitLab CI Pipelines",
               "icon": "🔧",
-              "badge": "Automation",
-              "desc": "Automated build, test, package & deploy stages"
+              "done": "Set up automated multi-stage pipelines triggering on Git merges to build, test, package, and deploy artifacts.",
+              "knowledge": "Pipeline as Code, artifact archiving, environmental promotion, and rollback automation.",
+              "impact": "Shortened release deployment cycles from hours to minutes with complete auditability."
             },
             {
-              "id": "l3-ci-ansible",
               "title": "Ansible & OpenAPI / Swagger Specs",
               "icon": "📄",
-              "badge": "Provisioning",
-              "desc": "Configuration automation & interactive API contracts"
+              "done": "Automated server configuration provisioning with Ansible playbooks and documented all REST endpoints with Swagger / OpenAPI 3.",
+              "knowledge": "Infrastructure-as-code principles and interactive API contract documentation for frontend / client consumers.",
+              "impact": "Sped up partner team integrations and made API testing self-service."
             }
           ]
         }
       ]
     },
     {
-      "id": "l1-deploy",
       "title": "6. Deploying & Observability",
       "icon": "🚢",
-      "badge": "Stage 6",
-      "desc": "Container orchestration, health telemetry & alerting",
       "domains": [
         {
-          "id": "l2-dep-k8s",
           "title": "Container & Pod Orchestration",
           "icon": "☸️",
-          "badge": "Cloud Platform",
-          "desc": "Multi-stage Docker builds & Kubernetes deployments",
           "techs": [
             {
-              "id": "l3-dep-k8s",
               "title": "Docker & Kubernetes Pod Workloads",
               "icon": "🐳",
-              "badge": "Kubernetes",
-              "desc": "Harbor registry, rolling updates & health probes"
+              "done": "Built lean multi-stage Docker images running on non-root users, orchestrated on Kubernetes pods.",
+              "knowledge": "Pod resource requests/limits, horizontal pod autoscaling (HPA), rolling update configurations, and secret mounts.",
+              "impact": "Predictable memory usage and zero-downtime application updates during production hours."
             }
           ]
         },
         {
-          "id": "l2-dep-monitoring",
           "title": "Full-Stack Production Observability",
           "icon": "📈",
-          "badge": "Metrics & Logs",
-          "desc": "Centralized log tracing & performance dashboards",
           "techs": [
             {
-              "id": "l3-dep-grafana",
               "title": "Grafana & ELK Stack Tracing",
               "icon": "📊",
-              "badge": "Observability",
-              "desc": "API error rates, p95 latencies & JVM heap health"
+              "done": "Created operational dashboards graphing throughput, p99 latency, JVM GC pauses, and configured centralized Logstash filters.",
+              "knowledge": "Structured JSON logging with correlation IDs, tracing distributed calls across microservices in Kibana.",
+              "impact": "Root-cause identification in minutes during production triage instead of grepping server log files."
             }
           ]
         },
         {
-          "id": "l2-dep-alerting",
           "title": "Automated Production Incident Alerting",
           "icon": "🚨",
-          "badge": "Incident Routing",
-          "desc": "Proactive detection of ingestion lag & volume drops",
           "techs": [
             {
-              "id": "l3-dep-alertingapp",
               "title": "Alerting App: Email, JIRA & Teams",
               "icon": "⚡",
-              "badge": "Kafka Automation",
-              "desc": "Centralized alerts for data loss & volume drops <20%"
+              "done": "Implemented an Alerting module in Spring Boot: all backend apps push telemetry events to Kafka, and the alerting app automatically dispatches Emails, creates JIRA tickets, and posts to Microsoft Teams channels.",
+              "knowledge": "Mastered Kafka consumer groups, event pub/sub, alert throttling (preventing spam of duplicate alerts), and webhook integrations.",
+              "impact": "Quick identification of critical data loss, missing files, slow data ingestion, or sudden volume drops (<20% of baseline regular volume) before clients notice."
             }
           ]
         }
       ]
     }
   ],
-  "skills": {
-    "title": "Technical Skills & Architecture Matrix",
-    "subtitle": "Interactive Cascading Explorer: Click or hover any domain, requirement, or technology to inspect real engineering execution, internal mechanics, and production impact",
-    "domains": [
-      {
-        "id": "sk-db",
-        "title": "1. Databases & Storage Selection",
-        "icon": "💾",
-        "badge": "Data Tier",
-        "categories": [
-          {
-            "id": "sk-db-acid",
-            "title": "Transactions & ACID Compliance",
-            "icon": "🐘",
-            "badge": "Relational",
-            "techs": [
-              {
-                "id": "sk-tech-postgres",
-                "title": "PostgreSQL",
-                "icon": "🐘",
-                "badge": "RDBMS"
-              }
-            ]
-          },
-          {
-            "id": "sk-db-doc",
-            "title": "Flexible Data & Polymorphic Schemas",
-            "icon": "🍃",
-            "badge": "Document NoSQL",
-            "techs": [
-              {
-                "id": "sk-tech-mongodb",
-                "title": "MongoDB",
-                "icon": "🍃",
-                "badge": "Document"
-              }
-            ]
-          },
-          {
-            "id": "sk-db-speed",
-            "title": "Sub-Millisecond In-Memory Speed",
-            "icon": "⚡",
-            "badge": "In-Memory",
-            "techs": [
-              {
-                "id": "sk-tech-redis",
-                "title": "Redis",
-                "icon": "⚡",
-                "badge": "Cache"
-              }
-            ]
-          },
-          {
-            "id": "sk-db-writes",
-            "title": "Heavy Distributed Writes",
-            "icon": "🌪️",
-            "badge": "Masterless",
-            "techs": [
-              {
-                "id": "sk-tech-cassandra",
-                "title": "Apache Cassandra",
-                "icon": "🌪️",
-                "badge": "Wide-Column"
-              }
-            ]
-          },
-          {
-            "id": "sk-db-search",
-            "title": "Search & Inverted Indexing",
-            "icon": "🔍",
-            "badge": "Full-Text",
-            "techs": [
-              {
-                "id": "sk-tech-elastic",
-                "title": "Elasticsearch",
-                "icon": "🔍",
-                "badge": "Search"
-              }
-            ]
-          },
-          {
-            "id": "sk-db-graph",
-            "title": "Graphs, Nodes & Relationships",
-            "icon": "🕸️",
-            "badge": "Graph Engine",
-            "techs": [
-              {
-                "id": "sk-tech-neo4j",
-                "title": "Neo4j",
-                "icon": "🕸️",
-                "badge": "Graph"
-              }
-            ]
-          },
-          {
-            "id": "sk-db-olap",
-            "title": "Real-Time Telemetry & Heavy OLAP",
-            "icon": "📊",
-            "badge": "Columnar",
-            "techs": [
-              {
-                "id": "sk-tech-clickhouse",
-                "title": "ClickHouse",
-                "icon": "📊",
-                "badge": "OLAP"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sk-java",
-        "title": "2. Core Java & JVM Internals",
-        "icon": "☕",
-        "badge": "Language Core",
-        "categories": [
-          {
-            "id": "sk-java-concurrency",
-            "title": "High-Concurrency Multithreading",
-            "icon": "⚙️",
-            "badge": "Concurrency",
-            "techs": [
-              {
-                "id": "sk-tech-completable",
-                "title": "CompletableFuture & Executors",
-                "icon": "⚡",
-                "badge": "Async"
-              },
-              {
-                "id": "sk-tech-locks",
-                "title": "Concurrent Collections & Locks",
-                "icon": "🔒",
-                "badge": "Thread-Safe"
-              }
-            ]
-          },
-          {
-            "id": "sk-java-jvm",
-            "title": "JVM Memory Model & Garbage Collection",
-            "icon": "🧠",
-            "badge": "Runtime",
-            "techs": [
-              {
-                "id": "sk-tech-gc",
-                "title": "G1GC & JVM Tuning",
-                "icon": "🧹",
-                "badge": "Low-Latency"
-              },
-              {
-                "id": "sk-tech-profiling",
-                "title": "Heap Dumps & Thread Profiling",
-                "icon": "🔬",
-                "badge": "Diagnostics"
-              }
-            ]
-          },
-          {
-            "id": "sk-java-modern",
-            "title": "Modern Java 8 / 11 / 17 Idioms",
-            "icon": "✨",
-            "badge": "Modern Java",
-            "techs": [
-              {
-                "id": "sk-tech-streams",
-                "title": "Streams, Lambdas & Optional",
-                "icon": "🌊",
-                "badge": "Functional"
-              },
-              {
-                "id": "sk-tech-dsa",
-                "title": "Data Structures & Algorithms (469+)",
-                "icon": "🧩",
-                "badge": "LeetCode"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sk-backend",
-        "title": "3. Backend Frameworks & Architecture",
-        "icon": "🏛️",
-        "badge": "Microservices",
-        "categories": [
-          {
-            "id": "sk-bk-spring",
-            "title": "Spring Boot Microservices & Ecosystem",
-            "icon": "🍃",
-            "badge": "Framework",
-            "techs": [
-              {
-                "id": "sk-tech-springrest",
-                "title": "Spring Boot 3 REST APIs",
-                "icon": "🌐",
-                "badge": "API"
-              },
-              {
-                "id": "sk-tech-jpa",
-                "title": "Spring Data JPA & Hibernate",
-                "icon": "🗄️",
-                "badge": "ORM"
-              },
-              {
-                "id": "sk-tech-security",
-                "title": "Spring Security & JWT / OAuth2",
-                "icon": "🛡️",
-                "badge": "Auth"
-              }
-            ]
-          },
-          {
-            "id": "sk-bk-arch",
-            "title": "Distributed Architecture & Patterns",
-            "icon": "📐",
-            "badge": "System Design",
-            "techs": [
-              {
-                "id": "sk-tech-saga",
-                "title": "Orchestration Saga Pattern",
-                "icon": "🔀",
-                "badge": "Distributed TX"
-              },
-              {
-                "id": "sk-tech-gof",
-                "title": "Factory, Adapter, Strategy & Singleton",
-                "icon": "🧩",
-                "badge": "GoF Patterns"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sk-messaging",
-        "title": "4. Distributed Messaging & Streams",
-        "icon": "📨",
-        "badge": "Event-Driven",
-        "categories": [
-          {
-            "id": "sk-msg-kafka",
-            "title": "Apache Kafka Event Streaming",
-            "icon": "🌊",
-            "badge": "Streaming",
-            "techs": [
-              {
-                "id": "sk-tech-kafkagroups",
-                "title": "Consumer Groups & Partitions",
-                "icon": "👥",
-                "badge": "Scale"
-              },
-              {
-                "id": "sk-tech-alertingapp",
-                "title": "Centralized Alerting Engine (Kafka)",
-                "icon": "🚨",
-                "badge": "Alerting"
-              }
-            ]
-          },
-          {
-            "id": "sk-msg-resilience",
-            "title": "Message Resilience & Error Handling",
-            "icon": "🛡️",
-            "badge": "Reliability",
-            "techs": [
-              {
-                "id": "sk-tech-dlq",
-                "title": "Dead-Letter Queues & Retries",
-                "icon": "🔁",
-                "badge": "Fault Tolerance"
-              },
-              {
-                "id": "sk-tech-idempotence",
-                "title": "Idempotent Consumer Processing",
-                "icon": "🎯",
-                "badge": "Deduplication"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sk-cloud",
-        "title": "5. Cloud, Containers & CI/CD",
-        "icon": "☁️",
-        "badge": "DevOps & Infra",
-        "categories": [
-          {
-            "id": "sk-cld-containers",
-            "title": "Docker & Container Optimization",
-            "icon": "🐳",
-            "badge": "Packaging",
-            "techs": [
-              {
-                "id": "sk-tech-docker",
-                "title": "Multi-Stage Non-Root Docker",
-                "icon": "📦",
-                "badge": "Security"
-              },
-              {
-                "id": "sk-tech-harbor",
-                "title": "Harbor Enterprise Registry",
-                "icon": "🚢",
-                "badge": "Registry"
-              }
-            ]
-          },
-          {
-            "id": "sk-cld-k8s",
-            "title": "Kubernetes Orchestration & Helm",
-            "icon": "☸️",
-            "badge": "Platform",
-            "techs": [
-              {
-                "id": "sk-tech-k8sdeploy",
-                "title": "K8s Pods, Services & Probes",
-                "icon": "🎯",
-                "badge": "Runtime"
-              },
-              {
-                "id": "sk-tech-hpa",
-                "title": "HPA & Rolling Deployments",
-                "icon": "📈",
-                "badge": "Autoscale"
-              }
-            ]
-          },
-          {
-            "id": "sk-cld-cicd",
-            "title": "Continuous Integration & Release",
-            "icon": "🔄",
-            "badge": "Automation",
-            "techs": [
-              {
-                "id": "sk-tech-jenkins",
-                "title": "Jenkins Pipelines as Code",
-                "icon": "👨‍🔧",
-                "badge": "CI/CD"
-              },
-              {
-                "id": "sk-tech-git",
-                "title": "Git, Branching & GitOps",
-                "icon": "🐙",
-                "badge": "VCS"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "sk-quality",
-        "title": "6. Testing & Observability",
-        "icon": "🛡️",
-        "badge": "Quality & Ops",
-        "categories": [
-          {
-            "id": "sk-qa-testing",
-            "title": "Automated Testing Frameworks",
-            "icon": "🧪",
-            "badge": "Verification",
-            "techs": [
-              {
-                "id": "sk-tech-junit",
-                "title": "JUnit 5 & Mockito Mocks",
-                "icon": "🎯",
-                "badge": "Unit Test"
-              },
-              {
-                "id": "sk-tech-testcontainers",
-                "title": "Testcontainers & WireMock",
-                "icon": "🗃️",
-                "badge": "Integration"
-              }
-            ]
-          },
-          {
-            "id": "sk-qa-obs",
-            "title": "Production Tracing & Observability",
-            "icon": "📊",
-            "badge": "Telemetry",
-            "techs": [
-              {
-                "id": "sk-tech-grafana",
-                "title": "Grafana Metrics & PromQL",
-                "icon": "📈",
-                "badge": "Dashboards"
-              },
-              {
-                "id": "sk-tech-elk",
-                "title": "ELK Stack Distributed Tracing",
-                "icon": "🔎",
-                "badge": "Logging"
-              },
-              {
-                "id": "sk-tech-sonar",
-                "title": "SonarQube Quality Gates",
-                "icon": "🛡️",
-                "badge": "Governance"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "domains": [
+  "skills": [
     {
-      "id": "sk-db",
-      "title": "1. Databases & Storage Selection",
+      "domain": "1. Databases & Storage Selection",
       "icon": "💾",
-      "badge": "Data Tier",
-      "categories": [
-        {
-          "id": "sk-db-acid",
-          "title": "Transactions & ACID Compliance",
-          "icon": "🐘",
-          "badge": "Relational",
-          "techs": [
-            {
-              "id": "sk-tech-postgres",
-              "title": "PostgreSQL",
-              "icon": "🐘",
-              "badge": "RDBMS"
-            }
-          ]
-        },
-        {
-          "id": "sk-db-doc",
-          "title": "Flexible Data & Polymorphic Schemas",
-          "icon": "🍃",
-          "badge": "Document NoSQL",
-          "techs": [
-            {
-              "id": "sk-tech-mongodb",
-              "title": "MongoDB",
-              "icon": "🍃",
-              "badge": "Document"
-            }
-          ]
-        },
-        {
-          "id": "sk-db-speed",
-          "title": "Sub-Millisecond In-Memory Speed",
-          "icon": "⚡",
-          "badge": "In-Memory",
-          "techs": [
-            {
-              "id": "sk-tech-redis",
-              "title": "Redis",
-              "icon": "⚡",
-              "badge": "Cache"
-            }
-          ]
-        },
-        {
-          "id": "sk-db-writes",
-          "title": "Heavy Distributed Writes",
-          "icon": "🌪️",
-          "badge": "Masterless",
-          "techs": [
-            {
-              "id": "sk-tech-cassandra",
-              "title": "Apache Cassandra",
-              "icon": "🌪️",
-              "badge": "Wide-Column"
-            }
-          ]
-        },
-        {
-          "id": "sk-db-search",
-          "title": "Search & Inverted Indexing",
-          "icon": "🔍",
-          "badge": "Full-Text",
-          "techs": [
-            {
-              "id": "sk-tech-elastic",
-              "title": "Elasticsearch",
-              "icon": "🔍",
-              "badge": "Search"
-            }
-          ]
-        },
-        {
-          "id": "sk-db-graph",
-          "title": "Graphs, Nodes & Relationships",
-          "icon": "🕸️",
-          "badge": "Graph Engine",
-          "techs": [
-            {
-              "id": "sk-tech-neo4j",
-              "title": "Neo4j",
-              "icon": "🕸️",
-              "badge": "Graph"
-            }
-          ]
-        },
-        {
-          "id": "sk-db-olap",
-          "title": "Real-Time Telemetry & Heavy OLAP",
-          "icon": "📊",
-          "badge": "Columnar",
-          "techs": [
-            {
-              "id": "sk-tech-clickhouse",
-              "title": "ClickHouse",
-              "icon": "📊",
-              "badge": "OLAP"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sk-java",
-      "title": "2. Core Java & JVM Internals",
-      "icon": "☕",
-      "badge": "Language Core",
-      "categories": [
-        {
-          "id": "sk-java-concurrency",
-          "title": "High-Concurrency Multithreading",
-          "icon": "⚙️",
-          "badge": "Concurrency",
-          "techs": [
-            {
-              "id": "sk-tech-completable",
-              "title": "CompletableFuture & Executors",
-              "icon": "⚡",
-              "badge": "Async"
-            },
-            {
-              "id": "sk-tech-locks",
-              "title": "Concurrent Collections & Locks",
-              "icon": "🔒",
-              "badge": "Thread-Safe"
-            }
-          ]
-        },
-        {
-          "id": "sk-java-jvm",
-          "title": "JVM Memory Model & Garbage Collection",
-          "icon": "🧠",
-          "badge": "Runtime",
-          "techs": [
-            {
-              "id": "sk-tech-gc",
-              "title": "G1GC & JVM Tuning",
-              "icon": "🧹",
-              "badge": "Low-Latency"
-            },
-            {
-              "id": "sk-tech-profiling",
-              "title": "Heap Dumps & Thread Profiling",
-              "icon": "🔬",
-              "badge": "Diagnostics"
-            }
-          ]
-        },
-        {
-          "id": "sk-java-modern",
-          "title": "Modern Java 8 / 11 / 17 Idioms",
-          "icon": "✨",
-          "badge": "Modern Java",
-          "techs": [
-            {
-              "id": "sk-tech-streams",
-              "title": "Streams, Lambdas & Optional",
-              "icon": "🌊",
-              "badge": "Functional"
-            },
-            {
-              "id": "sk-tech-dsa",
-              "title": "Data Structures & Algorithms (469+)",
-              "icon": "🧩",
-              "badge": "LeetCode"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sk-backend",
-      "title": "3. Backend Frameworks & Architecture",
-      "icon": "🏛️",
-      "badge": "Microservices",
-      "categories": [
-        {
-          "id": "sk-bk-spring",
-          "title": "Spring Boot Microservices & Ecosystem",
-          "icon": "🍃",
-          "badge": "Framework",
-          "techs": [
-            {
-              "id": "sk-tech-springrest",
-              "title": "Spring Boot 3 REST APIs",
-              "icon": "🌐",
-              "badge": "API"
-            },
-            {
-              "id": "sk-tech-jpa",
-              "title": "Spring Data JPA & Hibernate",
-              "icon": "🗄️",
-              "badge": "ORM"
-            },
-            {
-              "id": "sk-tech-security",
-              "title": "Spring Security & JWT / OAuth2",
-              "icon": "🛡️",
-              "badge": "Auth"
-            }
-          ]
-        },
-        {
-          "id": "sk-bk-arch",
-          "title": "Distributed Architecture & Patterns",
-          "icon": "📐",
-          "badge": "System Design",
-          "techs": [
-            {
-              "id": "sk-tech-saga",
-              "title": "Orchestration Saga Pattern",
-              "icon": "🔀",
-              "badge": "Distributed TX"
-            },
-            {
-              "id": "sk-tech-gof",
-              "title": "Factory, Adapter, Strategy & Singleton",
-              "icon": "🧩",
-              "badge": "GoF Patterns"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sk-messaging",
-      "title": "4. Distributed Messaging & Streams",
-      "icon": "📨",
-      "badge": "Event-Driven",
-      "categories": [
-        {
-          "id": "sk-msg-kafka",
-          "title": "Apache Kafka Event Streaming",
-          "icon": "🌊",
-          "badge": "Streaming",
-          "techs": [
-            {
-              "id": "sk-tech-kafkagroups",
-              "title": "Consumer Groups & Partitions",
-              "icon": "👥",
-              "badge": "Scale"
-            },
-            {
-              "id": "sk-tech-alertingapp",
-              "title": "Centralized Alerting Engine (Kafka)",
-              "icon": "🚨",
-              "badge": "Alerting"
-            }
-          ]
-        },
-        {
-          "id": "sk-msg-resilience",
-          "title": "Message Resilience & Error Handling",
-          "icon": "🛡️",
-          "badge": "Reliability",
-          "techs": [
-            {
-              "id": "sk-tech-dlq",
-              "title": "Dead-Letter Queues & Retries",
-              "icon": "🔁",
-              "badge": "Fault Tolerance"
-            },
-            {
-              "id": "sk-tech-idempotence",
-              "title": "Idempotent Consumer Processing",
-              "icon": "🎯",
-              "badge": "Deduplication"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sk-cloud",
-      "title": "5. Cloud, Containers & CI/CD",
-      "icon": "☁️",
-      "badge": "DevOps & Infra",
-      "categories": [
-        {
-          "id": "sk-cld-containers",
-          "title": "Docker & Container Optimization",
-          "icon": "🐳",
-          "badge": "Packaging",
-          "techs": [
-            {
-              "id": "sk-tech-docker",
-              "title": "Multi-Stage Non-Root Docker",
-              "icon": "📦",
-              "badge": "Security"
-            },
-            {
-              "id": "sk-tech-harbor",
-              "title": "Harbor Enterprise Registry",
-              "icon": "🚢",
-              "badge": "Registry"
-            }
-          ]
-        },
-        {
-          "id": "sk-cld-k8s",
-          "title": "Kubernetes Orchestration & Helm",
-          "icon": "☸️",
-          "badge": "Platform",
-          "techs": [
-            {
-              "id": "sk-tech-k8sdeploy",
-              "title": "K8s Pods, Services & Probes",
-              "icon": "🎯",
-              "badge": "Runtime"
-            },
-            {
-              "id": "sk-tech-hpa",
-              "title": "HPA & Rolling Deployments",
-              "icon": "📈",
-              "badge": "Autoscale"
-            }
-          ]
-        },
-        {
-          "id": "sk-cld-cicd",
-          "title": "Continuous Integration & Release",
-          "icon": "🔄",
-          "badge": "Automation",
-          "techs": [
-            {
-              "id": "sk-tech-jenkins",
-              "title": "Jenkins Pipelines as Code",
-              "icon": "👨‍🔧",
-              "badge": "CI/CD"
-            },
-            {
-              "id": "sk-tech-git",
-              "title": "Git, Branching & GitOps",
-              "icon": "🐙",
-              "badge": "VCS"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sk-quality",
-      "title": "6. Testing & Observability",
-      "icon": "🛡️",
-      "badge": "Quality & Ops",
-      "categories": [
-        {
-          "id": "sk-qa-testing",
-          "title": "Automated Testing Frameworks",
-          "icon": "🧪",
-          "badge": "Verification",
-          "techs": [
-            {
-              "id": "sk-tech-junit",
-              "title": "JUnit 5 & Mockito Mocks",
-              "icon": "🎯",
-              "badge": "Unit Test"
-            },
-            {
-              "id": "sk-tech-testcontainers",
-              "title": "Testcontainers & WireMock",
-              "icon": "🗃️",
-              "badge": "Integration"
-            }
-          ]
-        },
-        {
-          "id": "sk-qa-obs",
-          "title": "Production Tracing & Observability",
-          "icon": "📊",
-          "badge": "Telemetry",
-          "techs": [
-            {
-              "id": "sk-tech-grafana",
-              "title": "Grafana Metrics & PromQL",
-              "icon": "📈",
-              "badge": "Dashboards"
-            },
-            {
-              "id": "sk-tech-elk",
-              "title": "ELK Stack Distributed Tracing",
-              "icon": "🔎",
-              "badge": "Logging"
-            },
-            {
-              "id": "sk-tech-sonar",
-              "title": "SonarQube Quality Gates",
-              "icon": "🛡️",
-              "badge": "Governance"
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "nodeDetails": {
-    "l3-req-telecom": {
-      "title": "Telecom Workflows",
-      "icon": "📶",
-      "level": "Level 3: Technology & Execution",
-      "done": "Captured network event lifecycles, billing mediation, and customer provisioning flows across British Telecom systems.",
-      "knowledge": "Learned end-to-end telecom operational realities and regulatory data retention compliance.",
-      "impact": "Delivered domain-aligned backend microservices adopted across multiple internal operational teams."
-    },
-    "l3-req-hld": {
-      "title": "HLD & 10× Sizing",
-      "icon": "🌐",
-      "level": "Level 3: Technology & Execution",
-      "done": "Created High-Level Design (HLD) capacity models designed to handle 10× volume growth over multi-year operational cycles.",
-      "knowledge": "Trade-off analysis across stateless services, database partitioning, sharding keys, and memory budgeting.",
-      "impact": "Backend systems comfortably absorbed 10× platform growth without needing emergency architectural rewrites."
-    },
-    "l3-req-sla": {
-      "title": "SLA & Alert Boundaries",
-      "icon": "⏱️",
-      "level": "Level 3: Technology & Execution",
-      "done": "Defined strict p95 and p99 latency thresholds alongside maximum allowable downtime metrics for telecom APIs.",
-      "knowledge": "Understood business consequences of breached SLAs and how to set proactive warning thresholds before outages occur.",
-      "impact": "Maintained 99.9% uptime compliance across mission-critical customer-facing endpoints."
-    },
-    "l3-des-spring": {
-      "title": "Spring Boot Microservices",
-      "icon": "☕",
-      "level": "Level 3: Technology & Execution",
-      "done": "Designed and coded production microservices from scratch for major UK telecom clients (BT Group and 3UK).",
-      "knowledge": "Mastered auto-configuration, Spring Security, JPA/Hibernate, REST API design, and distributed transaction handling.",
-      "impact": "Accelerated feature delivery on tight sprint deadlines and comfortably supported 10× platform growth."
-    },
-    "l3-des-corejava": {
-      "title": "Core Java & JVM Internals",
-      "icon": "⚙️",
-      "level": "Level 3: Technology & Execution",
-      "done": "Built foundational backend services, standalone batch tools, and socket processors using pure Core Java before touching heavy frameworks.",
-      "knowledge": "Deep understanding of JVM internals, multithreading, memory management, garbage collection, and how Java executes without framework magic.",
-      "impact": "Delivered stable, low-overhead core services and strong debugging capability down to the thread and memory level during production incidents."
-    },
-    "l3-des-saga": {
-      "title": "Orchestration Saga Pattern",
-      "icon": "🔀",
-      "level": "Level 3: Technology & Execution",
-      "done": "Implemented orchestrator services to coordinate multi-service transactions with compensating rollback actions on failures.",
-      "knowledge": "Learned how to guarantee data reliability in distributed microservices without distributed database locks.",
-      "impact": "Zero corrupted or half-processed customer transaction states across multi-service calls."
-    },
-    "l3-des-gof": {
-      "title": "Factory, Adapter & Singleton Patterns",
-      "icon": "🧩",
-      "level": "Level 3: Technology & Execution",
-      "done": "Applied Gang of Four patterns to decouple external telecom vendor protocols into standard internal data contracts.",
-      "knowledge": "Writing code open for extension but closed for modification, preventing brittle copy-pasting.",
-      "impact": "Adding a new telecom vendor or format integration takes 2 days instead of rewriting existing code."
-    },
-    "l3-des-dsa": {
-      "title": "DSA (469+ LeetCode Solved)",
-      "icon": "🏆",
-      "level": "Level 3: Technology & Execution",
-      "done": "Consistently solved 469+ LeetCode problems covering Arrays, HashMaps, Trees, Graphs, Heap, and Dynamic Programming.",
-      "knowledge": "Fast algorithmic problem decomposition, selecting optimal data structures for lookup, insertion, and traversal.",
-      "impact": "I write clean, efficient production code on the first attempt without performance bottlenecks."
-    },
-    "l3-des-complexity": {
-      "title": "Time & Space Optimization",
-      "icon": "⏱️",
-      "level": "Level 3: Technology & Execution",
-      "done": "Profiled memory allocation and collection lookups in critical API paths to optimize performance.",
-      "knowledge": "Replacing nested loop lookups with HashMap/HashSet lookups (O(1)), streaming pipelines, and memory footprint management.",
-      "impact": "Cut processing latency by 60% on heavy multi-thousand row batch lookups."
-    },
-    "l3-dat-clickhouse": {
-      "title": "ClickHouse Analytical Schemas",
-      "icon": "📈",
-      "level": "Level 3: Technology & Execution",
-      "done": "Handled high-volume time-series telemetry ingestion and created ReplicatedMergeTree & ReplicatedReplacingMergeTree tables.",
-      "knowledge": "Deep understanding of columnar storage, primary and sorting key indexing, sharding, replication across nodes, and deduplication mechanics.",
-      "impact": "Sub-second analytical queries over massive time-series datasets with zero data loss across nodes."
-    },
-    "l3-dat-sql": {
-      "title": "PostgreSQL & NoSQL Data Models",
-      "icon": "🗄️",
-      "level": "Level 3: Technology & Execution",
-      "done": "Designed relational schemas in PostgreSQL and document storage in MongoDB for user profiles and configuration metadata.",
-      "knowledge": "Index tuning, query optimization, foreign key integrity, and document schema evolution.",
-      "impact": "Rock-solid data integrity for core customer accounts and fast schema iteration for unstructured configs."
-    },
-    "l3-dat-redis": {
-      "title": "Redis Caching Layer",
-      "icon": "⚡",
-      "level": "Level 3: Technology & Execution",
-      "done": "Added distributed Redis caching for customer lookups and frequently hit telecom operational data.",
-      "knowledge": "Setting sensible TTLs, LRU eviction policies, key serialization, and avoiding cache thundering herds during spikes.",
-      "impact": "Brought data retrieval speed up by 90% and took massive read pressure off our primary databases."
-    },
-    "l3-dat-kafka": {
-      "title": "Apache Kafka Event Pipelines",
-      "icon": "🌊",
-      "level": "Level 3: Technology & Execution",
-      "done": "Built event-driven publishers and consumers processing real-time network alerts and operational telemetry.",
-      "knowledge": "Kafka consumer groups, topic partitioning, manual offset management, and idempotent consumer design.",
-      "impact": "High-throughput asynchronous event handling with zero message loss and complete decoupling between microservices."
-    },
-    "l3-qa-junit": {
-      "title": "JUnit 5 & Mockito Suites",
-      "icon": "🎯",
-      "level": "Level 3: Technology & Execution",
-      "done": "Built automated unit and slice tests verifying service logic, boundary conditions, and error handlers.",
-      "knowledge": "Mocking HTTP clients, database repositories, Kafka producers, and testing transactional rollbacks.",
-      "impact": "Caught regressions immediately in local dev and CI before code could ever be merged."
-    },
-    "l3-qa-sonar": {
-      "title": "SonarQube & Snyk Security",
-      "icon": "🛡️",
-      "level": "Level 3: Technology & Execution",
-      "done": "Enforced zero blocker / critical bugs and zero high-severity third-party dependencies before build promotion.",
-      "knowledge": "Interpreting static analysis security rules, dependency vulnerability patching, and code smell remediation.",
-      "impact": "Clean, audit-ready codebases meeting strict British Telecom security guidelines."
-    },
-    "l3-qa-jacoco": {
-      "title": "JaCoCo & Checkstyle Enforcement",
-      "icon": "✅",
-      "level": "Level 3: Technology & Execution",
-      "done": "Configured build gates to fail if instruction or branch coverage drops below agreed project thresholds.",
-      "knowledge": "Measuring line vs branch coverage, configuring Checkstyle XML rule definitions, and team linting.",
-      "impact": "Eliminated code style arguments in pull requests and ensured continuous test coverage."
-    },
-    "l3-ci-nexus": {
-      "title": "Sonatype Nexus Private Registry",
-      "icon": "🏛️",
-      "level": "Level 3: Technology & Execution",
-      "done": "Managed private Maven artifact repositories, publishing versioned JARs for cross-service consumption.",
-      "knowledge": "Snapshot vs release repositories, Maven settings security, and dependency caching proxies.",
-      "impact": "Clean dependency management across multiple telecom microservices without version conflicts."
-    },
-    "l3-ci-jenkins": {
-      "title": "Jenkins & GitLab CI Pipelines",
-      "icon": "🔧",
-      "level": "Level 3: Technology & Execution",
-      "done": "Set up automated multi-stage pipelines triggering on Git merges to build, test, package, and deploy artifacts.",
-      "knowledge": "Pipeline as Code, artifact archiving, environmental promotion, and rollback automation.",
-      "impact": "Shortened release deployment cycles from hours to minutes with complete auditability."
-    },
-    "l3-ci-ansible": {
-      "title": "Ansible & OpenAPI / Swagger Specs",
-      "icon": "📄",
-      "level": "Level 3: Technology & Execution",
-      "done": "Automated server configuration provisioning with Ansible playbooks and documented all REST endpoints with Swagger / OpenAPI 3.",
-      "knowledge": "Infrastructure-as-code principles and interactive API contract documentation for frontend / client consumers.",
-      "impact": "Sped up partner team integrations and made API testing self-service."
-    },
-    "l3-dep-k8s": {
-      "title": "Docker & Kubernetes Pod Workloads",
-      "icon": "🐳",
-      "level": "Level 3: Technology & Execution",
-      "done": "Built lean multi-stage Docker images running on non-root users, orchestrated on Kubernetes pods.",
-      "knowledge": "Pod resource requests/limits, horizontal pod autoscaling (HPA), rolling update configurations, and secret mounts.",
-      "impact": "Predictable memory usage and zero-downtime application updates during production hours."
-    },
-    "l3-dep-grafana": {
-      "title": "Grafana & ELK Stack Tracing",
-      "icon": "📊",
-      "level": "Level 3: Technology & Execution",
-      "done": "Created operational dashboards graphing throughput, p99 latency, JVM GC pauses, and configured centralized Logstash filters.",
-      "knowledge": "Structured JSON logging with correlation IDs, tracing distributed calls across microservices in Kibana.",
-      "impact": "Root-cause identification in minutes during production triage instead of grepping server log files."
-    },
-    "l3-dep-alertingapp": {
-      "title": "Alerting App: Email, JIRA & Teams (Kafka)",
-      "icon": "⚡",
-      "level": "Level 3: Technology & Execution",
-      "done": "Implemented an Alerting module in Spring Boot: all backend apps push telemetry events to Kafka, and the alerting app automatically dispatches Emails, creates JIRA tickets, and posts to Microsoft Teams channels.",
-      "knowledge": "Mastered Kafka consumer groups, event pub/sub, alert throttling (preventing spam of duplicate alerts), and webhook integrations.",
-      "impact": "Quick identification of critical data loss, missing files, slow data ingestion, or sudden volume drops (<20% of baseline regular volume) before clients notice."
-    },
-    "sk-tech-postgres": {
-      "title": "PostgreSQL Database Engine",
-      "icon": "🐘",
-      "level": "Level 3: Database Technology",
-      "done": "Modeled relational schemas, optimized slow EXPLAIN ANALYZE execution plans, and configured HikariCP connection pooling in Spring Boot.",
-      "knowledge": "Postgres MVCC, WAL logs, partial indexing, connection pool tuning, and vacuuming strategies.",
-      "impact": "Cut slow queries from 1.8s to 24ms and prevented connection exhaustion under heavy telecom traffic."
-    },
-    "sk-tech-mongodb": {
-      "title": "MongoDB NoSQL Document Store",
-      "icon": "🍃",
-      "level": "Level 3: Database Technology",
-      "done": "Built Spring Data Mongo repositories with custom aggregation pipelines, replica set read preferences, and TTL eviction indexes.",
-      "knowledge": "WiredTiger storage engine, document indexing, replica set elections, and balancing write concerns (w: majority).",
-      "impact": "Handled 5M+ polymorphic telemetry records daily with smooth linear horizontal scalability."
-    },
-    "sk-tech-redis": {
-      "title": "Redis In-Memory Data Store",
-      "icon": "⚡",
-      "level": "Level 3: Database Technology",
-      "done": "Implemented Redis key-value strings, sorted sets for leaderboards, hashes for user sessions, and distributed locks via Redisson.",
-      "knowledge": "Single-threaded event loop, RESP protocol, Redis persistence (RDB + AOF), memory defragmentation, and eviction algorithms.",
-      "impact": "Sub-millisecond token lookups and guaranteed atomic distributed locking across multi-pod microservices."
-    },
-    "sk-tech-cassandra": {
-      "title": "Apache Cassandra",
-      "icon": "🌪️",
-      "level": "Level 3: Database Technology",
-      "done": "Designed query-first Cassandra CQL tables with compound partition keys, tuning write consistency for high write availability.",
-      "knowledge": "SSTables, Memtables, Bloom filters, compaction strategies (SizeTiered vs Leveled), and gossip protocol.",
-      "impact": "Sustained continuous heavy write bursts during network outage recovery with zero dropped packets."
-    },
-    "sk-tech-elastic": {
-      "title": "Elasticsearch Cluster",
-      "icon": "🔍",
-      "level": "Level 3: Database Technology",
-      "done": "Configured Elasticsearch index mappings, custom edge-ngram analyzers, and Logstash filters for structured JSON ingestion.",
-      "knowledge": "Lucene segment merging, JVM heap sizing (compressed oops), mapping types, and cluster shard balancing.",
-      "impact": "Enabled instant sub-second search across 10M+ application logs during high-severity production outages."
-    },
-    "sk-tech-neo4j": {
-      "title": "Neo4j Graph Database",
-      "icon": "🕸️",
-      "level": "Level 3: Database Technology",
-      "done": "Implemented Cypher queries to traverse deep service dependencies, network topologies, and access control permission graphs.",
-      "knowledge": "Neo4j Cypher optimization, pointer traversal, relationship properties, and graph memory management.",
-      "impact": "Identified circular dependencies and blast radius of telecom service failures in real time."
-    },
-    "sk-tech-clickhouse": {
-      "title": "ClickHouse Analytical Engine",
-      "icon": "📊",
-      "level": "Level 3: Database Technology",
-      "done": "Created ClickHouse schemas with ReplicatedMergeTree engines, partitioned by month and sorted by telemetry device IDs.",
-      "knowledge": "Column-oriented memory layouts, vector execution using SIMD instructions, data skipping indexes, and Kafka table engines.",
-      "impact": "Achieved 8x data compression and 50x faster analytical dashboards for production monitoring."
-    },
-    "sk-tech-completable": {
-      "title": "CompletableFuture & Executors",
-      "icon": "⚡",
-      "level": "Level 3: Execution Tool",
-      "done": "Orchestrated multi-service asynchronous API calls using CompletableFuture.allOf() with custom bounded ThreadPoolExecutors.",
-      "knowledge": "Async callbacks, thread pool sizing formula (CPU cores * [1 + wait/compute]), and rejected execution handlers.",
-      "impact": "Cut composite API response times from 900ms (sequential) to 180ms (concurrent)."
-    },
-    "sk-tech-locks": {
-      "title": "Concurrent Collections & Locks",
-      "icon": "🔒",
-      "level": "Level 3: Execution Tool",
-      "done": "Implemented lock-free atomic counters (AtomicLong, LongAdder) and ConcurrentHashMap for shared cache structures.",
-      "knowledge": "Segment locking, ReentrantReadWriteLock, StampedLock optimistic reads, and avoiding false sharing.",
-      "impact": "Guaranteed 100% thread safety without coarse synchronized locks slowing down throughput."
-    },
-    "sk-tech-gc": {
-      "title": "G1GC & JVM Tuning",
-      "icon": "🧹",
-      "level": "Level 3: Execution Tool",
-      "done": "Configured G1GC parameters on production microservices to balance throughput against predictable pause times.",
-      "knowledge": "Garbage-First region allocation, humongous objects, mixed collections, and survivor space ratios.",
-      "impact": "Reduced GC CPU overhead from 12% to under 2.5% across 20+ production pods."
-    },
-    "sk-tech-profiling": {
-      "title": "Heap Dumps & Thread Profiling",
-      "icon": "🔬",
-      "level": "Level 3: Execution Tool",
-      "done": "Triaged production memory leaks and thread deadlocks using VisualVM, JProfiler, jcmd, and Eclipse MAT.",
-      "knowledge": "Analyzing dominator trees, shallow vs retained heap sizes, thread dump states (BLOCKED, WAITING), and thread contention.",
-      "impact": "Fixed a recurring out-of-memory issue in an unclosed stream consumer within 2 hours of triage."
-    },
-    "sk-tech-streams": {
-      "title": "Streams, Lambdas & Optional",
-      "icon": "🌊",
-      "level": "Level 3: Execution Tool",
-      "done": "Replaced error-prone null checks and nested for-loops with clean declarative Stream pipelines and Optional monads.",
-      "knowledge": "Stream pipeline lazy evaluation, intermediate vs terminal operations, custom collectors, and Optional mapping.",
-      "impact": "Completely wiped out NullPointerExceptions across 15+ backend repositories."
-    },
-    "sk-tech-dsa": {
-      "title": "Data Structures & Algorithms (469+ Solved)",
-      "icon": "🧩",
-      "level": "Level 3: Execution Tool",
-      "done": "Mastered algorithmic problem-solving with 469+ verified problems solved on LeetCode covering dynamic programming, graphs, and trees.",
-      "knowledge": "Time and space complexity (Big-O), sliding window, two-pointer, BFS/DFS, Dijkstra, trie, and disjoint-set union.",
-      "impact": "Optimized core routing lookup algorithms from O(N^2) to O(N log N), handling 100x traffic scaling with ease."
-    },
-    "sk-tech-springrest": {
-      "title": "Spring Boot 3 REST APIs",
-      "icon": "🌐",
-      "level": "Level 3: Framework Tool",
-      "done": "Developed RESTful web services with comprehensive request validation, global exception handlers, and OpenAPI specifications.",
-      "knowledge": "HTTP status code conventions, @ControllerAdvice, Bean Validation (@Valid, @NotNull), and ResponseEntity builders.",
-      "impact": "Clean, predictable API contracts consumed seamlessly by frontend portals and third-party integrations."
-    },
-    "sk-tech-jpa": {
-      "title": "Spring Data JPA & Hibernate",
-      "icon": "🗄️",
-      "level": "Level 3: Framework Tool",
-      "done": "Engineered persistent domain entities, mapped relationships, and optimized query execution with custom JPQL and entity graphs.",
-      "knowledge": "Hibernate dirty checking, first and second-level caching, resolving N+1 select queries with JOIN FETCH, and optimistic locking.",
-      "impact": "Prevented severe database connection storms by eliminating N+1 query patterns during bulk batch processing."
-    },
-    "sk-tech-security": {
-      "title": "Spring Security & JWT / OAuth2",
-      "icon": "🛡️",
-      "level": "Level 3: Framework Tool",
-      "done": "Configured stateless security filters validating JWT tokens, role-based access control (RBAC), and CORS/CSRF headers.",
-      "knowledge": "SecurityFilterChain bean configuration, OncePerRequestFilter, AuthenticationManager, and JWT claims signing.",
-      "impact": "Zero unauthorized data access incidents and secure enterprise single sign-on across all internal portal endpoints."
-    },
-    "sk-tech-saga": {
-      "title": "Orchestration Saga Pattern",
-      "icon": "🔀",
-      "level": "Level 3: Architecture Tool",
-      "done": "Implemented a centralized Saga orchestrator managing order workflows with automated rollback compensation upon downstream failures.",
-      "knowledge": "State machine transitions, idempotent compensation handlers, and timeout recovery policies.",
-      "impact": "Zero orphaned orders or incomplete provisioning states across 4 interconnected microservices."
-    },
-    "sk-tech-gof": {
-      "title": "Factory, Adapter, Strategy & Singleton",
-      "icon": "🧩",
-      "level": "Level 3: Architecture Tool",
-      "done": "Applied GoF design patterns: Strategy pattern for pluggable payment/telecom rules, Factory for client builders, and Adapter for legacy APIs.",
-      "knowledge": "Open/Closed Principle, Liskov Substitution, composition over inheritance, and eliminating giant if-else chains.",
-      "impact": "Adding new telecom business rules requires adding one isolated class without touching existing production code."
-    },
-    "sk-tech-kafkagroups": {
-      "title": "Consumer Groups & Partitions",
-      "icon": "👥",
-      "level": "Level 3: Messaging Tool",
-      "done": "Optimized Kafka partition keys to ensure strict per-device message ordering while distributing partitions across consumer pods.",
-      "knowledge": "Murmur2 hash partitioner, max.poll.interval.ms tuning, and scaling consumer instances up to partition counts.",
-      "impact": "Linear horizontal scaling: adding 3 consumer pods tripled processing throughput in under 30 seconds."
-    },
-    "sk-tech-alertingapp": {
-      "title": "Centralized Alerting Engine (Kafka)",
-      "icon": "🚨",
-      "level": "Level 3: Messaging Tool",
-      "done": "Built an Alerting module where all backend microservices publish Kafka events to trigger automated Emails, JIRA tickets, and Teams channel notifications.",
-      "knowledge": "Event throttling to prevent notification flood storms, webhook dispatches, and async Kafka consumer pipelines.",
-      "impact": "Instant detection of data loss, slow ingestion lag, or volume drops (<20% of normal) before business clients notice."
-    },
-    "sk-tech-dlq": {
-      "title": "Dead-Letter Queues & Retries",
-      "icon": "🔁",
-      "level": "Level 3: Messaging Tool",
-      "done": "Configured Spring Kafka SeekToCurrentErrorHandler with DeadLetterPublishingRecoverer routing failed records to dead-letter topics.",
-      "knowledge": "Backoff intervals, retry exhaustion callbacks, and inspecting header metadata containing stack traces.",
-      "impact": "Automatic recovery from transient network glitches and zero message drop for unhandled exceptions."
-    },
-    "sk-tech-idempotence": {
-      "title": "Idempotent Consumer Processing",
-      "icon": "🎯",
-      "level": "Level 3: Messaging Tool",
-      "done": "Implemented idempotency check using Redis key TTLs to ensure duplicate Kafka redeliveries do not cause repeated writes.",
-      "knowledge": "Exactly-once semantics (EOS), producer idempotence (enable.idempotence=true), and transactional consumer patterns.",
-      "impact": "100% duplicate-free billing records even during chaotic network reconnect storms."
-    },
-    "sk-tech-docker": {
-      "title": "Multi-Stage Non-Root Docker",
-      "icon": "📦",
-      "level": "Level 3: DevOps Tool",
-      "done": "Wrote production Dockerfiles separating build dependencies from runtime binaries, passing strict enterprise security scans.",
-      "knowledge": "USER directive, chown permissions, COPY --from=builder, and JVM MaxRAMPercentage container flags.",
-      "impact": "Passed 100% of corporate security audits and sped up CI container build times by 4x."
-    },
-    "sk-tech-harbor": {
-      "title": "Harbor Enterprise Registry",
-      "icon": "🚢",
-      "level": "Level 3: DevOps Tool",
-      "done": "Configured automated image pushes and vulnerability scanning with Clair / Trivy integrated into Harbor registry.",
-      "knowledge": "Image tagging conventions (semantic versioning + git SHA), vulnerability severity thresholds, and image retention policies.",
-      "impact": "Blocked deployment of images containing critical CVEs before they ever reached Kubernetes clusters."
-    },
-    "sk-tech-k8sdeploy": {
-      "title": "K8s Pods, Services & Probes",
-      "icon": "🎯",
-      "level": "Level 3: DevOps Tool",
-      "done": "Authored Kubernetes YAML manifests with Spring Boot Actuator /health/readiness and /health/liveness probes.",
-      "knowledge": "InitialDelaySeconds, periodSeconds, failureThreshold, and graceful shutdown handling with SIGTERM.",
-      "impact": "Zero dropped user requests during pod redeployments and rolling upgrades."
-    },
-    "sk-tech-hpa": {
-      "title": "HPA & Rolling Deployments",
-      "icon": "📈",
-      "level": "Level 3: DevOps Tool",
-      "done": "Configured Horizontal Pod Autoscaler based on CPU and memory thresholds to scale from 2 to 10 pods during traffic surges.",
-      "knowledge": "Metrics Server, targetCPUUtilizationPercentage, rolling update maxSurge and maxUnavailable settings.",
-      "impact": "Seamlessly absorbed holiday traffic surges without manual engineer intervention."
-    },
-    "sk-tech-jenkins": {
-      "title": "Jenkins Pipelines as Code",
-      "icon": "👨‍🔧",
-      "level": "Level 3: DevOps Tool",
-      "done": "Maintained declarative Jenkinsfile pipelines versioned directly inside application source code repositories.",
-      "knowledge": "Pipeline stages, post-build cleanup, Slack/Email build failure webhooks, and parameterized build triggers.",
-      "impact": "Complete auditability and repeatability of every production artifact deployment."
-    },
-    "sk-tech-git": {
-      "title": "Git, Branching & GitOps",
-      "icon": "🐙",
-      "level": "Level 3: DevOps Tool",
-      "done": "Enforced Git feature branch workflows with pull request reviews, rebasing, and automated branch protection rules.",
-      "knowledge": "Git merge vs rebase, cherry-picking, resolving merge conflicts, and conventional semantic commit messages.",
-      "impact": "Clean, linear release history with zero accidental overwrite of production code."
-    },
-    "sk-tech-junit": {
-      "title": "JUnit 5 & Mockito Mocks",
-      "icon": "🎯",
-      "level": "Level 3: Testing Tool",
-      "done": "Authored parameterized tests, mocked external API clients with Mockito, and verified state transitions.",
-      "knowledge": "@ParameterizedTest, @ValueSource, verify() method invocations, and doThrow() exception testing.",
-      "impact": "Deterministic, fast test suites running in under 45 seconds during CI builds."
-    },
-    "sk-tech-testcontainers": {
-      "title": "Testcontainers & WireMock",
-      "icon": "🗃️",
-      "level": "Level 3: Testing Tool",
-      "done": "Spun up real PostgreSQL and Kafka Docker containers in integration tests to verify database migrations and serialization.",
-      "knowledge": "DynamicPropertySource, lifecycle management of test containers, and stubbing downstream HTTP endpoints with WireMock.",
-      "impact": "Caught schema migration and serialization bugs locally without needing a shared test environment."
-    },
-    "sk-tech-grafana": {
-      "title": "Grafana Metrics & PromQL",
-      "icon": "📈",
-      "level": "Level 3: Testing Tool",
-      "done": "Built real-time Grafana operational dashboards graphing HTTP throughput, p95/p99 response latency, and JVM heap utilization.",
-      "knowledge": "PromQL queries, rate() functions, dashboard variable filters, and configuring alert thresholds.",
-      "impact": "Immediate visual detection of latency spikes or error spikes before clients report issues."
-    },
-    "sk-tech-elk": {
-      "title": "ELK Stack Distributed Tracing",
-      "icon": "🔎",
-      "level": "Level 3: Testing Tool",
-      "done": "Integrated Logback with Logstash JSON encoders, attaching unique requestId correlation tokens to all log statements.",
-      "knowledge": "Elasticsearch cluster log indices, Logstash grok filters, and tracing user requests end-to-end across 5 microservices.",
-      "impact": "Drastically cut Mean Time to Detect (MTTD) during production triage from hours to minutes."
-    },
-    "sk-tech-sonar": {
-      "title": "SonarQube Quality Gates",
-      "icon": "🛡️",
-      "level": "Level 3: Testing Tool",
-      "done": "Enforced quality gates in CI pipelines requiring zero critical security vulnerabilities, zero code smells, and >80% coverage.",
-      "knowledge": "Static code analysis, cyclomatic complexity metrics, security hotspot audits, and technical debt calculation.",
-      "impact": "Prevented technical debt accumulation and eliminated SQL injection / security flaws before code merge."
-    }
-  },
-  "skillsLevel3Groups": [
-    {
-      "domainId": "sk-db",
-      "domainTitle": "1. Databases & Storage Selection",
-      "domainIcon": "💾",
       "techs": [
         {
-          "id": "sk-tech-postgres",
           "title": "PostgreSQL",
-          "icon": "🐘",
-          "badge": "RDBMS",
-          "categoryTitle": "Transactions & ACID Compliance"
+          "icon": "🐘"
         },
         {
-          "id": "sk-tech-mongodb",
           "title": "MongoDB",
-          "icon": "🍃",
-          "badge": "Document",
-          "categoryTitle": "Flexible Data & Polymorphic Schemas"
+          "icon": "🍃"
         },
         {
-          "id": "sk-tech-redis",
           "title": "Redis",
-          "icon": "⚡",
-          "badge": "Cache",
-          "categoryTitle": "Sub-Millisecond In-Memory Speed"
+          "icon": "⚡"
         },
         {
-          "id": "sk-tech-cassandra",
           "title": "Apache Cassandra",
-          "icon": "🌪️",
-          "badge": "Wide-Column",
-          "categoryTitle": "Heavy Distributed Writes"
+          "icon": "🌪️"
         },
         {
-          "id": "sk-tech-elastic",
           "title": "Elasticsearch",
-          "icon": "🔍",
-          "badge": "Search",
-          "categoryTitle": "Search & Inverted Indexing"
+          "icon": "🔍"
         },
         {
-          "id": "sk-tech-neo4j",
           "title": "Neo4j",
-          "icon": "🕸️",
-          "badge": "Graph",
-          "categoryTitle": "Graphs, Nodes & Relationships"
+          "icon": "🕸️"
         },
         {
-          "id": "sk-tech-clickhouse",
           "title": "ClickHouse",
-          "icon": "📊",
-          "badge": "OLAP",
-          "categoryTitle": "Real-Time Telemetry & Heavy OLAP"
+          "icon": "📊"
         }
       ]
     },
     {
-      "domainId": "sk-java",
-      "domainTitle": "2. Core Java & JVM Internals",
-      "domainIcon": "☕",
+      "domain": "2. Core Java & JVM Internals",
+      "icon": "☕",
       "techs": [
         {
-          "id": "sk-tech-completable",
           "title": "CompletableFuture & Executors",
-          "icon": "⚡",
-          "badge": "Async",
-          "categoryTitle": "High-Concurrency Multithreading"
+          "icon": "⚡"
         },
         {
-          "id": "sk-tech-locks",
           "title": "Concurrent Collections & Locks",
-          "icon": "🔒",
-          "badge": "Thread-Safe",
-          "categoryTitle": "High-Concurrency Multithreading"
+          "icon": "🔒"
         },
         {
-          "id": "sk-tech-gc",
           "title": "G1GC & JVM Tuning",
-          "icon": "🧹",
-          "badge": "Low-Latency",
-          "categoryTitle": "JVM Memory Model & Garbage Collection"
+          "icon": "🧹"
         },
         {
-          "id": "sk-tech-profiling",
           "title": "Heap Dumps & Thread Profiling",
-          "icon": "🔬",
-          "badge": "Diagnostics",
-          "categoryTitle": "JVM Memory Model & Garbage Collection"
+          "icon": "🔬"
         },
         {
-          "id": "sk-tech-streams",
           "title": "Streams, Lambdas & Optional",
-          "icon": "🌊",
-          "badge": "Functional",
-          "categoryTitle": "Modern Java 8 / 11 / 17 Idioms"
+          "icon": "🌊"
         },
         {
-          "id": "sk-tech-dsa",
           "title": "Data Structures & Algorithms (469+)",
-          "icon": "🧩",
-          "badge": "LeetCode",
-          "categoryTitle": "Modern Java 8 / 11 / 17 Idioms"
+          "icon": "🧩"
         }
       ]
     },
     {
-      "domainId": "sk-backend",
-      "domainTitle": "3. Backend Frameworks & Architecture",
-      "domainIcon": "🏛️",
+      "domain": "3. Backend Frameworks & Architecture",
+      "icon": "🏛️",
       "techs": [
         {
-          "id": "sk-tech-springrest",
           "title": "Spring Boot 3 REST APIs",
-          "icon": "🌐",
-          "badge": "API",
-          "categoryTitle": "Spring Boot Microservices & Ecosystem"
+          "icon": "🌐"
         },
         {
-          "id": "sk-tech-jpa",
           "title": "Spring Data JPA & Hibernate",
-          "icon": "🗄️",
-          "badge": "ORM",
-          "categoryTitle": "Spring Boot Microservices & Ecosystem"
+          "icon": "🗄️"
         },
         {
-          "id": "sk-tech-security",
           "title": "Spring Security & JWT / OAuth2",
-          "icon": "🛡️",
-          "badge": "Auth",
-          "categoryTitle": "Spring Boot Microservices & Ecosystem"
+          "icon": "🛡️"
         },
         {
-          "id": "sk-tech-saga",
           "title": "Orchestration Saga Pattern",
-          "icon": "🔀",
-          "badge": "Distributed TX",
-          "categoryTitle": "Distributed Architecture & Patterns"
+          "icon": "🔀"
         },
         {
-          "id": "sk-tech-gof",
           "title": "Factory, Adapter, Strategy & Singleton",
-          "icon": "🧩",
-          "badge": "GoF Patterns",
-          "categoryTitle": "Distributed Architecture & Patterns"
+          "icon": "🧩"
         }
       ]
     },
     {
-      "domainId": "sk-messaging",
-      "domainTitle": "4. Distributed Messaging & Streams",
-      "domainIcon": "📨",
+      "domain": "4. Distributed Messaging & Streams",
+      "icon": "📨",
       "techs": [
         {
-          "id": "sk-tech-kafkagroups",
           "title": "Consumer Groups & Partitions",
-          "icon": "👥",
-          "badge": "Scale",
-          "categoryTitle": "Apache Kafka Event Streaming"
+          "icon": "👥"
         },
         {
-          "id": "sk-tech-alertingapp",
           "title": "Centralized Alerting Engine (Kafka)",
-          "icon": "🚨",
-          "badge": "Alerting",
-          "categoryTitle": "Apache Kafka Event Streaming"
+          "icon": "🚨"
         },
         {
-          "id": "sk-tech-dlq",
           "title": "Dead-Letter Queues & Retries",
-          "icon": "🔁",
-          "badge": "Fault Tolerance",
-          "categoryTitle": "Message Resilience & Error Handling"
+          "icon": "🔁"
         },
         {
-          "id": "sk-tech-idempotence",
           "title": "Idempotent Consumer Processing",
-          "icon": "🎯",
-          "badge": "Deduplication",
-          "categoryTitle": "Message Resilience & Error Handling"
+          "icon": "🎯"
         }
       ]
     },
     {
-      "domainId": "sk-cloud",
-      "domainTitle": "5. Cloud, Containers & CI/CD",
-      "domainIcon": "☁️",
+      "domain": "5. Cloud, Containers & CI/CD",
+      "icon": "☁️",
       "techs": [
         {
-          "id": "sk-tech-docker",
           "title": "Multi-Stage Non-Root Docker",
-          "icon": "📦",
-          "badge": "Security",
-          "categoryTitle": "Docker & Container Optimization"
+          "icon": "📦"
         },
         {
-          "id": "sk-tech-harbor",
           "title": "Harbor Enterprise Registry",
-          "icon": "🚢",
-          "badge": "Registry",
-          "categoryTitle": "Docker & Container Optimization"
+          "icon": "🚢"
         },
         {
-          "id": "sk-tech-k8sdeploy",
           "title": "K8s Pods, Services & Probes",
-          "icon": "🎯",
-          "badge": "Runtime",
-          "categoryTitle": "Kubernetes Orchestration & Helm"
+          "icon": "🎯"
         },
         {
-          "id": "sk-tech-hpa",
           "title": "HPA & Rolling Deployments",
-          "icon": "📈",
-          "badge": "Autoscale",
-          "categoryTitle": "Kubernetes Orchestration & Helm"
+          "icon": "📈"
         },
         {
-          "id": "sk-tech-jenkins",
           "title": "Jenkins Pipelines as Code",
-          "icon": "👨‍🔧",
-          "badge": "CI/CD",
-          "categoryTitle": "Continuous Integration & Release"
+          "icon": "👨‍🔧"
         },
         {
-          "id": "sk-tech-git",
           "title": "Git, Branching & GitOps",
-          "icon": "🐙",
-          "badge": "VCS",
-          "categoryTitle": "Continuous Integration & Release"
+          "icon": "🐙"
         }
       ]
     },
     {
-      "domainId": "sk-quality",
-      "domainTitle": "6. Testing & Observability",
-      "domainIcon": "🛡️",
+      "domain": "6. Testing & Observability",
+      "icon": "🛡️",
       "techs": [
         {
-          "id": "sk-tech-junit",
           "title": "JUnit 5 & Mockito Mocks",
-          "icon": "🎯",
-          "badge": "Unit Test",
-          "categoryTitle": "Automated Testing Frameworks"
+          "icon": "🎯"
         },
         {
-          "id": "sk-tech-testcontainers",
           "title": "Testcontainers & WireMock",
-          "icon": "🗃️",
-          "badge": "Integration",
-          "categoryTitle": "Automated Testing Frameworks"
+          "icon": "🗃️"
         },
         {
-          "id": "sk-tech-grafana",
           "title": "Grafana Metrics & PromQL",
-          "icon": "📈",
-          "badge": "Dashboards",
-          "categoryTitle": "Production Tracing & Observability"
+          "icon": "📈"
         },
         {
-          "id": "sk-tech-elk",
           "title": "ELK Stack Distributed Tracing",
-          "icon": "🔎",
-          "badge": "Logging",
-          "categoryTitle": "Production Tracing & Observability"
+          "icon": "🔎"
         },
         {
-          "id": "sk-tech-sonar",
           "title": "SonarQube Quality Gates",
-          "icon": "🛡️",
-          "badge": "Governance",
-          "categoryTitle": "Production Tracing & Observability"
+          "icon": "🛡️"
         }
       ]
     }

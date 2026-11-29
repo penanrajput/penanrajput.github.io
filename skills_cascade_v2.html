@@ -901,12 +901,14 @@
        SECTION: Technical Skills (Level 3 Only, Minimal Cards, No Badges, No Popup)
        ========================================================================== */
     function renderSkillsLevel3(container, data = {}) {
-      const groups = data.skillsLevel3Groups || [];
+      const groups = data.skills || data.skillsLevel3Groups || [];
 
       const groupsHtml = groups.map(group => {
+        const domainTitle = group.domain || group.domainTitle || '';
+        const domainIcon = group.icon || group.domainIcon || '⚡';
         const techsHtml = (group.techs || []).map(tc => {
           return `
-            <div class="skill-l3-card" data-id="${esc(tc.id)}" title="${esc(tc.title)}">
+            <div class="skill-l3-card" title="${esc(tc.title)}">
               <span class="skill-l3-icon">${esc(tc.icon || '⚡')}</span>
               <span class="skill-l3-title">${esc(tc.title || '')}</span>
             </div>
@@ -916,8 +918,8 @@
         return `
           <div class="skills-domain-card">
             <div class="skills-domain-header">
-              <span class="skills-domain-icon">${esc(group.domainIcon || '⚡')}</span>
-              <h3 class="skills-domain-title">${esc(group.domainTitle || '')}</h3>
+              <span class="skills-domain-icon">${esc(domainIcon)}</span>
+              <h3 class="skills-domain-title">${esc(domainTitle)}</h3>
             </div>
             <div class="skills-techs-container">
               ${techsHtml}
@@ -948,14 +950,34 @@
       const stages = data.stages || (data.whyHireMe && data.whyHireMe.stages) || [];
       const nodeDetails = data.nodeDetails || {};
 
-      let activeL1Id = 'l1-database';
+      // Auto-assign IDs if omitted and index Level 3 details
+      stages.forEach((st, sIdx) => {
+        st.id = st.id || `s-${sIdx}`;
+        (st.domains || []).forEach((dm, dIdx) => {
+          dm.id = dm.id || `s-${sIdx}-d-${dIdx}`;
+          (dm.techs || []).forEach((tc, tIdx) => {
+            tc.id = tc.id || `s-${sIdx}-d-${dIdx}-t-${tIdx}`;
+            if (tc.done || tc.knowledge || tc.impact) {
+              nodeDetails[tc.id] = {
+                title: tc.title,
+                icon: tc.icon,
+                done: tc.done,
+                knowledge: tc.knowledge,
+                impact: tc.impact
+              };
+            }
+          });
+        });
+      });
+
+      let activeL1Id = stages[0]?.id || 's-0';
       let isL1Expanded = true;
 
-      let activeL2Id = 'l2-db-olap';
+      let activeL2Id = stages[0]?.domains[0]?.id || 's-0-d-0';
       let isL2Expanded = true;
 
-      let activeL3Id = 'l3-db-clickhouse';
-      let currentLockedId = 'l3-db-clickhouse';
+      let activeL3Id = stages[0]?.domains[0]?.techs[0]?.id || 's-0-d-0-t-0';
+      let currentLockedId = activeL3Id;
 
       function getActiveStage() {
         return stages.find(s => s.id === activeL1Id) || stages[0];
