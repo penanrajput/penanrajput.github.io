@@ -1,4 +1,8 @@
 {
+  "headline": {
+    "title": "I am more than my resume.",
+    "subtitle": "I am hardworking — recognized with 5x Awards from Tech Mahindra for proactive delivery and high-velocity engineering excellence."
+  },
   "sections": [
     {
       "id": "tech-infra",
@@ -33,6 +37,12 @@
           "done": "Handled high-volume time-series ingestion and created ReplicatedMergeTree & ReplicatedReplacingMergeTree tables from scratch.",
           "knowledge": "Deep understanding of columnar storage, primary/sorting key indexing, sharding, replication, and deduplication mechanics.",
           "impact": "Enabled sub-second analytical queries over massive time-series datasets with zero data loss across nodes."
+        },
+        {
+          "skill": "Alerting App (Kafka)",
+          "done": "Implemented a centralized Spring Boot Alerting module where backend services stream Kafka telemetry messages, automatically triggering Email alerts, creating JIRA incident tickets, and posting real-time notifications to Microsoft Teams channels.",
+          "knowledge": "Event-driven pub/sub architecture, Kafka consumer groups, alert throttling, webhook integrations (Teams, JIRA REST API), and telemetry anomaly threshold rules.",
+          "impact": "Quick proactive identification of data loss, missing data batches, slow ingestion bottlenecks, and volume drops (<20% of regular baseline)."
         },
         {
           "skill": "CI/CD & Deployment",

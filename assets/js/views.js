@@ -11,7 +11,18 @@ function esc(str = '') {
    WHY YOU SHOULD HIRE ME (Data-driven from why_hire_me.json)
    ========================================================================== */
 export function renderWhyHireMeView(container, data = {}) {
+  const headline = data.headline;
   const sections = data.sections || [];
+
+  const headlineHtml = headline ? `
+    <div class="why-hire-quote-card">
+      <div class="quote-badge">
+        <span style="font-size: 1.25rem;">🌟</span>
+        <span>${esc(headline.title)}</span>
+      </div>
+      <p class="quote-desc">${esc(headline.subtitle)}</p>
+    </div>
+  ` : '';
 
   const sectionsHtml = sections.map((sec) => {
     const tableRows = (sec.rows || []).map((row) => `
@@ -53,6 +64,7 @@ export function renderWhyHireMeView(container, data = {}) {
   container.innerHTML = `
     <h2 class="section-title">Why You Should Hire Me</h2>
     <p class="section-subtitle">Comprehensive breakdown of hands-on technical execution, foundational depth, and business impact</p>
+    ${headlineHtml}
     <div class="breakdown-container">
       ${sectionsHtml}
     </div>

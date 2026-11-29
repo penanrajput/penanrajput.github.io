@@ -446,6 +446,36 @@ svg {
 /* ==========================================================================
    SECTION 0: WHY YOU SHOULD HIRE ME (Structured Breakdown Tables)
    ========================================================================== */
+.why-hire-quote-card {
+  background: rgba(59, 130, 246, 0.06);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+}
+
+.quote-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.quote-desc {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
 .breakdown-container {
   display: flex;
   flex-direction: column;
