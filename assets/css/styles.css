@@ -1,41 +1,44 @@
 /* ==========================================================================
-   PENAN RAJPUT — SEERA MODERN PERSONAL WEBSITE TEMPLATE
-   Design System: Deep Obsidian Black (#000000 / #09090b), Pure White (#ffffff),
-   Subtle Translucent Borders & Cards, Clean Editorial Typography
+   Penan Rajput — SEERA MODERN PERSONAL WEBSITE TEMPLATE
+   Exact Match for: https://sher-ouk-osama-fathy-etw3.myseera.com/
+   Typography: 'Sora' (Headings, Body, Titles) & 'JetBrains Mono' (Codes, Dates, Tags)
+   Colors: Obsidian Black (#000000), Pure White (#ffffff), Translucent White Accents
    ========================================================================== */
 
 :root {
   --bg-black: #000000;
-  --bg-card: rgba(255, 255, 255, 0.035);
-  --bg-card-hover: rgba(255, 255, 255, 0.06);
-  --bg-chip: rgba(255, 255, 255, 0.06);
-  --bg-chip-hover: rgba(255, 255, 255, 0.12);
-  
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-hover: rgba(255, 255, 255, 0.22);
-  --border-focus: rgba(255, 255, 255, 0.4);
+  --bg-card: #000000;
+  --bg-card-subtle: rgba(255, 255, 255, 0.025);
+  --bg-chip: rgba(255, 255, 255, 0.04);
+  --bg-chip-hover: rgba(255, 255, 255, 0.09);
+
+  /* Seera exact borders derived from white (#ffffff) with alpha */
+  --border-subtle: rgba(255, 255, 255, 0.082); /* #ffffff15 */
+  --border-hover: rgba(255, 255, 255, 0.18);  /* #ffffff2e */
+  --border-focus: rgba(255, 255, 255, 0.35);
 
   --text-white: #ffffff;
-  --text-secondary: #e4e4e7;
-  --text-muted: #a1a1aa;
-  --text-faint: #71717a;
+  --text-body: rgba(255, 255, 255, 0.85);
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --text-faint: rgba(255, 255, 255, 0.5);
 
-  --accent-teal: #14b8a6;
-  --accent-teal-bg: rgba(20, 184, 166, 0.1);
-  --accent-teal-border: rgba(20, 184, 166, 0.3);
-
+  --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-lg: 16px; /* Seera rounded-2xl */
   --radius-full: 9999px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --container-max: 1040px;
+  /* Exact Fonts from Seera Template */
+  --font-sans: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --container-max: 1024px; /* max-w-5xl */
   --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -47,6 +50,7 @@ html {
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
 }
 
@@ -54,6 +58,7 @@ body {
   min-height: 100vh;
   background-color: var(--bg-black);
   color: var(--text-white);
+  font-family: var(--font-sans);
   display: flex;
   flex-direction: column;
 }
@@ -70,7 +75,8 @@ button {
   background: none;
 }
 
-img, svg {
+img,
+svg {
   display: block;
 }
 
@@ -78,19 +84,19 @@ img, svg {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 /* ==========================================================================
-   MINIMALIST STICKY NAVBAR (Seera Style)
+   MINIMALIST STICKY NAVBAR (Exact Seera SimpleTemplate Style)
    ========================================================================== */
 .site-nav {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: rgba(0, 0, 0, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -98,47 +104,55 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 20px;
+  gap: 24px;
+  height: 56px; /* h-14 */
   max-width: var(--container-max);
   margin: 0 auto;
+  padding: 0 24px;
 }
 
 .nav-brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
   letter-spacing: -0.01em;
   color: var(--text-white);
+  white-space: nowrap;
 }
 
 .nav-brand-avatar {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1.5px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  background: #18181b;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .nav-link {
+  font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 500;
-  color: var(--text-muted);
-  padding: 8px 14px;
+  font-weight: 400;
+  color: var(--text-white);
+  opacity: 0.75;
+  padding: 6px 12px;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
   transition: var(--transition);
 }
 
 .nav-link:hover {
-  color: var(--text-white);
-  background: rgba(255, 255, 255, 0.05);
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .nav-actions {
@@ -153,23 +167,24 @@ img, svg {
   gap: 6px;
   background: var(--text-white);
   color: #000000 !important;
-  font-size: 13.5px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 600;
-  padding: 7px 16px;
+  padding: 6px 16px;
   border-radius: var(--radius-sm);
   transition: var(--transition);
 }
 
 .btn-resume-nav:hover {
-  background: var(--text-secondary);
+  background: #e4e4e7;
   transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   HERO PROFILE SECTION (Seera Modern Personal Template)
+   HERO PROFILE SECTION (Exact Seera SimpleTemplate Hero)
    ========================================================================== */
 .hero-section {
-  padding: 64px 20px 48px 20px;
+  padding: 56px 20px 64px 20px; /* sm:pt-20 sm:pb-20 md:pt-24 md:pb-24 */
   text-align: center;
   position: relative;
 }
@@ -181,53 +196,57 @@ img, svg {
 }
 
 .hero-avatar {
-  width: 140px;
-  height: 140px;
+  width: 144px; /* sm:w-36 md:w-40 */
+  height: 144px;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12), 0 12px 36px rgba(0, 0, 0, 0.6);
-  background: #18181b;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.13), 0 16px 40px rgba(0, 0, 0, 0.8);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .hero-name {
-  font-size: clamp(2.4rem, 5vw, 3.8rem);
-  font-weight: 800;
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 5vw, 3.75rem); /* text-4xl sm:text-5xl md:text-6xl */
+  font-weight: 700;
   letter-spacing: -0.035em;
-  line-height: 1.08;
+  line-height: 1.05;
   color: var(--text-white);
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .hero-title {
-  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem); /* text-xl sm:text-2xl */
   font-weight: 500;
-  color: var(--text-secondary);
-  margin-bottom: 10px;
+  color: var(--text-white);
+  margin-bottom: 12px;
 }
 
 .hero-exp-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-family: var(--font-mono);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-subtle);
   padding: 4px 14px;
   border-radius: var(--radius-full);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .hero-bio {
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--text-muted);
-  max-width: 62ch;
-  margin: 0 auto 32px auto;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.8vw, 1.125rem); /* text-base sm:text-lg */
+  line-height: 1.7;
+  color: var(--text-body);
+  max-width: 60ch;
+  margin: 0 auto 36px auto;
 }
 
-/* Hero Action CTAs */
+/* Hero Action CTAs (Exact Seera primary & secondary CTA) */
 .hero-actions {
   display: flex;
   align-items: center;
@@ -243,37 +262,39 @@ img, svg {
   gap: 8px;
   background: var(--text-white);
   color: #000000 !important;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 600;
-  padding: 13px 28px;
+  padding: 14px 28px;
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
   transition: var(--transition);
 }
 
 .btn-primary-cta:hover {
   background: #e4e4e7;
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
 }
 
 .btn-secondary-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--text-white);
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 600;
-  padding: 13px 26px;
+  padding: 14px 28px;
   border-radius: var(--radius-md);
   transition: var(--transition);
 }
 
 .btn-secondary-cta:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
   transform: translateY(-2px);
 }
 
@@ -292,10 +313,11 @@ img, svg {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
   font-weight: 500;
-  color: var(--text-muted);
-  background: var(--bg-card);
+  color: var(--text-body);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-subtle);
   padding: 6px 14px;
   border-radius: var(--radius-full);
@@ -304,100 +326,111 @@ img, svg {
 
 .social-pill:hover {
   color: var(--text-white);
-  background: var(--bg-card-hover);
+  background: rgba(255, 255, 255, 0.08);
   border-color: var(--border-hover);
   transform: translateY(-1px);
 }
 
 .social-pill.accent-pill {
-  color: #fbbf24;
-  border-color: rgba(251, 191, 36, 0.25);
-  background: rgba(251, 191, 36, 0.05);
+  color: var(--text-white);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
 }
+
 .social-pill.accent-pill:hover {
-  background: rgba(251, 191, 36, 0.12);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 /* ==========================================================================
    METRICS BAR (High-Impact Highlight Cards)
    ========================================================================== */
 .metrics-section {
-  padding: 24px 20px 48px 20px;
+  padding: 12px 20px 48px 20px;
 }
 
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .metric-card {
-  background: var(--bg-card);
+  background: var(--bg-card-subtle);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 20px 22px;
+  padding: 22px 20px;
   transition: var(--transition);
 }
 
 .metric-card:hover {
   border-color: var(--border-hover);
-  background: var(--bg-card-hover);
+  background: rgba(255, 255, 255, 0.04);
   transform: translateY(-2px);
 }
 
 .metric-val {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--text-white);
   line-height: 1.1;
   margin-bottom: 6px;
 }
 
 .metric-lbl {
+  font-family: var(--font-sans);
   font-size: 13px;
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* ==========================================================================
    GENERIC SECTION SHELL
    ========================================================================== */
 .content-section {
-  padding: 56px 20px;
-  scroll-margin-top: 72px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 64px 20px 72px 20px; /* py-14 sm:py-16 md:py-20 */
+  scroll-margin-top: 56px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Alternating subtle background as implemented in Seera */
+.content-section:nth-of-type(even) {
+  background-color: rgba(255, 255, 255, 0.02);
 }
 
 .section-title {
-  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-family: var(--font-sans);
+  font-size: clamp(1.875rem, 3.5vw, 2.25rem); /* text-3xl sm:text-4xl */
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--text-white);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .section-subtitle {
+  font-family: var(--font-sans);
   font-size: 15px;
   color: var(--text-muted);
   margin-bottom: 36px;
 }
 
 /* ==========================================================================
-   SECTION 1: WORK EXPERIENCE (Seera Timeline Style)
+   SECTION 1: WORK EXPERIENCE (Exact Seera Split Timeline)
    ========================================================================== */
 .experience-list {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 32px;
 }
 
 .exp-entry {
   display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 28px;
+  grid-template-columns: 11rem 1fr; /* Exact Seera: md:grid-cols-[11rem_1fr] */
+  gap: 32px;
   padding-bottom: 36px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .exp-entry:last-child {
@@ -406,8 +439,9 @@ img, svg {
 }
 
 .exp-period {
+  font-family: var(--font-mono);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
   padding-top: 4px;
   letter-spacing: -0.01em;
@@ -416,7 +450,7 @@ img, svg {
 .exp-period-sub {
   font-size: 12.5px;
   color: var(--text-faint);
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .exp-body {
@@ -425,29 +459,33 @@ img, svg {
 }
 
 .exp-role-title {
-  font-size: 22px;
-  font-weight: 800;
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem); /* text-xl sm:text-2xl */
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text-white);
   margin-bottom: 4px;
 }
 
 .exp-company-line {
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--text-white);
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
 }
 
 .career-ladder-pill {
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
   color: var(--text-muted);
   background: rgba(255, 255, 255, 0.05);
-  padding: 2px 10px;
+  padding: 3px 10px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
 }
@@ -457,14 +495,13 @@ img, svg {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 24px 26px;
+  padding: 24px;
   margin-bottom: 20px;
   transition: var(--transition);
 }
 
 .client-project-card:hover {
   border-color: var(--border-hover);
-  background: var(--bg-card-hover);
 }
 
 .client-top-row {
@@ -477,14 +514,17 @@ img, svg {
 }
 
 .client-name-title {
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 700;
   color: var(--text-white);
 }
 
 .client-meta {
+  font-family: var(--font-sans);
   font-size: 13px;
   color: var(--text-muted);
+  margin-top: 2px;
 }
 
 .impact-strip {
@@ -497,12 +537,13 @@ img, svg {
 .impact-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 12.5px;
-  font-weight: 600;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-white);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-hover);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 4px 12px;
   border-radius: var(--radius-full);
 }
@@ -515,13 +556,14 @@ img, svg {
 }
 
 .tech-tag {
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--text-body);
   background: var(--bg-chip);
   border: 1px solid var(--border-subtle);
   padding: 3px 10px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
 }
 
 .exp-bullets {
@@ -530,6 +572,7 @@ img, svg {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  font-family: var(--font-sans);
   font-size: 14.5px;
   line-height: 1.6;
 }
@@ -539,7 +582,7 @@ img, svg {
 }
 
 /* ==========================================================================
-   SECTION 2: SKILLS & TECHNICAL DOMAINS
+   SECTION 2: SKILLS & TECHNICAL DOMAINS (Exact Seera skill_categories)
    ========================================================================== */
 .skills-controls-row {
   display: flex;
@@ -563,6 +606,7 @@ img, svg {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-subtle);
   color: var(--text-white);
+  font-family: var(--font-sans);
   font-size: 14px;
   outline: none;
   transition: var(--transition);
@@ -594,7 +638,7 @@ img, svg {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 24px 26px;
   display: flex;
   flex-direction: column;
   transition: var(--transition);
@@ -602,23 +646,21 @@ img, svg {
 
 .skill-domain-card:hover {
   border-color: var(--border-hover);
-  background: var(--bg-card-hover);
-  transform: translateY(-2px);
 }
 
 .domain-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: 14px;
+  margin-bottom: 10px;
 }
 
 .domain-icon {
-  font-size: 24px;
+  font-size: 22px;
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
@@ -627,43 +669,46 @@ img, svg {
 }
 
 .domain-title {
-  font-size: 17px;
+  font-family: var(--font-sans);
+  font-size: 18px;
   font-weight: 700;
   color: var(--text-white);
 }
 
 .domain-desc {
-  font-size: 13px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
   color: var(--text-muted);
   margin-bottom: 18px;
+  line-height: 1.5;
 }
 
 .skill-chips-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
   margin-top: auto;
 }
 
 .skill-pill {
+  font-family: var(--font-mono);
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border-subtle);
-  padding: 5px 12px;
+  color: var(--text-white);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 12px;
   border-radius: var(--radius-sm);
   transition: var(--transition);
 }
 
 .skill-pill:hover {
-  color: var(--text-white);
-  border-color: var(--border-hover);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .skill-pill.highlight {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.18);
   border-color: #ffffff;
   color: #ffffff;
   font-weight: 700;
@@ -690,12 +735,10 @@ img, svg {
 
 .award-card:hover {
   border-color: var(--border-hover);
-  background: var(--bg-card-hover);
-  transform: translateY(-2px);
 }
 
 .award-icon-box {
-  font-size: 28px;
+  font-size: 26px;
   line-height: 1;
   flex-shrink: 0;
   padding-top: 2px;
@@ -715,14 +758,16 @@ img, svg {
 }
 
 .award-name {
+  font-family: var(--font-sans);
   font-size: 17px;
   font-weight: 700;
   color: var(--text-white);
 }
 
 .award-date {
+  font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
   background: rgba(255, 255, 255, 0.06);
   padding: 2px 8px;
@@ -730,13 +775,15 @@ img, svg {
 }
 
 .award-org {
+  font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--text-white);
   margin-bottom: 8px;
 }
 
 .award-text {
+  font-family: var(--font-sans);
   font-size: 13.5px;
   color: var(--text-muted);
   line-height: 1.55;
@@ -749,7 +796,7 @@ img, svg {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 24px 28px;
+  padding: 26px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -758,6 +805,7 @@ img, svg {
 }
 
 .edu-degree {
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 700;
   color: var(--text-white);
@@ -765,6 +813,7 @@ img, svg {
 }
 
 .edu-college {
+  font-family: var(--font-sans);
   font-size: 14px;
   color: var(--text-muted);
 }
@@ -774,18 +823,20 @@ img, svg {
 }
 
 .edu-dates {
-  font-size: 13.5px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   color: var(--text-muted);
   margin-bottom: 6px;
 }
 
 .edu-score-pill {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: #000000;
   background: var(--text-white);
-  padding: 2px 10px;
+  padding: 3px 12px;
   border-radius: var(--radius-full);
 }
 
@@ -793,9 +844,10 @@ img, svg {
    FOOTER
    ========================================================================== */
 .site-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border-subtle);
   padding: 40px 20px;
   margin-top: 40px;
+  font-family: var(--font-sans);
   font-size: 13.5px;
   color: var(--text-muted);
 }
@@ -818,12 +870,15 @@ img, svg {
     grid-template-columns: 1fr;
     gap: 10px;
   }
+
   .exp-period {
     padding-top: 0;
   }
+
   .edu-meta-right {
     text-align: left;
   }
+
   .nav-links {
     display: none;
   }
