@@ -883,7 +883,7 @@
   <!-- Global Floating Hover & Click Popover for Why Hire Me -->
   <div class="cascade-hover-popover" id="cascade-hover-popover"></div>
 
-  <script type="module">
+  <script>
     function esc(str = '') {
       return String(str)
         .replaceAll('&', '&amp;')
@@ -895,14 +895,29 @@
 
     async function initPage() {
       try {
+        console.log('[Portfolio] Fetching why_hire_me.json...');
         const res = await fetch(`assets/data/why_hire_me.json?_t=${Date.now()}`);
+        if (!res.ok) {
+          throw new Error(`HTTP error ${res.status}: ${res.statusText}`);
+        }
         const data = await res.json();
+        console.log('[Portfolio] Loaded data successfully with stages:', data.stages?.length);
 
         renderHeadline(data.headline);
         renderWhyHireMeCascade(document.getElementById('why-hire-me-section'), data);
         renderSkillsLevel3(document.getElementById('skills-section'), data);
       } catch (err) {
-        console.error('Failed to load portfolio cascade JSON:', err);
+        console.error('[Portfolio] Failed to load portfolio cascade JSON:', err);
+        const container = document.getElementById('why-hire-me-section');
+        if (container) {
+          container.innerHTML = `
+            <div style="background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); border-radius: 12px; padding: 24px; color: #fca5a5; font-family: monospace; margin: 20px 0;">
+              <h3 style="margin-bottom: 8px; color: #ef4444;">⚠️ Failed to load portfolio data</h3>
+              <p>${esc(err.message)}</p>
+              <p style="margin-top: 10px; font-size: 12px; color: #94a3b8;">Make sure assets/data/why_hire_me.json is available and python http.server is running.</p>
+            </div>
+          `;
+        }
       }
     }
 
@@ -1533,7 +1548,12 @@
       `;
     }
 
-    document.addEventListener('DOMContentLoaded', initPage);
+    // Execute immediately if DOM is ready, or wait for DOMContentLoaded
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPage);
+    } else {
+      initPage();
+    }
   </script>
 </body>
 
