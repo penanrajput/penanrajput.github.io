@@ -1040,7 +1040,8 @@
       }
 
       function renderDetailCard(id) {
-        const detailData = nodeDetails[id];
+        // Only render detail card for Level 3 technologies
+        const detailData = nodeDetails[id] || nodeDetails[activeL3Id];
         const detailContainer = container.querySelector('#why-detail-container');
         if (!detailData || !detailContainer) return;
 
@@ -1153,7 +1154,7 @@
               <span>📋</span>
               <span>Why You Should Hire Me</span>
             </h2>
-            <p class="section-main-sub">Click or hover any card in Level 1 ➔ Level 2 ➔ Level 3 to inspect production execution &amp; impact</p>
+            <p class="section-main-sub">Click Level 1 ➔ Level 2 to expand, hover or click Level 3 to inspect practical execution &amp; production impact</p>
           </div>
 
           <div class="cascade-shell">
@@ -1218,15 +1219,19 @@
 
         renderDetailCard(currentLockedId);
 
-        // Attach listeners for Why Hire Me cards (hover + click)
+        // Attach listeners for Why Hire Me cards: A/B/C popup is ONLY for Level 3
         const nodeEls = container.querySelectorAll('.cascade-node');
         nodeEls.forEach(el => {
           const id = el.getAttribute('data-id');
           const level = parseInt(el.getAttribute('data-level'), 10);
 
           el.addEventListener('mouseenter', () => {
-            showHoverPopup(el, id);
-            renderDetailCard(id);
+            if (level === 3) {
+              showHoverPopup(el, id);
+              renderDetailCard(id);
+            } else {
+              hideHoverPopup();
+            }
           });
 
           el.addEventListener('mouseleave', () => {
@@ -1235,7 +1240,7 @@
 
           el.addEventListener('click', (e) => {
             e.stopPropagation();
-            currentLockedId = id;
+            hideHoverPopup();
 
             if (level === 1) {
               if (activeL1Id === id && isL1Expanded) {
@@ -1251,8 +1256,6 @@
                   if (newDm.techs && newDm.techs.length > 0) {
                     activeL3Id = newDm.techs[0].id;
                     currentLockedId = newDm.techs[0].id;
-                  } else {
-                    currentLockedId = newDm.id;
                   }
                 }
               }
@@ -1267,8 +1270,6 @@
                 if (newDm && newDm.techs && newDm.techs.length > 0) {
                   activeL3Id = newDm.techs[0].id;
                   currentLockedId = newDm.techs[0].id;
-                } else {
-                  currentLockedId = id;
                 }
               }
             } else if (level === 3) {
@@ -1278,12 +1279,15 @@
 
             renderView();
 
-            requestAnimationFrame(() => {
-              const clickedEl = container.querySelector(`.cascade-node[data-id="${id}"]`);
-              if (clickedEl) {
-                showHoverPopup(clickedEl, id);
-              }
-            });
+            // ONLY show popup for Level 3 on click
+            if (level === 3) {
+              requestAnimationFrame(() => {
+                const clickedEl = container.querySelector(`.cascade-node[data-id="${id}"]`);
+                if (clickedEl) {
+                  showHoverPopup(clickedEl, id);
+                }
+              });
+            }
           });
         });
 
