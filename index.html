@@ -3,126 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Penan Rajput | Senior Java Spring Boot Backend Developer</title>
-  <meta name="description" content="Portfolio, Work Experience, Skills Matrix &amp; Honors Awards of Penan Rajput — Senior Java Spring Boot &amp; Telecom Telemetry Engineer." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230d9488'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
+  <title>Penan Rajput — Senior Java Spring Boot Backend Developer</title>
+  <meta name="description" content="Portfolio of Penan Rajput — Senior Java Spring Boot Backend Developer specializing in high-throughput telecom telemetry, microservices, and distributed systems." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'><circle cx='12' cy='12' r='10'/></svg>" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
 
-  <!-- Sticky Scroll Header (Appears past the Hero Profile) -->
-  <header id="sticky-header" class="sticky-scroll-header" aria-label="Sticky Profile Header">
-    <div class="sticky-inner">
-      <div class="sticky-profile">
+  <!-- Minimalist Sticky Top Navigation (Seera Style) -->
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="#top" class="nav-brand">
         <img
+          id="nav-avatar"
           src="https://i.ibb.co/pW7KNSM/profile-pic.png"
           alt="Penan Rajput"
-          class="sticky-avatar"
-          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%230d9488%22><circle cx=%2212%22 cy=%228%22 r=%224%22/><path d=%22M4 20c0-4 4-6 8-6s8 2 8 6%22/></svg>'"
+          class="nav-brand-avatar"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23ffffff%22><circle cx=%2212%22 cy=%228%22 r=%224%22/><path d=%22M4 20c0-4 4-6 8-6s8 2 8 6%22/></svg>'"
         />
-        <div>
-          <div class="sticky-name">PENAN RAJPUT</div>
-          <div class="sticky-role">Senior Backend Developer • Tech Mahindra</div>
-        </div>
-      </div>
+        <span>PENAN RAJPUT</span>
+      </a>
 
-      <nav class="sticky-nav-links" aria-label="Section Quick Links">
-        <a href="#experience-section" class="sticky-nav-link"><span>💼</span> <span>Experience</span></a>
-        <a href="#skills-section" class="sticky-nav-link"><span>🛠️</span> <span>Skills</span></a>
-        <a href="#awards-section" class="sticky-nav-link"><span>🌟</span> <span>Awards</span></a>
+      <nav class="nav-links" aria-label="Page Sections">
+        <a href="#experience-section" class="nav-link">Experience</a>
+        <a href="#skills-section" class="nav-link">Skills</a>
+        <a href="#awards-section" class="nav-link">Awards</a>
+        <a href="#education-section" class="nav-link">Education</a>
       </nav>
 
-      <div>
-        <a href="https://drive.google.com/file/d/12bnuyBTL2lxNnSRdRt2mX3UiwThDn9_g/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="sticky-cta-btn" id="sticky-resume-btn">
-          <span>⬇</span>
+      <div class="nav-actions">
+        <a
+          href="https://drive.google.com/file/d/12bnuyBTL2lxNnSRdRt2mX3UiwThDn9_g/view?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-resume-nav"
+          id="nav-resume-btn"
+        >
           <span>Resume</span>
+          <span>↗</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Header & Profile Banner -->
-  <header class="hero-banner">
-    <div class="hero-inner">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span id="status-text">Open to Senior Backend / Java / Microservices Roles</span>
-      </div>
-
-      <div class="hero-profile-row">
+  <!-- Hero Profile Section -->
+  <section class="hero-section" id="top">
+    <div class="container">
+      <div class="hero-avatar-wrap">
         <img
           id="hero-avatar"
           src="https://i.ibb.co/pW7KNSM/profile-pic.png"
           alt="Penan Rajput"
           class="hero-avatar"
-          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%230d9488%22><circle cx=%2212%22 cy=%228%22 r=%224%22/><path d=%22M4 20c0-4 4-6 8-6s8 2 8 6%22/></svg>'"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23ffffff%22><circle cx=%2212%22 cy=%228%22 r=%224%22/><path d=%22M4 20c0-4 4-6 8-6s8 2 8 6%22/></svg>'"
         />
-        <h1 class="candidate-name" id="hero-name">PENAN RAJPUT</h1>
-        <div class="candidate-title" id="hero-title-line">
-          <span class="role-highlight" id="hero-designation">Senior Java Spring Boot Backend Developer</span>
-          <span class="separator">•</span>
-          <span class="company-name" id="hero-company">Tech Mahindra</span>
-        </div>
-        <p class="domain-tagline" id="hero-tagline">
-          Telecom Telemetry • High-Throughput Microservices • Distributed Systems • Event-Driven Architecture
-        </p>
       </div>
 
-      <div class="contact-strip" id="contact-strip">
+      <h1 class="hero-name" id="hero-name">PENAN RAJPUT</h1>
+      <p class="hero-title" id="hero-title">Senior Java Spring Boot Backend Developer • Tech Mahindra</p>
+      
+      <div>
+        <span class="hero-exp-pill">4.6+ years of experience • Telecom Telemetry</span>
+      </div>
+
+      <p class="hero-bio" id="hero-bio">
+        Experienced Senior Java Backend Developer with 4.6+ years of experience in designing and deploying scalable backend systems in the Telecom domain. Proficient in Java, Spring Boot, and Microservices architecture, with a strong focus on building resilient APIs and enterprise-grade applications.
+      </p>
+
+      <!-- Primary Action Buttons -->
+      <div class="hero-actions">
+        <a href="mailto:penanrajput1998@gmail.com" class="btn-primary-cta" id="btn-get-in-touch">
+          <span>Get in touch</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <a
+          href="https://drive.google.com/file/d/12bnuyBTL2lxNnSRdRt2mX3UiwThDn9_g/view?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary-cta"
+          id="btn-download-resume"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download Resume</span>
+        </a>
+      </div>
+
+      <!-- Social & Direct Contact Links -->
+      <div class="hero-social-strip" id="hero-social-strip">
         <!-- Populated dynamically by app.js -->
       </div>
     </div>
-  </header>
+  </section>
 
-  <!-- Quick KPI Counter Bar -->
-  <section class="kpi-section" aria-label="Key Career Highlights">
-    <div class="kpi-grid" id="kpi-grid">
-      <!-- Populated dynamically by app.js -->
+  <!-- Key Metrics Counter Bar -->
+  <section class="metrics-section">
+    <div class="container">
+      <div class="metrics-grid" id="metrics-grid">
+        <!-- Populated dynamically by app.js -->
+      </div>
     </div>
   </section>
 
-  <!-- Main Single-Page Continuous Content (Top to Down) -->
-  <main class="main-container">
-
-    <!-- Quick Jump Anchor Pills -->
-    <nav class="section-jump-nav" aria-label="Jump to Section">
-      <a href="#experience-section" class="jump-pill">
-        <span>💼</span>
-        <span>Work Experience</span>
-      </a>
-      <a href="#skills-section" class="jump-pill">
-        <span>🛠️</span>
-        <span>Technical Skills</span>
-      </a>
-      <a href="#awards-section" class="jump-pill">
-        <span>🌟</span>
-        <span>Honors &amp; Awards</span>
-      </a>
-    </nav>
+  <!-- Main Content Sections (Row-Wise Top to Down) -->
+  <main class="container">
 
     <!-- 1. Work Experience & Multi-Client Projects -->
-    <section id="experience-section" class="content-section" aria-label="Work Experience &amp; Multi-Client Projects">
-      <!-- Populated dynamically by app.js -->
+    <section id="experience-section" class="content-section" aria-label="Work Experience">
+      <!-- Populated dynamically by views.js -->
     </section>
 
     <!-- 2. Skills & Technical Domains -->
-    <section id="skills-section" class="content-section" aria-label="Skills &amp; Technical Domains">
-      <!-- Populated dynamically by app.js -->
+    <section id="skills-section" class="content-section" aria-label="Skills &amp; Expertise">
+      <!-- Populated dynamically by views.js -->
     </section>
 
-    <!-- 3. Honors & Work Awards (All Tech Mahindra) -->
-    <section id="awards-section" class="content-section" aria-label="Honors &amp; Work Awards">
-      <!-- Populated dynamically by app.js -->
+    <!-- 3. Honors & Work Awards (Tech Mahindra) -->
+    <section id="awards-section" class="content-section" aria-label="Honors &amp; Awards">
+      <!-- Populated dynamically by views.js -->
+    </section>
+
+    <!-- 4. Academic Education -->
+    <section id="education-section" class="content-section" aria-label="Education">
+      <!-- Populated dynamically by views.js -->
     </section>
 
   </main>
 
-  <!-- Footer -->
+  <!-- Minimalist Footer -->
   <footer class="site-footer">
-    <p>
-      <strong>Penan Rajput</strong> • Senior Java Spring Boot Backend Developer •
-      <a href="https://github.com/penanrajput/resume-site" target="_blank" rel="noopener noreferrer">GitHub Pages Static App</a>
-    </p>
+    <div class="footer-inner">
+      <div>
+        <strong>Penan Rajput</strong> • Senior Java Spring Boot Backend Developer • Tech Mahindra
+      </div>
+      <div>
+        Hosted on <a href="https://github.com/penanrajput/resume-site" target="_blank" rel="noopener noreferrer" style="color:var(--text-white); text-decoration:underline;">GitHub Pages</a>
+      </div>
+    </div>
   </footer>
 
   <script type="module" src="assets/js/app.js"></script>
