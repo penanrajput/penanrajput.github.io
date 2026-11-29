@@ -225,11 +225,11 @@
     .cascade-columns-layout {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 40px 1fr 40px 1fr;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr;
       align-items: start;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1080px) {
       .cascade-columns-layout {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -275,6 +275,13 @@
       marker-end: url(#arrow-purple);
     }
 
+    .path-emerald {
+      stroke: #10b981;
+      stroke-width: 2.2px;
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.7));
+      marker-end: url(#arrow-emerald);
+    }
+
     .cascade-column {
       display: flex;
       flex-direction: column;
@@ -317,6 +324,11 @@
 
     .col-hdr-3 .col-step-num {
       background: #059669;
+      color: #ffffff;
+    }
+
+    .col-hdr-4 .col-step-num {
+      background: #d97706;
       color: #ffffff;
     }
 
@@ -393,6 +405,16 @@
 
     .l3-node.is-active .node-title {
       color: #34d399 !important;
+    }
+
+    .l4-node.is-active {
+      background: rgba(245, 158, 11, 0.08) !important;
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.28) !important;
+    }
+
+    .l4-node.is-active .node-title {
+      color: #fbbf24 !important;
     }
 
     .node-main-row {
@@ -923,6 +945,11 @@
                 impact: tc.impact
               };
             }
+            // Auto-assign Level 4 IDs
+            const subtechs = tc.subtechs || tc.items || tc.level4 || [];
+            subtechs.forEach((sub, subIdx) => {
+              sub.id = sub.id || `${tc.id}-sub-${subIdx}`;
+            });
           });
         });
       });
@@ -934,6 +961,10 @@
       let isL2Expanded = true;
 
       let activeL3Id = stages[0]?.domains[0]?.techs[0]?.id || 's-0-d-0-t-0';
+      let isL3Expanded = true;
+
+      const firstSubs = stages[0]?.domains[0]?.techs[0]?.subtechs || stages[0]?.domains[0]?.techs[0]?.items || [];
+      let activeL4Id = firstSubs[0]?.id || '';
       let currentLockedId = activeL3Id;
 
       function getActiveStage() {
@@ -1105,7 +1136,7 @@
           }).join('');
         }
 
-        // Column 3: Level 3 Technologies (Minimal: Icon + Title + Leaf Dot)
+        // Column 3: Level 3 Technologies (Minimal: Icon + Title + Leaf Dot / Toggle)
         const techs = currentDomain?.techs || [];
         let col3Html = '';
         if (!isL1Expanded || !isL2Expanded) {
@@ -1113,13 +1144,44 @@
         } else {
           col3Html = techs.map((tc, i) => {
             const isActive = tc.id === activeL3Id;
+            const subs = tc.subtechs || tc.items || tc.level4 || [];
+            const hasSubs = subs.length > 0;
             const cls = isActive ? 'cascade-node l3-node is-active' : 'cascade-node l3-node';
             const arrowDown = i < techs.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+            const indicator = hasSubs
+              ? `<span class="expand-toggle-icon" title="${isActive && isL3Expanded ? 'Collapse Level 4' : 'Expand Level 4'}">${isActive && isL3Expanded ? '−' : '+'}</span>`
+              : `<span class="leaf-dot-icon"></span>`;
             return `
               <div class="${cls}" data-id="${tc.id}" data-level="3" role="button" tabindex="0">
                 <div class="node-main-row">
                   <span class="node-icon">${esc(tc.icon)}</span>
                   <h4 class="node-title">${esc(tc.title)}</h4>
+                  ${indicator}
+                </div>
+              </div>
+              ${arrowDown}
+            `;
+          }).join('');
+        }
+
+        // Column 4: Level 4 Sub-topics / Components (Minimal: Icon + Title)
+        const currentTech = getActiveTech(currentDomain);
+        const subtechs = currentTech?.subtechs || currentTech?.items || currentTech?.level4 || [];
+        let col4Html = '';
+        if (!isL1Expanded || !isL2Expanded || !isL3Expanded) {
+          col4Html = '<div class="empty-column-state">Click <strong>+</strong> on any Technology to expand</div>';
+        } else if (subtechs.length === 0) {
+          col4Html = '<div class="empty-column-state">No Level 4 sub-topics added yet</div>';
+        } else {
+          col4Html = subtechs.map((sub, i) => {
+            const isActive = sub.id === activeL4Id;
+            const cls = isActive ? 'cascade-node l4-node is-active' : 'cascade-node l4-node';
+            const arrowDown = i < subtechs.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+            return `
+              <div class="${cls}" data-id="${sub.id}" data-level="4" role="button" tabindex="0">
+                <div class="node-main-row">
+                  <span class="node-icon">${esc(sub.icon || '⚡')}</span>
+                  <h4 class="node-title">${esc(sub.title || '')}</h4>
                   <span class="leaf-dot-icon"></span>
                 </div>
               </div>
@@ -1134,7 +1196,7 @@
               <span>📋</span>
               <span>Why You Should Hire Me</span>
             </h2>
-            <p class="section-main-sub">Click Level 1 ➔ Level 2 to expand, hover or click Level 3 to inspect practical execution &amp; production impact</p>
+            <p class="section-main-sub">Click Level 1 ➔ Level 2 ➔ Level 3 to expand, hover or click Level 3 to inspect practical execution &amp; production impact</p>
           </div>
 
           <div class="cascade-shell">
@@ -1147,9 +1209,13 @@
                   <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a855f7" />
                   </marker>
+                  <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10b981" />
+                  </marker>
                 </defs>
                 <path id="why-svg-path-1" class="cascade-flow-path path-cyan" />
                 <path id="why-svg-path-2" class="cascade-flow-path path-purple" />
+                <path id="why-svg-path-3" class="cascade-flow-path path-emerald" />
               </svg>
 
               <!-- Column 1 -->
@@ -1190,6 +1256,20 @@
                   </div>
                 </div>
                 <div class="cascade-nodes-list">${col3Html}</div>
+              </div>
+
+              <div class="cascade-col-gutter"></div>
+
+              <!-- Column 4 -->
+              <div class="cascade-column">
+                <div class="column-header col-hdr-4">
+                  <span class="col-step-num">4</span>
+                  <div class="col-hdr-text">
+                    <span class="col-hdr-title">Level 4: Sub-topics</span>
+                    <span class="col-hdr-sub">${(isL1Expanded && isL2Expanded && isL3Expanded) ? subtechs.length : 0} Components</span>
+                  </div>
+                </div>
+                <div class="cascade-nodes-list">${col4Html}</div>
               </div>
             </div>
           </div>
@@ -1235,7 +1315,10 @@
                   const newDm = newStage.domains[0];
                   if (newDm.techs && newDm.techs.length > 0) {
                     activeL3Id = newDm.techs[0].id;
+                    isL3Expanded = true;
                     currentLockedId = newDm.techs[0].id;
+                    const subs = newDm.techs[0].subtechs || newDm.techs[0].items || newDm.techs[0].level4 || [];
+                    activeL4Id = subs[0]?.id || '';
                   }
                 }
               }
@@ -1249,12 +1332,26 @@
                 const newDm = (currentSt.domains || []).find(d => d.id === id);
                 if (newDm && newDm.techs && newDm.techs.length > 0) {
                   activeL3Id = newDm.techs[0].id;
+                  isL3Expanded = true;
                   currentLockedId = newDm.techs[0].id;
+                  const subs = newDm.techs[0].subtechs || newDm.techs[0].items || newDm.techs[0].level4 || [];
+                  activeL4Id = subs[0]?.id || '';
                 }
               }
             } else if (level === 3) {
-              activeL3Id = id;
+              if (activeL3Id === id && isL3Expanded) {
+                isL3Expanded = false;
+              } else {
+                activeL3Id = id;
+                isL3Expanded = true;
+                const currentDm = getActiveDomain(getActiveStage());
+                const newTc = (currentDm.techs || []).find(t => t.id === id);
+                const subs = newTc?.subtechs || newTc?.items || newTc?.level4 || [];
+                activeL4Id = subs[0]?.id || '';
+              }
               currentLockedId = id;
+            } else if (level === 4) {
+              activeL4Id = id;
             }
 
             renderView();
@@ -1280,18 +1377,21 @@
         const layout = container.querySelector('#why-cascade-layout');
         const path1 = container.querySelector('#why-svg-path-1');
         const path2 = container.querySelector('#why-svg-path-2');
+        const path3 = container.querySelector('#why-svg-path-3');
 
         if (!layout || !path1 || !path2) return;
 
-        if (window.innerWidth <= 960 || !isL1Expanded) {
+        if (window.innerWidth <= 1080 || !isL1Expanded) {
           path1.setAttribute('d', '');
           path2.setAttribute('d', '');
+          if (path3) path3.setAttribute('d', '');
           return;
         }
 
         const activeL1 = container.querySelector(`.l1-node[data-id="${activeL1Id}"]`);
         const activeL2 = container.querySelector(`.l2-node[data-id="${activeL2Id}"]`);
         const activeL3 = container.querySelector(`.l3-node[data-id="${activeL3Id}"]`);
+        const activeL4 = container.querySelector(`.l4-node[data-id="${activeL4Id}"]`);
 
         const layoutRect = layout.getBoundingClientRect();
 
@@ -1328,6 +1428,26 @@
 
           path2.setAttribute('d', `M ${x3} ${y3} C ${cx3} ${y3}, ${cx4} ${y4}, ${x4 - 4} ${y4}`);
         } else {
+          path2.setAttribute('d', '');
+        }
+
+        if (isL3Expanded && activeL3 && activeL4 && path3) {
+          const r3 = activeL3.getBoundingClientRect();
+          const r4 = activeL4.getBoundingClientRect();
+
+          const x5 = Math.round(r3.right - layoutRect.left);
+          const y5 = Math.round((r3.top + r3.bottom) / 2 - layoutRect.top);
+          const x6 = Math.round(r4.left - layoutRect.left);
+          const y6 = Math.round((r4.top + r4.bottom) / 2 - layoutRect.top);
+
+          const dx3 = x6 - x5;
+          const cx5 = x5 + Math.round(dx3 * 0.45);
+          const cx6 = x6 - Math.round(dx3 * 0.45);
+
+          path3.setAttribute('d', `M ${x5} ${y5} C ${cx5} ${y5}, ${cx6} ${y6}, ${x6 - 4} ${y6}`);
+        } else if (path3) {
+          path3.setAttribute('d', '');
+        }
           path2.setAttribute('d', '');
         }
       }

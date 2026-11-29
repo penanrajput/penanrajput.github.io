@@ -376,7 +376,7 @@
           "skill_name": "Databases & Storage Selection",
           "techs": [
             {
-              "title": "ClickHouse (Columnar Telemetry - Penan's primary production stack)",
+              "title": "ClickHouse (Columnar Telemetry)",
               "icon": "📈",
               "done": "Built and managed high-volume time-series telemetry ingestion engines creating ReplicatedMergeTree & ReplicatedReplacingMergeTree tables for massive scale (Penan's primary production stack).",
               "knowledge": "Deep columnar storage mechanics, vector execution, sorting key and primary key design, partitioning strategies, sharding with distributed tables, and ClickHouse Keeper replication.",
