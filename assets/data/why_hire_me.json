@@ -1,103 +1,332 @@
 {
   "headline": {
     "tag": "Straight from the heart",
+    "awardsPill": "5x Awards from Tech Mahindra",
     "title": "I am more than my resume.",
-    "subtitle": "I am hardworking — received 5x Awards from Tech Mahindra. When an issue happens in production at odd hours, I don't pass the buck: I dig into the logs, find the root cause, and fix it. That mindset of taking end-to-end ownership is why leadership recognized me with 5 work awards."
+    "subtitle": "I am hardworking — recognized with 5 work awards from Tech Mahindra. When an issue happens in production at odd hours, I don't pass the buck: I dig into the logs, find the root cause, and fix it. That mindset of taking end-to-end ownership is why leadership recognized me with 5 work awards."
   },
-  "sections": [
+  "graphConfig": {
+    "title": "Why You Should Hire Me — End-to-End Engineering Graph",
+    "badgeNeo": "Neo4j Pipeline Graph (LR)",
+    "badgeLevel": "Level 1 → Level 2 → Level 3",
+    "hint": "Hover or click any node to see ground-reality details below • Drag nodes • Zoom with scroll",
+    "cypherQuery": ":MATCH (s:Stage)-[:FLOWS_TO]->(next:Stage), (s)-[:HAS_DOMAIN]->(d:Domain)-[:USES]->(t:Tech) RETURN *"
+  },
+  "stageFlowRels": [
+    "DRIVES",
+    "PERSISTS_TO",
+    "VERIFIED_IN",
+    "PACKAGES_FOR",
+    "DEPLOYS_TO"
+  ],
+  "pipelineStages": [
     {
-      "id": "core-tech-infra",
-      "title": "1. Core Tech Stack & Infrastructure Breakdown",
-      "subtitle": "Hands-on work done on the ground, lessons learned the hard way, and real production impact.",
-      "col1": "Skill / Area",
-      "col2": "What I Have Done",
-      "col3": "What Knowledge I Gained",
-      "col4": "Business / Technical Impact",
-      "items": [
-        {
-          "skill": "Core Java",
-          "done": "Built foundational backend services, standalone batch tools, and socket processors using pure Core Java before touching heavy frameworks.",
-          "knowledge": "Deep understanding of JVM internals, multithreading, memory management, garbage collection, and how Java executes from the thread/memory level without framework magic.",
-          "impact": "Delivered stable, low-overhead core services and strong debugging capability down to the thread and memory level during production incidents."
-        },
-        {
-          "skill": "Spring Boot",
-          "done": "Designed and coded enterprise-grade Spring Boot microservices from scratch for large UK telecom clients (BT Group and 3UK).",
-          "knowledge": "Mastery of auto-configuration, Spring Security, JPA/Hibernate, REST API design, and distributed Saga transaction handling.",
-          "impact": "Accelerated feature delivery on tight sprint deadlines and comfortably supported 10× platform growth in the telecom domain."
-        },
-        {
-          "skill": "Redis",
-          "done": "Implemented caching layers for frequently accessed telecom customer and operational data.",
-          "knowledge": "Hands-on knowledge of caching patterns (Cache-Aside, Write-Through), eviction policies (LRU, TTL), data serialization, and avoiding cache stampedes.",
-          "impact": "Achieved 90% faster data retrieval and significantly reduced primary database read load."
-        },
-        {
-          "skill": "ClickHouse",
-          "done": "Handled high-volume time-series telemetry ingestion and created ReplicatedMergeTree & ReplicatedReplacingMergeTree tables from scratch.",
-          "knowledge": "Deep understanding of columnar storage, primary and sorting key indexing, sharding, replication across nodes, and deduplication mechanics.",
-          "impact": "Enabled sub-second analytical queries over massive time-series datasets with zero data loss across nodes."
-        },
-        {
-          "skill": "Alerting App (Kafka)",
-          "done": "Implemented an Alerting module in Spring Boot: all backend apps push telemetry events to Kafka, and the alerting app automatically dispatches Emails, creates JIRA tickets, and posts to Microsoft Teams channels.",
-          "knowledge": "Practical mastery of Kafka consumer groups, event pub/sub, alert throttling (preventing storm of duplicate alerts), and webhook integrations.",
-          "impact": "Quick identification of critical data loss, missing files, slow data ingestion, or sudden volume drops (<20% of baseline regular volume) before clients notice."
-        },
-        {
-          "skill": "Docker & Kubernetes",
-          "done": "Containerized Spring Boot services using multi-stage Docker builds and deployed container workloads onto Kubernetes pods using container registries like Harbor.",
-          "knowledge": "Strong grasp of multi-stage Docker builds, container networking, pod orchestration, resource limits (CPU/memory), and liveness/readiness health probes.",
-          "impact": "Ensured environment parity across dev/QA/prod, killed 'works on my machine' issues, and enabled smooth zero-downtime rolling deployments."
-        },
-        {
-          "skill": "CI/CD & Deployment",
-          "done": "Built automated Jenkins and GitLab CI/CD pipelines from scratch with automated testing gates.",
-          "knowledge": "End-to-end knowledge of build lifecycles, automated testing gates, artifact versioning, and zero-downtime deployment workflows.",
-          "impact": "Eliminated manual deployment errors and drastically shortened release turnaround times from hours to minutes."
-        },
-        {
-          "skill": "Observability",
-          "done": "Built practical Grafana dashboards and configured ELK (Elasticsearch, Logstash, Kibana) centralized log monitoring.",
-          "knowledge": "Practical understanding of monitoring both functional KPIs (API success/business flows) and non-functional metrics (latency, CPU/heap, throughput).",
-          "impact": "Reduced Mean Time to Detection (MTTD) and Mean Time to Resolution (MTTR) during production incidents."
-        },
-        {
-          "skill": "Sonatype Nexus",
-          "done": "Packaged and published shared internal libraries and compiled binaries to private Nexus repository for cross-service reuse.",
-          "knowledge": "Understanding of Maven artifact lifecycles, semantic versioning, dependency proxying, and private repository governance.",
-          "impact": "Eliminated code duplication across teams and standardized shared utilities across multiple microservices."
-        }
-      ]
+      "id": "l1-req",
+      "lines": ["1. Getting", "Requirement"],
+      "level": 1,
+      "l2": {
+        "id": "l2-req",
+        "lines": ["Domain &", "Scale Specs"],
+        "rel": "DEFINES",
+        "level": 2,
+        "l3": [
+          { "id": "l3-req-1", "lines": ["Telecom", "Workflows"], "rel": "CAPTURES" },
+          { "id": "l3-req-2", "lines": ["HLD &", "10× Sizing"], "rel": "MODELS" },
+          { "id": "l3-req-3", "lines": ["SLA &", "Alerts"], "rel": "ENFORCES" }
+        ]
+      }
     },
     {
-      "id": "problem-solving-arch",
-      "title": "2. Problem Solving & Architecture Breakdown",
-      "subtitle": "How I think about system design, code quality, and algorithmic efficiency.",
-      "col1": "Focus Area",
-      "col2": "What I Have Done",
-      "col3": "What Knowledge I Gained",
-      "col4": "Business / Technical Impact",
-      "items": [
-        {
-          "skill": "Scalable Apps (HLD & LLD)",
-          "done": "Architected horizontally scalable microservices using clean Low-Level Design (LLD) and High-Level Design (HLD) principles.",
-          "knowledge": "Trade-off analysis across stateless services, load balancing, partitioning, caching, and fault tolerance.",
-          "impact": "Built systems capable of absorbing 10× traffic and data growth without requiring architectural rewrites."
-        },
-        {
-          "skill": "DSA & Algorithmic Thinking",
-          "done": "Applied optimal data structures and algorithms to data-processing, aggregation, and lookup bottlenecks, backed by solving 469+ LeetCode problems.",
-          "knowledge": "Time/space complexity optimization, efficient collection selection, and algorithmic problem decomposition to avoid unintentional O(N²) traps.",
-          "impact": "Kept critical API paths and batch processors strictly within their SLA latency windows."
-        },
-        {
-          "skill": "Distributed Patterns (Spring Boot)",
-          "done": "Implemented Orchestration-based Saga workflows alongside Singleton, Abstract Factory, Adapter, and Observer patterns.",
-          "knowledge": "Managing distributed transactions without two-phase commit (2PC) locks, compensating rollbacks, and decoupled extensible code.",
-          "impact": "Maintained eventual consistency across microservices while keeping the codebase modular and easy to extend."
-        }
-      ]
+      "id": "l1-design",
+      "lines": ["2. Backend", "Design"],
+      "level": 1,
+      "l2": {
+        "id": "l2-design",
+        "lines": ["Spring Boot", "& LLD/HLD"],
+        "rel": "ARCHITECTS",
+        "level": 2,
+        "l3": [
+          { "id": "l3-des-1", "lines": ["Spring Boot", "& JPA"], "rel": "BUILT_WITH" },
+          { "id": "l3-des-2", "lines": ["Saga &", "Patterns"], "rel": "APPLIES" },
+          { "id": "l3-des-3", "lines": ["DSA", "(469+)"], "rel": "OPTIMIZES" }
+        ]
+      }
+    },
+    {
+      "id": "l1-data",
+      "lines": ["3. Data &", "Messaging"],
+      "level": 1,
+      "l2": {
+        "id": "l2-data",
+        "lines": ["Polyglot DB", "& Kafka"],
+        "rel": "POWERS",
+        "level": 2,
+        "l3": [
+          { "id": "l3-dat-1", "lines": ["ClickHouse", "& SQL/NoSQL"], "rel": "STORES_IN" },
+          { "id": "l3-dat-2", "lines": ["Redis", "Caching"], "rel": "CACHES" },
+          { "id": "l3-dat-3", "lines": ["Apache", "Kafka"], "rel": "STREAMS" }
+        ]
+      }
+    },
+    {
+      "id": "l1-qa",
+      "lines": ["4. Quality &", "Testing"],
+      "level": 1,
+      "l2": {
+        "id": "l2-qa",
+        "lines": ["Test &", "Code Gates"],
+        "rel": "VALIDATES",
+        "level": 2,
+        "l3": [
+          { "id": "l3-qa-1", "lines": ["JUnit &", "Mockito"], "rel": "TESTS" },
+          { "id": "l3-qa-2", "lines": ["Sonar &", "Snyk"], "rel": "SCANS" },
+          { "id": "l3-qa-3", "lines": ["Checkstyle", "& JaCoCo"], "rel": "VERIFIES" }
+        ]
+      }
+    },
+    {
+      "id": "l1-cicd",
+      "lines": ["5. Build &", "CI/CD"],
+      "level": 1,
+      "l2": {
+        "id": "l2-cicd",
+        "lines": ["Nexus &", "Pipelines"],
+        "rel": "AUTOMATES",
+        "level": 2,
+        "l3": [
+          { "id": "l3-ci-1", "lines": ["Sonatype", "Nexus"], "rel": "PUBLISHES" },
+          { "id": "l3-ci-2", "lines": ["Jenkins &", "GitLab CI"], "rel": "BUILDS" },
+          { "id": "l3-ci-3", "lines": ["Ansible &", "Swagger"], "rel": "PROVISIONS" }
+        ]
+      }
+    },
+    {
+      "id": "l1-deploy",
+      "lines": ["6. Deploying &", "Observability"],
+      "level": 1,
+      "l2": {
+        "id": "l2-deploy",
+        "lines": ["K8s, Grafana", "& Alerts"],
+        "rel": "RUNS_ON",
+        "level": 2,
+        "l3": [
+          { "id": "l3-dep-1", "lines": ["Docker &", "Kubernetes"], "rel": "DEPLOYS" },
+          { "id": "l3-dep-2", "lines": ["Grafana &", "ELK Stack"], "rel": "MONITORS" },
+          { "id": "l3-dep-3", "lines": ["Email, JIRA", "& Teams"], "rel": "ALERTS" }
+        ]
+      }
     }
-  ]
+  ],
+  "nodeDetails": {
+    "l1-req": {
+      "title": "Stage 1: Getting Requirement & Scope",
+      "icon": "📋",
+      "done": "Gathered core functional and non-functional requirements directly with UK telecom business analysts for BT Group and 3UK.",
+      "knowledge": "Learned to convert ambiguous client business needs into strict technical acceptance criteria, volume estimates, and SLA boundaries.",
+      "impact": "Zero scope creep during sprint cycles and 100% alignment between technical deliveries and client expectations."
+    },
+    "l2-req": {
+      "title": "Domain & Scale Specifications",
+      "icon": "📐",
+      "done": "Defined high-throughput telecom architecture specs and data flow models for processing millions of network cell metrics.",
+      "knowledge": "Understood telecom domain telemetry structures, peak ingestion rates, payload formats, and edge-case failure modes.",
+      "impact": "Designed data contracts upfront so microservices never choked under sudden network bursts."
+    },
+    "l3-req-1": {
+      "title": "Telecom Workflows",
+      "icon": "📶",
+      "done": "Captured network event lifecycles, billing mediation, and customer provisioning flows across British Telecom systems.",
+      "knowledge": "Learned end-to-end telecom operational realities and regulatory data retention compliance.",
+      "impact": "Delivered domain-aligned backend microservices adopted across multiple internal operational teams."
+    },
+    "l3-req-2": {
+      "title": "HLD & 10× Sizing",
+      "icon": "🌐",
+      "done": "Created High-Level Design (HLD) capacity models designed to handle 10× volume growth over multi-year operational cycles.",
+      "knowledge": "Trade-off analysis across stateless services, database partitioning, sharding keys, and memory budgeting.",
+      "impact": "Backend systems comfortably absorbed 10× platform growth without needing emergency architectural rewrites."
+    },
+    "l3-req-3": {
+      "title": "SLA & Alerting Boundaries",
+      "icon": "⏱️",
+      "done": "Defined strict p95 and p99 latency thresholds alongside maximum allowable downtime metrics for telecom APIs.",
+      "knowledge": "Understood business consequences of breached SLAs and how to set proactive warning thresholds before outages occur.",
+      "impact": "Maintained 99.9% uptime compliance across mission-critical customer-facing endpoints."
+    },
+    "l1-design": {
+      "title": "Stage 2: Backend Architecture & Design",
+      "icon": "🏛️",
+      "done": "Architected robust, horizontally scalable Spring Boot microservices using clean Low-Level Design (LLD) patterns.",
+      "knowledge": "Mastered modular system design, decoupling core business logic from database and transport layers.",
+      "impact": "Enabled independent service scaling, frictionless deployments, and fast developer onboarding."
+    },
+    "l2-design": {
+      "title": "Spring Boot & LLD/HLD",
+      "icon": "🍃",
+      "done": "Engineered microservices from scratch with Spring Boot, Spring Data JPA, and clean SOLID object-oriented design.",
+      "knowledge": "Deep mastery of auto-configuration, dependency injection lifecycles, and transaction boundary management.",
+      "impact": "Accelerated sprint feature delivery while keeping code clean, testable, and modular."
+    },
+    "l3-des-1": {
+      "title": "Spring Boot & JPA / Hibernate",
+      "icon": "☕",
+      "done": "Implemented enterprise REST APIs and database layers with Spring Boot and Spring Data JPA / Hibernate.",
+      "knowledge": "Optimized JPA entity relationships, avoided N+1 query traps, tuned connection pools (HikariCP), and handled indexing.",
+      "impact": "Reduced database query round-trips by 40% and delivered sub-50ms API response times."
+    },
+    "l3-des-2": {
+      "title": "Saga & Distributed Design Patterns",
+      "icon": "🔄",
+      "done": "Implemented Orchestration-based Saga workflows alongside Singleton, Abstract Factory, Adapter, and Observer patterns.",
+      "knowledge": "Learned to manage distributed transactions without heavy 2PC locks using compensating rollback mechanisms.",
+      "impact": "Guaranteed eventual consistency across microservices while keeping the codebase decoupled and easy to extend."
+    },
+    "l3-des-3": {
+      "title": "DSA & Algorithmic Problem Solving (469+ LeetCode)",
+      "icon": "⚡",
+      "done": "Applied optimal data structures and algorithmic thinking to in-memory processing pipelines, backed by 469+ LeetCode solutions.",
+      "knowledge": "Deep instinct for time and space complexity, choosing the right collections, and avoiding accidental O(N²) traps.",
+      "impact": "Critical batch processing jobs finish comfortably within their scheduled SLA windows."
+    },
+    "l1-data": {
+      "title": "Stage 3: Data Ingestion & Messaging Tier",
+      "icon": "🗄️",
+      "done": "Built high-throughput analytical ingestion pipelines and distributed messaging backbones handling millions of events daily.",
+      "knowledge": "Understood polyglot persistence—choosing the exact database engine suited for specific query patterns and latency needs.",
+      "impact": "Zero data loss during peak telecom telemetry ingestion events across distributed nodes."
+    },
+    "l2-data": {
+      "title": "Polyglot DB & Kafka Architecture",
+      "icon": "🌊",
+      "done": "Integrated ClickHouse for analytics, Redis for in-memory caching, PostgreSQL for ACID transactions, and Kafka for streaming.",
+      "knowledge": "Hands-on knowledge of data partitioning, consumer offset commits, cache synchronization, and schema evolution.",
+      "impact": "Achieved sub-second analytical reporting while preserving transactional integrity for customer data."
+    },
+    "l3-dat-1": {
+      "title": "ClickHouse Analytical Schemas",
+      "icon": "📊",
+      "done": "Created ClickHouse ReplicatedMergeTree and ReplicatedReplacingMergeTree analytical tables from scratch.",
+      "knowledge": "Learned columnar storage mechanics, sorting/partition key indexing, replication topologies, and deduplication mechanics.",
+      "impact": "Enabled sub-second analytical queries over millions of telemetry rows with zero data loss."
+    },
+    "l3-dat-2": {
+      "title": "Redis Caching Layer",
+      "icon": "⚡",
+      "done": "Implemented distributed Redis caching for frequently accessed telecom customer and operational data.",
+      "knowledge": "Hands-on caching patterns (Cache-Aside, Write-Through), eviction policies (LRU, TTL), and avoiding cache stampedes.",
+      "impact": "Achieved 90% faster data retrieval and significantly reduced primary database load."
+    },
+    "l3-dat-3": {
+      "title": "Apache Kafka Event Streaming",
+      "icon": "📨",
+      "done": "Configured high-throughput Kafka topics, consumer groups, and event-driven producer pipelines.",
+      "knowledge": "Mastered message ordering, partition rebalancing, backpressure handling, and offset commit semantics.",
+      "impact": "Enabled real-time decoupled event processing across 10+ distributed microservices."
+    },
+    "l1-qa": {
+      "title": "Stage 4: Quality & Automated Testing Gates",
+      "icon": "🛡️",
+      "done": "Built rigorous automated testing gates to ensure every code commit meets enterprise quality, security, and coverage standards.",
+      "knowledge": "Understood that quality is built into the pipeline, not tested after deployment.",
+      "impact": "Drastically reduced regression bugs in production to virtually zero across sprint cycles."
+    },
+    "l2-qa": {
+      "title": "Test & Code Quality Gates",
+      "icon": "🧪",
+      "done": "Configured automated test suites, static analysis scans, and security vulnerability gates within the build pipeline.",
+      "knowledge": "Balancing unit test speed with integration test depth, mock isolation, and security scanning thresholds.",
+      "impact": "Confidence to perform production deployments on tight schedules without manual regression stress."
+    },
+    "l3-qa-1": {
+      "title": "JUnit 5 & Mockito Test Suites",
+      "icon": "🎯",
+      "done": "Wrote comprehensive unit and integration tests using JUnit 5, Mockito, and SpringBootTest across all core services.",
+      "knowledge": "Mastered test slicing, mocking external dependencies, parameterized tests, and testing asynchronous flows.",
+      "impact": "Maintained 85%+ code coverage on critical business logic paths."
+    },
+    "l3-qa-2": {
+      "title": "SonarQube & Snyk Security Scans",
+      "icon": "🔍",
+      "done": "Integrated SonarQube quality gates and Snyk vulnerability scanning into automated CI pipelines.",
+      "knowledge": "Identified and eliminated code smells, cyclomatic complexity spikes, and third-party CVE vulnerabilities early.",
+      "impact": "Passed all client compliance and enterprise security audits on the first evaluation."
+    },
+    "l3-qa-3": {
+      "title": "Checkstyle & JaCoCo Coverage Enforcement",
+      "icon": "📏",
+      "done": "Enforced team-wide Java coding standards via Checkstyle and measured exact test branch coverage with JaCoCo.",
+      "knowledge": "Establishing maintainable coding conventions and ensuring untested branches never slip through to staging.",
+      "impact": "Standardized clean Java syntax and prevented untested edge cases from reaching production."
+    },
+    "l1-cicd": {
+      "title": "Stage 5: Build, Packaging & CI/CD Pipelines",
+      "icon": "⚙️",
+      "done": "Built automated continuous integration and continuous deployment pipelines from scratch with Jenkins and GitLab CI.",
+      "knowledge": "Mastered artifact lifecycles, automated promotion from dev to staging, and zero-touch release automation.",
+      "impact": "Cut release turnaround times from hours of manual copying to just minutes of automated pipeline execution."
+    },
+    "l2-cicd": {
+      "title": "Nexus Repository & Automated CI/CD",
+      "icon": "🚀",
+      "done": "Managed private Maven artifact repositories on Sonatype Nexus and automated build triggers on code merges.",
+      "knowledge": "Semantic versioning rules, snapshot vs release artifact governance, and pipeline stage caching.",
+      "impact": "Eliminated code duplication across teams and established clean, repeatable build environments."
+    },
+    "l3-ci-1": {
+      "title": "Sonatype Nexus Private Artifacts",
+      "icon": "📦",
+      "done": "Packaged common internal utility libraries, DTOs, and error-handling modules to private Nexus repository.",
+      "knowledge": "Understanding of Maven artifact lifecycles, semantic versioning, and private dependency proxying.",
+      "impact": "Eliminated duplicate copy-paste code across microservices and standardized common microservice behaviors."
+    },
+    "l3-ci-2": {
+      "title": "Jenkins & GitLab CI Pipelines",
+      "icon": "🔧",
+      "done": "Authored declarative Jenkinsfiles and GitLab CI YAML pipelines automating build, test, containerize, and deploy steps.",
+      "knowledge": "Configured pipeline stages, parallel test execution, environment secret management, and failure webhooks.",
+      "impact": "Eliminated manual deployment mistakes and enabled true continuous delivery."
+    },
+    "l3-ci-3": {
+      "title": "Ansible & OpenAPI / Swagger Specs",
+      "icon": "📄",
+      "done": "Automated configuration provisioning with Ansible playbooks and documented all REST endpoints with Swagger / OpenAPI 3.",
+      "knowledge": "Infrastructure-as-code principles and interactive API contract documentation for frontend / client consumers.",
+      "impact": "Sped up partner team integrations and made API testing self-service."
+    },
+    "l1-deploy": {
+      "title": "Stage 6: Deploying, Observability & Alerting",
+      "icon": "🚢",
+      "done": "Deployed containerized workloads to Kubernetes clusters and configured full-stack observability with automated incident alerting.",
+      "knowledge": "Understood production operations: container resource limits, health checks, log aggregation, and automated incident routing.",
+      "impact": "High availability, zero-downtime rolling releases, and near-zero Mean Time to Detect (MTTD) for anomalies."
+    },
+    "l2-deploy": {
+      "title": "Kubernetes Pods, Grafana & Alerts",
+      "icon": "☸️",
+      "done": "Managed pod scaling, container registries (Harbor), Grafana dashboards, and centralized ELK log monitoring.",
+      "knowledge": "Mastered liveness/readiness probes, pod memory/CPU requests & limits, and JVM heap monitoring.",
+      "impact": "Ensured total environment parity across environments and killed 'works on my machine' issues."
+    },
+    "l3-dep-1": {
+      "title": "Docker & Kubernetes Pod Deployments",
+      "icon": "🐳",
+      "done": "Containerized Spring Boot applications using multi-stage Docker builds and deployed workloads onto Kubernetes pods.",
+      "knowledge": "Practical knowledge of container networking, pod orchestration, resource limits, and rolling update strategies.",
+      "impact": "Enabled smooth zero-downtime rolling deployments during peak production traffic."
+    },
+    "l3-dep-2": {
+      "title": "Grafana & ELK Stack Observability",
+      "icon": "📈",
+      "done": "Built practical Grafana dashboards and configured ELK (Elasticsearch, Logstash, Kibana) for centralized log monitoring.",
+      "knowledge": "Practical understanding of monitoring functional KPIs (API success rates) and non-functional metrics (p95 latency, heap).",
+      "impact": "Cut Mean Time to Detect (MTTD) and Resolve (MTTR) dramatically during production incidents."
+    },
+    "l3-dep-3": {
+      "title": "Alerting App: Email, JIRA & Teams (Kafka)",
+      "icon": "🚨",
+      "done": "Implemented a centralized Spring Boot Alerting module. Apps push telemetry events to Kafka, and this app automatically sends Emails, logs JIRA tickets, and pings Microsoft Teams channels.",
+      "knowledge": "Mastered Kafka consumer groups, alert throttling (preventing spam storms), and webhook integrations.",
+      "impact": "Quick identification of data loss, missing files, slow ingestion lag, or volume dropping below 20% of baseline volume before clients notice."
+    }
+  }
 }
