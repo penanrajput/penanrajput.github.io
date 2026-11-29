@@ -1,47 +1,42 @@
 [
   {
     "id": "award-1",
-    "icon": "🌟",
+    "icon": "\ud83c\udf1f",
     "title": "Standing Ovation Award",
     "organization": "Tech Mahindra",
     "date": "Sep 2026",
-    "category": "Excellence Award",
     "summary": "Awarded by Tech Mahindra leadership for engineering excellence, proactive production stability, and delivering high-impact telecom telemetry enhancements."
   },
   {
     "id": "award-2",
-    "icon": "🌟",
+    "icon": "\ud83c\udf1f",
     "title": "Standing Ovation Award",
     "organization": "Tech Mahindra",
     "date": "Jun 2026",
-    "category": "Excellence Award",
     "summary": "Recognized by Tech Mahindra for optimizing ClickHouse analytical pipelines and maintaining 99.99% SLA across critical microservices."
   },
   {
     "id": "award-3",
-    "icon": "🌟",
+    "icon": "\ud83c\udf1f",
     "title": "Standing Ovation Award",
     "organization": "Tech Mahindra",
     "date": "Nov 2025",
-    "category": "Excellence Award",
     "summary": "Honored by Tech Mahindra for driving a 30% API latency reduction via Redis caching strategies and observability automation."
   },
   {
     "id": "award-4",
-    "icon": "🌟",
+    "icon": "\ud83c\udf1f",
     "title": "Standing Ovation Award",
     "organization": "Tech Mahindra",
     "date": "May 2025",
-    "category": "Excellence Award",
     "summary": "Commended by Tech Mahindra for ownership of end-to-end microservice deployments with Docker, Kubernetes, and automated CI/CD pipelines."
   },
   {
     "id": "award-5",
-    "icon": "🏅",
+    "icon": "\ud83c\udfc5",
     "title": "Pat On Back Award",
     "organization": "Tech Mahindra",
     "date": "Mar 2025",
-    "category": "Excellence Award",
     "summary": "Awarded by Tech Mahindra for outstanding technical ownership, rapid incident resolution, and consistent high-quality backend delivery."
   }
 ]

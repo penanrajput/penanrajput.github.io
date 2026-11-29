@@ -1,16 +1,12 @@
 {
   "fullName": "Penan Rajput",
   "designation": "Senior Java Spring Boot Backend Developer",
-  "shortTitle": "Senior Software Engineer",
   "companyName": "Tech Mahindra",
   "companyLocation": "Pune, Maharashtra, India",
   "email": "penanrajput1998@gmail.com",
   "mobileNo": "+917020140334",
   "avatarUrl": "https://i.ibb.co/pW7KNSM/profile-pic.png",
   "resumeUrl": "https://drive.google.com/file/d/12bnuyBTL2lxNnSRdRt2mX3UiwThDn9_g/view?usp=drive_link",
-  "statusText": "Open to Senior Backend / Java / Microservices Roles",
-  "domainTagline": "Telecom Telemetry • High-Throughput Microservices • Distributed Systems • Event-Driven Architecture",
-  "lastUpdated": "Nov 2026",
   "links": {
     "linkedin": "https://linkedin.com/in/penanrajput",
     "github": "https://github.com/penanrajput",
@@ -21,26 +17,22 @@
     {
       "id": "exp",
       "value": "4.8+ Years",
-      "label": "Backend Experience (Telecom • Joined Mar 2022)",
-      "color": "blue"
+      "label": "Backend Experience (Telecom • Joined Mar 2022)"
     },
     {
       "id": "perf",
       "value": "30% Faster APIs",
-      "label": "Redis & ClickHouse Optimization",
-      "color": "teal"
+      "label": "Redis & ClickHouse Optimization"
     },
     {
       "id": "dsa",
       "value": "469 Solved",
-      "label": "LeetCode & Problem Solving",
-      "color": "amber"
+      "label": "LeetCode & Problem Solving"
     },
     {
       "id": "awards",
       "value": "5x Awards",
-      "label": "Pat on Back & 4x Ovations",
-      "color": "purple"
+      "label": "Pat on Back & 4x Ovations"
     }
   ],
   "profileSummary": "I fall in love with complex problems and architect enterprise-grade Spring Boot backends and rock-solid database layers from zero to dominance—turning sluggish systems into high-velocity powerhouses that propelled 10× telecom growth.",
