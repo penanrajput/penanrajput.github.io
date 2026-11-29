@@ -1,0 +1,7 @@
+# Internal Skills & Portfolio Editor
+/docs/
+docs/
+
+# Python caches
+__pycache__/
+*.pyc
