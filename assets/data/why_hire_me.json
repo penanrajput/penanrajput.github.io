@@ -1,105 +1,101 @@
 {
   "headline": {
     "tag": "Straight from the heart",
-    "title": "I am much more than just a list of skills on a resume.",
-    "subtitle": "I am a genuinely hardworking developer who takes end-to-end ownership. When an issue happens in production at odd hours, I don't pass the buck—I dig into the logs, find the root cause, and fix it. That mindset is why leadership at Tech Mahindra recognized me with 5 work awards."
+    "title": "I am more than my resume.",
+    "subtitle": "I am hardworking — received 5x Awards from Tech Mahindra. When an issue happens in production at odd hours, I don't pass the buck: I dig into the logs, find the root cause, and fix it. That mindset of taking end-to-end ownership is why leadership recognized me with 5 work awards."
   },
   "sections": [
     {
-      "id": "tech-infra",
-      "title": "1. What I've Actually Built & Lessons Learned on the Ground",
-      "subtitle": "No buzzword soup. Here is the real work I did, what I figured out the hard way, and the actual difference it made.",
+      "id": "core-tech-infra",
+      "title": "1. Core Tech Stack & Infrastructure Breakdown",
+      "subtitle": "Hands-on work done on the ground, lessons learned the hard way, and real production impact.",
+      "col1": "Skill / Area",
+      "col2": "What I Have Done",
+      "col3": "What Knowledge I Gained",
+      "col4": "Business / Technical Impact",
       "items": [
         {
-          "tag": "Foundations",
-          "skill": "Core Java & JVM Internals",
-          "done": "Built foundational backend services and standalone batch tools using pure Core Java before touching heavy frameworks.",
-          "knowledge": "Dug deep into how JVM actually works—thread pools, garbage collection, memory allocations, and class loaders. Learned to write code without blindly trusting framework annotations.",
-          "impact": "Can easily trace memory leaks, thread contention, and CPU spikes during production incidents instead of guessing."
+          "skill": "Core Java",
+          "done": "Built foundational backend services, standalone batch tools, and socket processors using pure Core Java before touching heavy frameworks.",
+          "knowledge": "Deep understanding of JVM internals, multithreading, memory management, garbage collection, and how Java executes from the thread/memory level without framework magic.",
+          "impact": "Delivered stable, low-overhead core services and strong debugging capability down to the thread and memory level during production incidents."
         },
         {
-          "tag": "Backend Backbone",
-          "skill": "Spring Boot Microservices",
-          "done": "Designed and coded production microservices from scratch for large UK telecom clients (BT Group and 3UK).",
-          "knowledge": "Mastered auto-configuration, Spring Security, JPA query optimizations, and Saga orchestration for distributed actions.",
-          "impact": "Delivered clean, maintainable REST APIs on tight sprint deadlines that comfortably supported 10× platform traffic growth."
+          "skill": "Spring Boot",
+          "done": "Designed and coded enterprise-grade Spring Boot microservices from scratch for large UK telecom clients (BT Group and 3UK).",
+          "knowledge": "Mastery of auto-configuration, Spring Security, JPA/Hibernate, REST API design, and distributed Saga transaction handling.",
+          "impact": "Accelerated feature delivery on tight sprint deadlines and comfortably supported 10× platform growth in the telecom domain."
         },
         {
-          "tag": "Speed & Caching",
-          "skill": "Redis Caching",
-          "done": "Added distributed Redis caching for customer lookups and frequently hit telecom operational data.",
-          "knowledge": "Figured out Cache-Aside vs Write-Through patterns, setting sensible TTLs, LRU eviction, and avoiding cache stampedes during traffic spikes.",
-          "impact": "Brought data retrieval speed up by 90% and took massive read pressure off our primary databases."
+          "skill": "Redis",
+          "done": "Implemented caching layers for frequently accessed telecom customer and operational data.",
+          "knowledge": "Hands-on knowledge of caching patterns (Cache-Aside, Write-Through), eviction policies (LRU, TTL), data serialization, and avoiding cache stampedes.",
+          "impact": "Achieved 90% faster data retrieval and significantly reduced primary database read load."
         },
         {
-          "tag": "Big Data Telemetry",
-          "skill": "ClickHouse Analytical Schemas",
-          "done": "Handled massive network telemetry streams by building ClickHouse ReplicatedMergeTree and ReplicatedReplacingMergeTree tables from scratch.",
-          "knowledge": "Learned columnar database mechanics first-hand—proper sorting/partition keys, replication across nodes, and how deduplication works behind the scenes.",
-          "impact": "Allowed our team to run heavy analytical queries over millions of network telemetry rows in under 1 second with zero data loss."
+          "skill": "ClickHouse",
+          "done": "Handled high-volume time-series telemetry ingestion and created ReplicatedMergeTree & ReplicatedReplacingMergeTree tables from scratch.",
+          "knowledge": "Deep understanding of columnar storage, primary and sorting key indexing, sharding, replication across nodes, and deduplication mechanics.",
+          "impact": "Enabled sub-second analytical queries over massive time-series datasets with zero data loss across nodes."
         },
         {
-          "tag": "Real-Time Automation",
-          "skill": "Kafka Alerting App",
-          "done": "Built a centralized Spring Boot Alerting module. Our services push telemetry events to Kafka, and this app automatically sends Emails, logs JIRA tickets, and pings our Microsoft Teams channels.",
-          "knowledge": "Mastered Kafka consumer groups, event pub/sub, alert throttling (so we don't spam 1,000 alerts for one failure), and webhook integrations.",
-          "impact": "We catch critical data loss, missing files, slow ingestion lag, or sudden volume drops (<20% of baseline) within minutes—way before clients notice."
+          "skill": "Alerting App (Kafka)",
+          "done": "Implemented an Alerting module in Spring Boot: all backend apps push telemetry events to Kafka, and the alerting app automatically dispatches Emails, creates JIRA tickets, and posts to Microsoft Teams channels.",
+          "knowledge": "Practical mastery of Kafka consumer groups, event pub/sub, alert throttling (preventing storm of duplicate alerts), and webhook integrations.",
+          "impact": "Quick identification of critical data loss, missing files, slow data ingestion, or sudden volume drops (<20% of baseline regular volume) before clients notice."
         },
         {
-          "tag": "DevOps & Cloud",
           "skill": "Docker & Kubernetes",
-          "done": "Containerized Spring Boot applications using multi-stage Docker builds and deployed them onto Kubernetes pods via Harbor registry.",
-          "knowledge": "Learned container networking, liveness/readiness probes, setting practical memory/CPU limits, and pod scaling rules.",
-          "impact": "Completely killed the classic 'it works on my machine' excuse and enabled smooth, zero-downtime rolling deployments."
+          "done": "Containerized Spring Boot services using multi-stage Docker builds and deployed container workloads onto Kubernetes pods using container registries like Harbor.",
+          "knowledge": "Strong grasp of multi-stage Docker builds, container networking, pod orchestration, resource limits (CPU/memory), and liveness/readiness health probes.",
+          "impact": "Ensured environment parity across dev/QA/prod, killed 'works on my machine' issues, and enabled smooth zero-downtime rolling deployments."
         },
         {
-          "tag": "Pipelines",
-          "skill": "CI/CD (Jenkins & GitLab)",
-          "done": "Set up automated build and release pipelines from scratch with Jenkins and GitLab CI.",
-          "knowledge": "Configured build stages, automated JUnit test gates, artifact versioning, and zero-touch deployments to staging environments.",
-          "impact": "Removed human error from releases and cut our deployment turnaround time from hours to just minutes."
+          "skill": "CI/CD & Deployment",
+          "done": "Built automated Jenkins and GitLab CI/CD pipelines from scratch with automated testing gates.",
+          "knowledge": "End-to-end knowledge of build lifecycles, automated testing gates, artifact versioning, and zero-downtime deployment workflows.",
+          "impact": "Eliminated manual deployment errors and drastically shortened release turnaround times from hours to minutes."
         },
         {
-          "tag": "Production Health",
-          "skill": "Observability (Grafana & ELK)",
-          "done": "Created practical Grafana dashboards and configured ELK (Elasticsearch, Logstash, Kibana) for centralized log tracing.",
-          "knowledge": "Understood how to monitor what matters: business API failure rates, 95th percentile response times, and JVM heap health.",
-          "impact": "Cut our Mean Time to Detect (MTTD) and Resolve (MTTR) dramatically when something misbehaved in production."
+          "skill": "Observability",
+          "done": "Built practical Grafana dashboards and configured ELK (Elasticsearch, Logstash, Kibana) centralized log monitoring.",
+          "knowledge": "Practical understanding of monitoring both functional KPIs (API success/business flows) and non-functional metrics (latency, CPU/heap, throughput).",
+          "impact": "Reduced Mean Time to Detection (MTTD) and Mean Time to Resolution (MTTR) during production incidents."
         },
         {
-          "tag": "Code Sharing",
-          "skill": "Sonatype Nexus & Shared Libraries",
-          "done": "Packaged common internal utilities, DTOs, and error handlers into shared Maven libraries and hosted them on private Nexus.",
-          "knowledge": "Learned clean semantic versioning, private repository management, and how to write reusable code other engineers actually like using.",
-          "impact": "Killed duplicate copy-paste code across microservices and standardized our API response formats."
+          "skill": "Sonatype Nexus",
+          "done": "Packaged and published shared internal libraries and compiled binaries to private Nexus repository for cross-service reuse.",
+          "knowledge": "Understanding of Maven artifact lifecycles, semantic versioning, dependency proxying, and private repository governance.",
+          "impact": "Eliminated code duplication across teams and standardized shared utilities across multiple microservices."
         }
       ]
     },
     {
-      "id": "architecture-dsa",
-      "title": "2. Problem Solving, Architecture & Engineering Mindset",
-      "subtitle": "How I think about code quality, system design, and long-term maintainability.",
+      "id": "problem-solving-arch",
+      "title": "2. Problem Solving & Architecture Breakdown",
+      "subtitle": "How I think about system design, code quality, and algorithmic efficiency.",
+      "col1": "Focus Area",
+      "col2": "What I Have Done",
+      "col3": "What Knowledge I Gained",
+      "col4": "Business / Technical Impact",
       "items": [
         {
-          "tag": "System Design",
-          "skill": "Scalable Microservices (HLD & LLD)",
-          "done": "Designed services with modular Low-Level Design (LLD) patterns and clean High-Level Design (HLD) architecture.",
-          "knowledge": "Learned to evaluate real engineering trade-offs—stateless services vs caching, database sharding vs indexing, and designing for failure.",
-          "impact": "Built systems that absorbed 10× data and traffic spikes during peak telecom events without crashing or needing architectural rewrites."
+          "skill": "Scalable Apps (HLD & LLD)",
+          "done": "Architected horizontally scalable microservices using clean Low-Level Design (LLD) and High-Level Design (HLD) principles.",
+          "knowledge": "Trade-off analysis across stateless services, load balancing, partitioning, caching, and fault tolerance.",
+          "impact": "Built systems capable of absorbing 10× traffic and data growth without requiring architectural rewrites."
         },
         {
-          "tag": "Coding Rigor",
-          "skill": "DSA & 469+ LeetCode Problems",
-          "done": "Consistently practiced problem solving, solving 469+ LeetCode questions across Arrays, HashMaps, Trees, Graphs, and DP.",
-          "knowledge": "Built an instinct for time and space complexity, choosing the right collections, and avoiding unintentional O(N²) traps in nested loops.",
-          "impact": "I write clean, efficient production code on the first attempt, and batch processors finish well within their SLA windows."
+          "skill": "DSA & Algorithmic Thinking",
+          "done": "Applied optimal data structures and algorithms to data-processing, aggregation, and lookup bottlenecks, backed by solving 469+ LeetCode problems.",
+          "knowledge": "Time/space complexity optimization, efficient collection selection, and algorithmic problem decomposition to avoid unintentional O(N²) traps.",
+          "impact": "Kept critical API paths and batch processors strictly within their SLA latency windows."
         },
         {
-          "tag": "Consistency",
-          "skill": "Distributed Patterns (Saga, Factory, Adapter)",
-          "done": "Used Orchestration-based Saga patterns to manage multi-step distributed operations, alongside Singleton, Factory, and Adapter patterns.",
-          "knowledge": "Learned how to guarantee eventual consistency across microservices with compensating rollbacks—without locking up databases.",
-          "impact": "Kept our data reliable and our codebase modular, so adding a new feature or client integration doesn't break existing logic."
+          "skill": "Distributed Patterns (Spring Boot)",
+          "done": "Implemented Orchestration-based Saga workflows alongside Singleton, Abstract Factory, Adapter, and Observer patterns.",
+          "knowledge": "Managing distributed transactions without two-phase commit (2PC) locks, compensating rollbacks, and decoupled extensible code.",
+          "impact": "Maintained eventual consistency across microservices while keeping the codebase modular and easy to extend."
         }
       ]
     }

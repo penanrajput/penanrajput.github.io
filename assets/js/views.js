@@ -8,7 +8,7 @@ function esc(str = '') {
 }
 
 /* ==========================================================================
-   WHY YOU SHOULD HIRE ME (Data-driven from why_hire_me.json)
+   WHY YOU SHOULD HIRE ME (Data-driven Tables from why_hire_me.json)
    ========================================================================== */
 export function renderWhyHireMeView(container, data = {}) {
   const headline = data.headline;
@@ -18,7 +18,7 @@ export function renderWhyHireMeView(container, data = {}) {
     <div class="why-hire-personal-card">
       <div class="personal-card-top">
         <span class="heart-badge">❤️ ${esc(headline.tag || 'Straight from the heart')}</span>
-        <span class="award-pill">🏆 5x Tech Mahindra Awards</span>
+        <span class="award-pill">🏆 5x Awards from Tech Mahindra</span>
       </div>
       <h3 class="personal-card-heading">${esc(headline.title)}</h3>
       <p class="personal-card-text">${esc(headline.subtitle)}</p>
@@ -26,49 +26,37 @@ export function renderWhyHireMeView(container, data = {}) {
   ` : '';
 
   const sectionsHtml = sections.map((sec) => {
-    const cardsHtml = (sec.items || []).map((item) => `
-      <div class="story-card">
-        <div class="story-card-header">
-          <h4 class="story-skill-name">${esc(item.skill)}</h4>
-          <span class="story-tag-pill">${esc(item.tag)}</span>
-        </div>
-
-        <div class="story-points-list">
-          <div class="story-point-row">
-            <span class="story-point-icon">🔨</span>
-            <div class="story-point-content">
-              <span class="story-label">What I actually did</span>
-              <p class="story-text">${esc(item.done)}</p>
-            </div>
-          </div>
-
-          <div class="story-point-row">
-            <span class="story-point-icon">💡</span>
-            <div class="story-point-content">
-              <span class="story-label">What I figured out</span>
-              <p class="story-text">${esc(item.knowledge)}</p>
-            </div>
-          </div>
-
-          <div class="story-point-row impact-row">
-            <span class="story-point-icon">🚀</span>
-            <div class="story-point-content">
-              <span class="story-label">Real production impact</span>
-              <p class="story-text">${esc(item.impact)}</p>
-            </div>
-          </div>
-        </div>
-      </div>
+    const rowsHtml = (sec.items || []).map((item) => `
+      <tr class="breakdown-tr">
+        <td class="breakdown-td td-skill">
+          <span class="skill-name-badge">${esc(item.skill)}</span>
+        </td>
+        <td class="breakdown-td">${esc(item.done)}</td>
+        <td class="breakdown-td">${esc(item.knowledge)}</td>
+        <td class="breakdown-td td-impact">${esc(item.impact)}</td>
+      </tr>
     `).join('');
 
     return `
-      <div class="breakdown-group">
-        <div class="breakdown-group-header">
-          <h3 class="breakdown-group-title">${esc(sec.title)}</h3>
-          <p class="breakdown-group-sub">${esc(sec.subtitle)}</p>
+      <div class="breakdown-section-block">
+        <div class="breakdown-section-header">
+          <h3 class="breakdown-section-title">${esc(sec.title)}</h3>
+          <p class="breakdown-section-sub">${esc(sec.subtitle)}</p>
         </div>
-        <div class="story-cards-grid">
-          ${cardsHtml}
+        <div class="breakdown-table-wrapper">
+          <table class="breakdown-table">
+            <thead>
+              <tr>
+                <th style="width: 18%;">${esc(sec.col1 || 'Skill / Area')}</th>
+                <th style="width: 28%;">${esc(sec.col2 || 'What I Have Done')}</th>
+                <th style="width: 29%;">${esc(sec.col3 || 'What Knowledge I Gained')}</th>
+                <th style="width: 25%;">${esc(sec.col4 || 'Business / Technical Impact')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
         </div>
       </div>
     `;
@@ -76,7 +64,7 @@ export function renderWhyHireMeView(container, data = {}) {
 
   container.innerHTML = `
     <h2 class="section-title">Why You Should Hire Me</h2>
-    <p class="section-subtitle">Real engineering execution, lessons learned the hard way, and genuine production impact</p>
+    <p class="section-subtitle">Real engineering execution, lessons learned on the ground, and concrete production impact</p>
     ${headlineHtml}
     <div class="breakdown-container">
       ${sectionsHtml}
