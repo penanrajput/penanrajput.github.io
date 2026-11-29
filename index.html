@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Penan Rajput — Senior Java Spring Boot Backend Developer</title>
+  <title>Portfolio — Senior Java Spring Boot Backend Developer</title>
   <meta name="description"
-    content="Portfolio of Penan Rajput — Senior Java Spring Boot Backend Developer specializing in high-throughput telecom telemetry, microservices, and distributed systems." />
+    content="Senior Java Spring Boot Backend Developer portfolio specializing in high-throughput telecom telemetry, microservices, and distributed systems." />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
@@ -18,18 +18,32 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=1.1" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=1.3" />
 </head>
 
 <body>
+
+  <!-- ==========================================================================
+       NOTE TO DEVELOPERS:
+       This application is 100% data-driven.
+       Do NOT hardcode text in index.html.
+       All content, titles, bios, jobs, skills, awards, and metrics are managed
+       exclusively in JSON files under assets/data/:
+         - assets/data/portfolio.json      (Profile, hero, bio, contact, KPIs, education)
+         - assets/data/why_hire_me.json    (Recruiter pitch & value proposition cards)
+         - assets/data/experience.json     (Companies, client projects & contributions)
+         - assets/data/domains_skills.json (Technical domains & skills)
+         - assets/data/awards.json         (Honors & work awards)
+       ========================================================================== -->
 
   <!-- Minimalist Sticky Top Navigation (Seera Style) -->
   <header class="site-nav">
     <div class="site-nav-inner">
       <a href="#top" class="nav-brand">
-        <img id="nav-avatar" src="https://i.ibb.co/pW7KNSM/profile-pic.png" alt="Penan Rajput" class="nav-brand-avatar"
+        <img id="nav-avatar" src="" alt="Avatar" class="nav-brand-avatar"
           onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23ffffff%22><circle cx=%2212%22 cy=%228%22 r=%224%22/><path d=%22M4 20c0-4 4-6 8-6s8 2 8 6%22/></svg>'" />
-        <span class="nav-brand-name" id="nav-brand-name">Penan Rajput</span>
+        <!-- Populated from assets/data/portfolio.json (fullName) -->
+        <span class="nav-brand-name" id="nav-brand-name"></span>
       </a>
 
       <nav class="nav-links" aria-label="Page Sections">
@@ -41,9 +55,9 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="mailto:penanrajput1998@gmail.com" class="btn-touch-nav" id="nav-touch-btn">Get in touch</a>
-        <a href="https://drive.google.com/file/d/12bnuyBTL2lxNnSRdRt2mX3UiwThDn9_g/view?usp=drive_link" target="_blank"
-          rel="noopener noreferrer" class="btn-resume-nav" id="nav-resume-btn">
+        <!-- Populated from assets/data/portfolio.json (email & resumeUrl) -->
+        <a href="#" class="btn-touch-nav" id="nav-touch-btn">Get in touch</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-resume-nav" id="nav-resume-btn">
           <span>Resume</span>
           <span>↗</span>
         </a>
@@ -55,26 +69,26 @@
   <section class="hero-section" id="top">
     <div class="container">
       <div class="hero-avatar-wrap">
-        <img id="hero-avatar" src="https://i.ibb.co/pW7KNSM/profile-pic.png" alt="Penan Rajput" class="hero-avatar"
+        <!-- Populated from assets/data/portfolio.json (avatarUrl) -->
+        <img id="hero-avatar" src="" alt="Profile Photo" class="hero-avatar"
           onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23ffffff%22><circle cx=%2212%22 cy=%228%22 r=%224%22/><path d=%22M4 20c0-4 4-6 8-6s8 2 8 6%22/></svg>'" />
       </div>
 
-      <h1 class="hero-name" id="hero-name">Penan Rajput</h1>
-      <p class="hero-title" id="hero-title">Senior Java Spring Boot Backend Developer</p>
+      <!-- Populated from assets/data/portfolio.json (fullName & designation) -->
+      <h1 class="hero-name" id="hero-name"></h1>
+      <p class="hero-title" id="hero-title"></p>
 
+      <!-- Populated from assets/data/portfolio.json (experiencePill) -->
       <div>
-        <span class="hero-exp-pill" id="hero-exp-pill">4.8+ years of experience • Joined Mar 2022</span>
+        <span class="hero-exp-pill" id="hero-exp-pill"></span>
       </div>
 
-      <p class="hero-bio" id="hero-bio">
-        I fall in love with complex problems and architect enterprise-grade Spring Boot backends and rock-solid database
-        layers from zero to dominance—turning sluggish systems into high-velocity powerhouses that propelled 10× telecom
-        growth.
-      </p>
+      <!-- Populated from assets/data/portfolio.json (profileSummary) -->
+      <p class="hero-bio" id="hero-bio"></p>
 
-      <!-- Primary Action Buttons -->
+      <!-- Primary Action Buttons (Hrefs populated from portfolio.json) -->
       <div class="hero-actions">
-        <a href="mailto:penanrajput1998@gmail.com" class="btn-primary-cta" id="btn-get-in-touch">
+        <a href="#" class="btn-primary-cta" id="btn-get-in-touch">
           <span>Get in touch</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -82,8 +96,7 @@
           </svg>
         </a>
 
-        <a href="https://drive.google.com/file/d/12bnuyBTL2lxNnSRdRt2mX3UiwThDn9_g/view?usp=drive_link" target="_blank"
-          rel="noopener noreferrer" class="btn-secondary-cta" id="btn-download-resume">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary-cta" id="btn-download-resume">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -93,58 +106,43 @@
         </a>
       </div>
 
-      <!-- Social & Direct Contact Links -->
-      <div class="hero-social-strip" id="hero-social-strip">
-        <!-- Populated dynamically by app.js -->
-      </div>
+      <!-- Social & Direct Contact Links (Populated dynamically from portfolio.json) -->
+      <div class="hero-social-strip" id="hero-social-strip"></div>
     </div>
   </section>
 
-  <!-- Key Metrics Counter Bar -->
+  <!-- Key Metrics Counter Bar (Populated dynamically from portfolio.json kpis) -->
   <section class="metrics-section">
     <div class="container">
-      <div class="metrics-grid" id="metrics-grid">
-        <!-- Populated dynamically by app.js -->
-      </div>
+      <div class="metrics-grid" id="metrics-grid"></div>
     </div>
   </section>
 
   <!-- Main Content Sections (Row-Wise Top to Down) -->
   <main class="container">
 
-    <!-- 0. Why You Should Hire Me -->
-    <section id="why-hire-me-section" class="content-section" aria-label="Why You Should Hire Me">
-      <!-- Populated dynamically by views.js -->
-    </section>
+    <!-- 0. Why You Should Hire Me (Populated dynamically from why_hire_me.json) -->
+    <section id="why-hire-me-section" class="content-section" aria-label="Why You Should Hire Me"></section>
 
-    <!-- 1. Work Experience & Multi-Client Projects -->
-    <section id="experience-section" class="content-section" aria-label="Work Experience">
-      <!-- Populated dynamically by views.js -->
-    </section>
+    <!-- 1. Work Experience & Multi-Client Projects (Populated from experience.json) -->
+    <section id="experience-section" class="content-section" aria-label="Work Experience"></section>
 
-    <!-- 2. Skills & Technical Domains -->
-    <section id="skills-section" class="content-section" aria-label="Skills &amp; Expertise">
-      <!-- Populated dynamically by views.js -->
-    </section>
+    <!-- 2. Skills & Technical Domains (Populated from domains_skills.json) -->
+    <section id="skills-section" class="content-section" aria-label="Skills &amp; Expertise"></section>
 
-    <!-- 3. Honors & Work Awards (Tech Mahindra) -->
-    <section id="awards-section" class="content-section" aria-label="Honors &amp; Awards">
-      <!-- Populated dynamically by views.js -->
-    </section>
+    <!-- 3. Honors & Work Awards (Populated from awards.json) -->
+    <section id="awards-section" class="content-section" aria-label="Honors &amp; Awards"></section>
 
-    <!-- 4. Academic Education -->
-    <section id="education-section" class="content-section" aria-label="Education">
-      <!-- Populated dynamically by views.js -->
-    </section>
+    <!-- 4. Academic Education (Populated from portfolio.json education) -->
+    <section id="education-section" class="content-section" aria-label="Education"></section>
 
   </main>
 
   <!-- Minimalist Footer -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div id="footer-title">
-        <strong>Penan Rajput</strong> • Senior Java Spring Boot Backend Developer
-      </div>
+      <!-- Populated from assets/data/portfolio.json (fullName & designation) -->
+      <div id="footer-title"></div>
       <div>
         Hosted on <a href="https://github.com/penanrajput/resume-site" target="_blank" rel="noopener noreferrer"
           style="color:var(--text-white); text-decoration:underline;">GitHub Pages</a>
@@ -152,7 +150,7 @@
     </div>
   </footer>
 
-  <script type="module" src="assets/js/app.js?v=1.2"></script>
+  <script type="module" src="assets/js/app.js?v=1.3"></script>
 </body>
 
 </html>

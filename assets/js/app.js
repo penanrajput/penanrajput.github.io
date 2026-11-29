@@ -23,6 +23,10 @@ async function fetchJson(path) {
 }
 
 function renderHero(portfolio) {
+  if (portfolio.fullName && portfolio.designation) {
+    document.title = `${portfolio.fullName} — ${portfolio.designation}`;
+  }
+
   const navAvatar = document.getElementById('nav-avatar');
   const navBrandName = document.getElementById('nav-brand-name');
   const heroAvatar = document.getElementById('hero-avatar');
