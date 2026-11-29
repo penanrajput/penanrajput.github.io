@@ -302,6 +302,61 @@
           ],
           "is_skill": true,
           "skill_name": "Algorithmic Problem Solving (DSA)"
+        },
+        {
+          "title": "Dead Letter Queue",
+          "icon": "⚡",
+          "techs": [],
+          "is_skill": true,
+          "skill_name": "Dead Letter Queue"
+        },
+        {
+          "title": "SOLID Design Principle",
+          "icon": "⚡",
+          "techs": [
+            {
+              "title": "Single Responsibility Principle",
+              "icon": "🏆",
+              "done": "",
+              "knowledge": "",
+              "impact": "",
+              "subtechs": []
+            },
+            {
+              "title": "Open/Closed Principle (OCP)",
+              "icon": "🏆",
+              "done": "",
+              "knowledge": "",
+              "impact": "",
+              "subtechs": []
+            },
+            {
+              "title": "Liskov Substitution Principle (LSP)",
+              "icon": "🏆",
+              "done": "",
+              "knowledge": "",
+              "impact": "",
+              "subtechs": []
+            },
+            {
+              "title": "Interface Segregation Principle (ISP)",
+              "icon": "🏆",
+              "done": "",
+              "knowledge": "",
+              "impact": "",
+              "subtechs": []
+            },
+            {
+              "title": "Dependency Inversion Principle (DIP)",
+              "icon": "🏆",
+              "done": "",
+              "knowledge": "",
+              "impact": "",
+              "subtechs": []
+            }
+          ],
+          "is_skill": true,
+          "skill_name": "SOLID Design Principle"
         }
       ]
     },
