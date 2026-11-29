@@ -15,47 +15,60 @@ export function renderWhyHireMeView(container, data = {}) {
   const sections = data.sections || [];
 
   const headlineHtml = headline ? `
-    <div class="why-hire-quote-card">
-      <div class="quote-badge">
-        <span style="font-size: 1.25rem;">🌟</span>
-        <span>${esc(headline.title)}</span>
+    <div class="why-hire-personal-card">
+      <div class="personal-card-top">
+        <span class="heart-badge">❤️ ${esc(headline.tag || 'Straight from the heart')}</span>
+        <span class="award-pill">🏆 5x Tech Mahindra Awards</span>
       </div>
-      <p class="quote-desc">${esc(headline.subtitle)}</p>
+      <h3 class="personal-card-heading">${esc(headline.title)}</h3>
+      <p class="personal-card-text">${esc(headline.subtitle)}</p>
     </div>
   ` : '';
 
   const sectionsHtml = sections.map((sec) => {
-    const tableRows = (sec.rows || []).map((row) => `
-      <tr class="breakdown-tr">
-        <td class="breakdown-td td-skill">
-          <span class="skill-name-badge">${esc(row.skill)}</span>
-        </td>
-        <td class="breakdown-td td-done">
-          ${esc(row.done)}
-        </td>
-        <td class="breakdown-td td-knowledge">
-          ${esc(row.knowledge)}
-        </td>
-        <td class="breakdown-td td-impact">
-          ${esc(row.impact)}
-        </td>
-      </tr>
+    const cardsHtml = (sec.items || []).map((item) => `
+      <div class="story-card">
+        <div class="story-card-header">
+          <h4 class="story-skill-name">${esc(item.skill)}</h4>
+          <span class="story-tag-pill">${esc(item.tag)}</span>
+        </div>
+
+        <div class="story-points-list">
+          <div class="story-point-row">
+            <span class="story-point-icon">🔨</span>
+            <div class="story-point-content">
+              <span class="story-label">What I actually did</span>
+              <p class="story-text">${esc(item.done)}</p>
+            </div>
+          </div>
+
+          <div class="story-point-row">
+            <span class="story-point-icon">💡</span>
+            <div class="story-point-content">
+              <span class="story-label">What I figured out</span>
+              <p class="story-text">${esc(item.knowledge)}</p>
+            </div>
+          </div>
+
+          <div class="story-point-row impact-row">
+            <span class="story-point-icon">🚀</span>
+            <div class="story-point-content">
+              <span class="story-label">Real production impact</span>
+              <p class="story-text">${esc(item.impact)}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     `).join('');
 
     return `
-      <div class="breakdown-section-block">
-        <h3 class="breakdown-section-title">${esc(sec.title)}</h3>
-        <div class="breakdown-table-wrapper">
-          <table class="breakdown-table">
-            <thead>
-              <tr>
-                ${(sec.headers || []).map((h) => `<th scope="col">${esc(h)}</th>`).join('')}
-              </tr>
-            </thead>
-            <tbody>
-              ${tableRows}
-            </tbody>
-          </table>
+      <div class="breakdown-group">
+        <div class="breakdown-group-header">
+          <h3 class="breakdown-group-title">${esc(sec.title)}</h3>
+          <p class="breakdown-group-sub">${esc(sec.subtitle)}</p>
+        </div>
+        <div class="story-cards-grid">
+          ${cardsHtml}
         </div>
       </div>
     `;
@@ -63,7 +76,7 @@ export function renderWhyHireMeView(container, data = {}) {
 
   container.innerHTML = `
     <h2 class="section-title">Why You Should Hire Me</h2>
-    <p class="section-subtitle">Comprehensive breakdown of hands-on technical execution, foundational depth, and business impact</p>
+    <p class="section-subtitle">Real engineering execution, lessons learned the hard way, and genuine production impact</p>
     ${headlineHtml}
     <div class="breakdown-container">
       ${sectionsHtml}
@@ -81,9 +94,8 @@ export function renderExperienceView(container, experienceData) {
     const ladderHtml = comp.careerLadder.map((step, i) => {
       const isCurrent = i === comp.careerLadder.length - 1;
       const highlightCls = isCurrent ? 'style="color:#ffffff; font-weight:700;"' : '';
-      return `<span ${highlightCls}>${esc(step)}</span>${
-        i < comp.careerLadder.length - 1 ? ' <span style="opacity:0.4;">→</span> ' : ''
-      }`;
+      return `<span ${highlightCls}>${esc(step)}</span>${i < comp.careerLadder.length - 1 ? ' <span style="opacity:0.4;">→</span> ' : ''
+        }`;
     }).join('');
 
     const clientsHtml = comp.clients.map((client) => {
