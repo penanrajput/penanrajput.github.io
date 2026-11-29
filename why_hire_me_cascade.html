@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why You Should Hire Me — Cascading Explorer Prototype</title>
+  <title>Why You Should Hire Me — Cascading Explorer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -177,12 +177,6 @@
       color: #ffffff;
     }
 
-    .cascade-header-hint {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: #94a3b8;
-    }
-
     /* 3-Column Cascading Tree Layout */
     .cascade-columns-layout {
       position: relative;
@@ -321,7 +315,7 @@
 
     .cascade-node:hover {
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .cascade-node:focus-visible {
@@ -329,7 +323,7 @@
       outline-offset: 2px;
     }
 
-    /* Active Highlight States per level: ONLY outer border & subtle glow */
+    /* Active Highlight States per level */
     .l1-node.is-active {
       background: rgba(56, 189, 248, 0.09) !important;
       border-color: #38bdf8 !important;
@@ -399,6 +393,56 @@
       transition: color 0.18s ease;
     }
 
+    /* Expand / Collapse Toggle Badge (+ / −) */
+    .expand-toggle-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      margin-left: auto;
+      flex-shrink: 0;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.15s ease;
+    }
+
+    .cascade-node:hover .expand-toggle-icon {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .l1-node.is-active .expand-toggle-icon {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.22);
+      border-color: #38bdf8;
+    }
+
+    .l2-node.is-active .expand-toggle-icon {
+      color: #c084fc;
+      background: rgba(168, 85, 247, 0.22);
+      border-color: #a855f7;
+    }
+
+    .leaf-dot-icon {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .l3-node.is-active .leaf-dot-icon {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
     /* Vertical connector arrow ↓ between nodes in same column */
     .cascade-v-arrow {
       text-align: center;
@@ -415,6 +459,17 @@
       width: 40px;
     }
 
+    .empty-column-state {
+      padding: 40px 16px;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: #64748b;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+    }
+
     /* Ground Reality Breakdown Card */
     .cascade-detail-card {
       background: #141417;
@@ -424,7 +479,7 @@
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
       position: relative;
       overflow: hidden;
-      animation: cascadeFadeIn 0.22s ease-out;
+      animation: cascadeFadeIn 0.18s ease-out;
     }
 
     .cascade-detail-card::before {
@@ -439,12 +494,10 @@
 
     @keyframes cascadeFadeIn {
       from {
-        opacity: 0;
-        transform: translateY(5px);
+        opacity: 0.85;
       }
       to {
         opacity: 1;
-        transform: translateY(0);
       }
     }
 
@@ -491,17 +544,6 @@
       color: #38bdf8;
     }
 
-    .detail-ownership-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: #fbbf24;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      padding: 4px 12px;
-      border-radius: 9999px;
-    }
-
     .detail-points-grid {
       display: flex;
       flex-direction: column;
@@ -511,13 +553,30 @@
     .detail-point-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .detail-point-icon {
-      font-size: 17px;
-      margin-top: 2px;
+    .detail-point-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .detail-point-badge.badge-impact {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.35);
     }
 
     .detail-point-content {
@@ -566,7 +625,7 @@
     <div class="proto-badge-banner">
       <div class="proto-title">
         <span>⚡</span>
-        <span>Dedicated Playground: Why You Should Hire Me (Cascading Explorer)</span>
+        <span>Dedicated Playground: Why You Should Hire Me</span>
       </div>
       <a href="index.html#why-hire-me-section" class="proto-link">
         <span>← Back to Main Portfolio</span>
@@ -616,9 +675,13 @@
         </div>
       ` : '';
 
-      // Initial active selections
+      // Active selections and expanded states
       let activeL1Id = 'l1-design';
+      let isL1Expanded = true;
+
       let activeL2Id = 'l2-des-microservices';
+      let isL2Expanded = true;
+
       let activeL3Id = 'l3-des-spring';
       let activeNodeId = 'l3-des-spring';
 
@@ -640,73 +703,16 @@
         return techs.find(t => t.id === activeL3Id) || techs[0];
       }
 
-      function renderView() {
+      function renderDetailCard(targetId) {
         const currentStage = getActiveStage();
         const currentDomain = getActiveDomain(currentStage);
         const currentTech = getActiveTech(currentDomain);
 
-        // 1. Column 1: Level 1 Pipeline Stages (Top Down)
-        const col1Html = stages.map((st, i) => {
-          const isActive = st.id === activeL1Id;
-          const cls = isActive ? 'cascade-node l1-node is-active' : 'cascade-node l1-node';
-          const arrowDown = i < stages.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
-          return `
-            <div class="${cls}" data-id="${st.id}" data-level="1" role="button" tabindex="0">
-              <div class="node-main-row">
-                <span class="node-icon">${esc(st.icon)}</span>
-                <div class="node-text-wrap">
-                  <span class="node-badge">${esc(st.badge)}</span>
-                  <h4 class="node-title">${esc(st.title)}</h4>
-                </div>
-              </div>
-            </div>
-            ${arrowDown}
-          `;
-        }).join('');
+        const detailData = nodeDetails[targetId] || nodeDetails[currentTech?.id] || nodeDetails[currentStage?.id] || {};
+        const detailContainer = container.querySelector('#cascade-detail-container');
+        if (!detailContainer) return;
 
-        // 2. Column 2: Level 2 Domains for Selected Stage (Top Down)
-        const domains = currentStage?.domains || [];
-        const col2Html = domains.map((dm, i) => {
-          const isActive = dm.id === activeL2Id;
-          const cls = isActive ? 'cascade-node l2-node is-active' : 'cascade-node l2-node';
-          const arrowDown = i < domains.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
-          return `
-            <div class="${cls}" data-id="${dm.id}" data-level="2" role="button" tabindex="0">
-              <div class="node-main-row">
-                <span class="node-icon">${esc(dm.icon)}</span>
-                <div class="node-text-wrap">
-                  <span class="node-badge">${esc(dm.badge)}</span>
-                  <h4 class="node-title">${esc(dm.title)}</h4>
-                </div>
-              </div>
-            </div>
-            ${arrowDown}
-          `;
-        }).join('');
-
-        // 3. Column 3: Level 3 Technologies for Selected Domain (Top Down)
-        const techs = currentDomain?.techs || [];
-        const col3Html = techs.map((tc, i) => {
-          const isActive = tc.id === activeL3Id;
-          const cls = isActive ? 'cascade-node l3-node is-active' : 'cascade-node l3-node';
-          const arrowDown = i < techs.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
-          return `
-            <div class="${cls}" data-id="${tc.id}" data-level="3" role="button" tabindex="0">
-              <div class="node-main-row">
-                <span class="node-icon">${esc(tc.icon)}</span>
-                <div class="node-text-wrap">
-                  <span class="node-badge">${esc(tc.badge)}</span>
-                  <h4 class="node-title">${esc(tc.title)}</h4>
-                </div>
-              </div>
-            </div>
-            ${arrowDown}
-          `;
-        }).join('');
-
-        // 4. Detail Breakdown Card
-        const detailData = nodeDetails[activeNodeId] || nodeDetails[currentTech?.id] || nodeDetails[currentStage?.id] || {};
-        const detailHtml = `
+        detailContainer.innerHTML = `
           <div class="cascade-detail-card">
             <div class="detail-header-row">
               <div class="detail-title-wrap">
@@ -716,12 +722,11 @@
                   <span class="detail-level-tag">${esc(detailData.level || 'Technical Execution')}</span>
                 </div>
               </div>
-              <span class="detail-ownership-badge">Tech Mahindra • Production Ownership</span>
             </div>
 
             <div class="detail-points-grid">
               <div class="detail-point-item">
-                <span class="detail-point-icon">🔨</span>
+                <span class="detail-point-badge">A</span>
                 <div class="detail-point-content">
                   <span class="detail-point-label">What I Have Done</span>
                   <p class="detail-point-text">${esc(detailData.done || '')}</p>
@@ -729,7 +734,7 @@
               </div>
 
               <div class="detail-point-item">
-                <span class="detail-point-icon">💡</span>
+                <span class="detail-point-badge">B</span>
                 <div class="detail-point-content">
                   <span class="detail-point-label">What Knowledge I Gained</span>
                   <p class="detail-point-text">${esc(detailData.knowledge || '')}</p>
@@ -737,7 +742,7 @@
               </div>
 
               <div class="detail-point-item impact-highlight-item">
-                <span class="detail-point-icon">🚀</span>
+                <span class="detail-point-badge badge-impact">C</span>
                 <div class="detail-point-content">
                   <span class="detail-point-label">Real Business &amp; Technical Impact</span>
                   <p class="detail-point-text">${esc(detailData.impact || '')}</p>
@@ -746,19 +751,97 @@
             </div>
           </div>
         `;
+      }
+
+      function renderView() {
+        const currentStage = getActiveStage();
+        const currentDomain = getActiveDomain(currentStage);
+        const currentTech = getActiveTech(currentDomain);
+
+        // 1. Column 1: Level 1 Pipeline Stages (Top Down with + / −)
+        const col1Html = stages.map((st, i) => {
+          const isActive = isL1Expanded && st.id === activeL1Id;
+          const cls = isActive ? 'cascade-node l1-node is-active' : 'cascade-node l1-node';
+          const toggleIcon = isActive ? '−' : '+';
+          const arrowDown = i < stages.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+          return `
+            <div class="${cls}" data-id="${st.id}" data-level="1" role="button" tabindex="0">
+              <div class="node-main-row">
+                <span class="node-icon">${esc(st.icon)}</span>
+                <div class="node-text-wrap">
+                  <span class="node-badge">${esc(st.badge)}</span>
+                  <h4 class="node-title">${esc(st.title)}</h4>
+                </div>
+                <span class="expand-toggle-icon" title="${isActive ? 'Collapse Level 2' : 'Expand Level 2'}">${toggleIcon}</span>
+              </div>
+            </div>
+            ${arrowDown}
+          `;
+        }).join('');
+
+        // 2. Column 2: Level 2 Domains for Selected Stage (Top Down with + / −)
+        const domains = currentStage?.domains || [];
+        let col2Html = '';
+        if (!isL1Expanded) {
+          col2Html = '<div class="empty-column-state">Click <strong>+</strong> on any Level 1 stage to expand</div>';
+        } else {
+          col2Html = domains.map((dm, i) => {
+            const isActive = isL2Expanded && dm.id === activeL2Id;
+            const cls = isActive ? 'cascade-node l2-node is-active' : 'cascade-node l2-node';
+            const toggleIcon = isActive ? '−' : '+';
+            const arrowDown = i < domains.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+            return `
+              <div class="${cls}" data-id="${dm.id}" data-level="2" role="button" tabindex="0">
+                <div class="node-main-row">
+                  <span class="node-icon">${esc(dm.icon)}</span>
+                  <div class="node-text-wrap">
+                    <span class="node-badge">${esc(dm.badge)}</span>
+                    <h4 class="node-title">${esc(dm.title)}</h4>
+                  </div>
+                  <span class="expand-toggle-icon" title="${isActive ? 'Collapse Level 3' : 'Expand Level 3'}">${toggleIcon}</span>
+                </div>
+              </div>
+              ${arrowDown}
+            `;
+          }).join('');
+        }
+
+        // 3. Column 3: Level 3 Technologies for Selected Domain (Top Down)
+        const techs = currentDomain?.techs || [];
+        let col3Html = '';
+        if (!isL1Expanded || !isL2Expanded) {
+          col3Html = '<div class="empty-column-state">Click <strong>+</strong> on any Level 2 domain to expand</div>';
+        } else {
+          col3Html = techs.map((tc, i) => {
+            const isActive = tc.id === activeL3Id;
+            const cls = isActive ? 'cascade-node l3-node is-active' : 'cascade-node l3-node';
+            const arrowDown = i < techs.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+            return `
+              <div class="${cls}" data-id="${tc.id}" data-level="3" role="button" tabindex="0">
+                <div class="node-main-row">
+                  <span class="node-icon">${esc(tc.icon)}</span>
+                  <div class="node-text-wrap">
+                    <span class="node-badge">${esc(tc.badge)}</span>
+                    <h4 class="node-title">${esc(tc.title)}</h4>
+                  </div>
+                  <span class="leaf-dot-icon"></span>
+                </div>
+              </div>
+              ${arrowDown}
+            `;
+          }).join('');
+        }
 
         container.innerHTML = `
-          <h2 style="font-size:2rem; font-weight:800; color:#fff; margin-bottom:6px;">Why You Should Hire Me</h2>
-          <p style="font-size:14px; color:#9ca3af; margin-bottom:24px;">Cascading Engineering Pipeline: Click Level 1 to open Level 2, then click Level 2 to open Level 3</p>
+          <h2 style="font-size:2rem; font-weight:800; color:#fff; margin-bottom:24px;">Why You Should Hire Me</h2>
           ${headlineHtml}
 
           <div class="cascade-shell">
             <div class="cascade-top-header">
               <div class="cascade-title-group">
                 <span class="cascade-header-badge">Architecture Explorer</span>
-                <h3 class="cascade-header-title">${esc(explorer.title || 'Cascading Engineering Pipeline')}</h3>
+                <h3 class="cascade-header-title">${esc(explorer.title || 'Engineering Architecture Pipeline')}</h3>
               </div>
-              <span class="cascade-header-hint">💡 Click any card in Level 1 ➔ Level 2 ➔ Level 3</span>
             </div>
 
             <!-- 3 Columns Layout with dynamic SVG flow connectors -->
@@ -801,7 +884,7 @@
                   <span class="col-step-num">2</span>
                   <div class="col-hdr-text">
                     <span class="col-hdr-title">Level 2: Core Domain</span>
-                    <span class="col-hdr-sub">${domains.length} Domain Submenu (Top-Down)</span>
+                    <span class="col-hdr-sub">${isL1Expanded ? domains.length : 0} Domain Submenu</span>
                   </div>
                 </div>
                 <div class="cascade-nodes-list" id="col2-nodes-list">
@@ -818,7 +901,7 @@
                   <span class="col-step-num">3</span>
                   <div class="col-hdr-text">
                     <span class="col-hdr-title">Level 3: Tools &amp; Tech</span>
-                    <span class="col-hdr-sub">${techs.length} Technologies (Top-Down)</span>
+                    <span class="col-hdr-sub">${(isL1Expanded && isL2Expanded) ? techs.length : 0} Technologies</span>
                   </div>
                 </div>
                 <div class="cascade-nodes-list" id="col3-nodes-list">
@@ -830,41 +913,64 @@
           </div>
 
           <!-- Live Dynamic Detail Breakdown Card -->
-          <div id="cascade-detail-container">
-            ${detailHtml}
-          </div>
+          <div id="cascade-detail-container"></div>
         `;
 
-        // Attach click listeners to all nodes
+        // Initial render of detail card
+        renderDetailCard(activeNodeId);
+
+        // Attach Click & Hover listeners
+        const layoutEl = container.querySelector('#cascade-layout');
         const nodeElements = container.querySelectorAll('.cascade-node');
+
         nodeElements.forEach(el => {
+          const id = el.getAttribute('data-id');
+          const level = parseInt(el.getAttribute('data-level'), 10);
+
+          // 1. Hover listener: dynamically preview details below
+          el.addEventListener('mouseenter', () => {
+            renderDetailCard(id);
+          });
+
+          // 2. Click listener: toggle expand/collapse and lock selection
           el.addEventListener('click', () => {
-            const id = el.getAttribute('data-id');
-            const level = parseInt(el.getAttribute('data-level'), 10);
             activeNodeId = id;
 
             if (level === 1) {
-              activeL1Id = id;
-              const newStage = stages.find(s => s.id === id);
-              if (newStage && newStage.domains && newStage.domains.length > 0) {
-                activeL2Id = newStage.domains[0].id;
-                const newDomain = newStage.domains[0];
-                if (newDomain.techs && newDomain.techs.length > 0) {
-                  activeL3Id = newDomain.techs[0].id;
-                  activeNodeId = newDomain.techs[0].id;
-                } else {
-                  activeNodeId = newDomain.id;
+              if (activeL1Id === id && isL1Expanded) {
+                // Toggle collapse Level 1
+                isL1Expanded = false;
+              } else {
+                activeL1Id = id;
+                isL1Expanded = true;
+                const newStage = stages.find(s => s.id === id);
+                if (newStage && newStage.domains && newStage.domains.length > 0) {
+                  activeL2Id = newStage.domains[0].id;
+                  isL2Expanded = true;
+                  const newDomain = newStage.domains[0];
+                  if (newDomain.techs && newDomain.techs.length > 0) {
+                    activeL3Id = newDomain.techs[0].id;
+                    activeNodeId = newDomain.techs[0].id;
+                  } else {
+                    activeNodeId = newDomain.id;
+                  }
                 }
               }
             } else if (level === 2) {
-              activeL2Id = id;
-              const currentSt = getActiveStage();
-              const newDomain = (currentSt.domains || []).find(d => d.id === id);
-              if (newDomain && newDomain.techs && newDomain.techs.length > 0) {
-                activeL3Id = newDomain.techs[0].id;
-                activeNodeId = newDomain.techs[0].id;
+              if (activeL2Id === id && isL2Expanded) {
+                // Toggle collapse Level 2
+                isL2Expanded = false;
               } else {
-                activeNodeId = id;
+                activeL2Id = id;
+                isL2Expanded = true;
+                const currentSt = getActiveStage();
+                const newDomain = (currentSt.domains || []).find(d => d.id === id);
+                if (newDomain && newDomain.techs && newDomain.techs.length > 0) {
+                  activeL3Id = newDomain.techs[0].id;
+                  activeNodeId = newDomain.techs[0].id;
+                } else {
+                  activeNodeId = id;
+                }
               }
             } else if (level === 3) {
               activeL3Id = id;
@@ -882,6 +988,13 @@
           });
         });
 
+        // Mouse leave layout: revert back to active locked selection
+        if (layoutEl) {
+          layoutEl.addEventListener('mouseleave', () => {
+            renderDetailCard(activeNodeId);
+          });
+        }
+
         // Draw pixel-perfect connecting paths from clicked cards
         requestAnimationFrame(() => {
           drawConnectorPaths();
@@ -895,7 +1008,7 @@
 
         if (!layout || !path1 || !path2) return;
 
-        if (window.innerWidth <= 960) {
+        if (window.innerWidth <= 960 || !isL1Expanded) {
           path1.setAttribute('d', '');
           path2.setAttribute('d', '');
           return;
@@ -928,7 +1041,7 @@
         }
 
         // 2. Path from Clicked Card in Col 2 to Active Card in Col 3
-        if (activeL2 && activeL3) {
+        if (isL2Expanded && activeL2 && activeL3) {
           const r2 = activeL2.getBoundingClientRect();
           const r3 = activeL3.getBoundingClientRect();
 
