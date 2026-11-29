@@ -4,22 +4,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Technical Skills & Architecture Matrix — Cascading V2</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet" />
+  <title>Engineering Portfolio — Technical Skills & Why Hire Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg-dark: #090a0d;
-      --bg-card: #121318;
+      --bg-base: #090a0f;
+      --bg-surface: #111218;
+      --bg-card: #15161e;
+      --bg-card-hover: #1c1d27;
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --font-sans: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --border-medium: rgba(255, 255, 255, 0.15);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan-bright: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.25);
+      --purple-bright: #a855f7;
+      --purple-glow: rgba(168, 85, 247, 0.25);
+      --green-bright: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.25);
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --radius-lg: 16px;
     }
 
     * {
@@ -29,35 +36,40 @@
     }
 
     body {
-      background-color: var(--bg-dark);
+      background-color: var(--bg-base);
       color: var(--text-main);
       font-family: var(--font-sans);
-      padding: 30px 20px 80px 20px;
-      line-height: 1.6;
+      min-height: 100vh;
+      padding: 24px 20px 80px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1300px;
       margin: 0 auto;
     }
 
+    /* Top Prototype Navigation Banner */
     .proto-badge-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: rgba(21, 22, 30, 0.7);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 12px 20px;
-      margin-bottom: 24px;
+      padding: 12px 18px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
     }
 
     .proto-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      color: #34d399;
+      letter-spacing: 0.02em;
+      color: #38bdf8;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -66,68 +78,262 @@
     .proto-links-group {
       display: flex;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .proto-link {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: #94a3b8;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.18s ease;
     }
 
     .proto-link:hover {
       color: #ffffff;
-      text-decoration: underline;
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
     }
 
-    .page-title {
-      font-size: 2rem;
+    /* Section Navigation Tabs */
+    .section-nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      width: fit-content;
+    }
+
+    .nav-pill-btn {
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-pill-btn.active {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    /* Personal Headline */
+    .why-hire-personal-card {
+      background: linear-gradient(135deg, rgba(21, 22, 30, 0.85) 0%, rgba(15, 16, 22, 0.95) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .personal-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .heart-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f43f5e;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .awards-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .personal-title {
+      font-size: 20px;
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 8px;
+      letter-spacing: -0.01em;
     }
 
-    .page-subtitle {
+    .personal-text {
       font-size: 14.5px;
-      color: #9ca3af;
-      margin-bottom: 24px;
+      line-height: 1.6;
+      color: #cbd5e1;
     }
 
-    /* Cascade Shell */
-    .cascade-shell {
-      background: var(--bg-card);
+    /* Section Headers */
+    .section-header-wrap {
+      margin-bottom: 20px;
+    }
+
+    .section-main-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-main-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       SECTION 2: SKILLS SECTION (Level 3 Only, Minimal Cards, No Badges, No Popup)
+       ========================================================================== */
+    .skills-section-wrap {
+      margin-bottom: 48px;
+    }
+
+    .skills-domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .skills-domain-card {
+      background: rgba(18, 19, 26, 0.85);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 24px 28px;
-      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45);
-      margin-bottom: 30px;
+      border-radius: 14px;
+      padding: 20px 22px;
+      transition: border-color 0.18s ease;
     }
 
-    /* 3-Column Cascading Tree Layout */
+    .skills-domain-card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .skills-domain-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .skills-domain-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .skills-domain-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0;
+    }
+
+    .skills-techs-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    /* Minimal Level 3 Skill Card (Icon + Title Only, No Badge, No Popup) */
+    .skill-l3-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      transition: all 0.16s ease;
+      cursor: default;
+    }
+
+    .skill-l3-card:hover {
+      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .skill-l3-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .skill-l3-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+
+    .skill-l3-card:hover .skill-l3-title {
+      color: #38bdf8;
+    }
+
+    /* ==========================================================================
+       SECTION 1: WHY HIRE ME CASCADE PIPELINE
+       ========================================================================== */
+    .cascade-shell {
+      position: relative;
+      background: rgba(14, 15, 21, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
     .cascade-columns-layout {
       position: relative;
       display: grid;
       grid-template-columns: 1fr 40px 1fr 40px 1fr;
       align-items: start;
-      gap: 0;
     }
 
     @media (max-width: 960px) {
       .cascade-columns-layout {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 24px;
+      }
+      .cascade-col-gutter {
+        display: none;
       }
       .cascade-svg-overlay {
-        display: none !important;
+        display: none;
       }
     }
 
-    /* SVG Overlay that connects active cards with fluid glowing arrows */
     .cascade-svg-overlay {
       position: absolute;
       top: 0;
@@ -141,19 +347,20 @@
 
     .cascade-flow-path {
       fill: none;
-      stroke-width: 2.2px;
       stroke-linecap: round;
-      transition: d 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: d 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .path-cyan {
       stroke: #38bdf8;
+      stroke-width: 2.2px;
       filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.7));
       marker-end: url(#arrow-cyan);
     }
 
     .path-purple {
       stroke: #a855f7;
+      stroke-width: 2.2px;
       filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.7));
       marker-end: url(#arrow-purple);
     }
@@ -161,14 +368,9 @@
     .cascade-column {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-      padding: 16px 14px;
-      min-height: 440px;
+      gap: 10px;
       position: relative;
-      z-index: 2;
+      z-index: 20;
     }
 
     .column-header {
@@ -176,19 +378,20 @@
       align-items: center;
       gap: 10px;
       padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .col-step-num {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: var(--font-mono);
       flex-shrink: 0;
     }
 
@@ -198,7 +401,7 @@
     }
 
     .col-hdr-2 .col-step-num {
-      background: #9333ea;
+      background: #7c3aed;
       color: #ffffff;
     }
 
@@ -214,51 +417,48 @@
     }
 
     .col-hdr-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      color: #ffffff;
+      color: #f1f5f9;
+      letter-spacing: -0.01em;
     }
 
     .col-hdr-sub {
       font-size: 11px;
-      color: var(--text-muted);
+      color: #64748b;
+      font-family: var(--font-mono);
     }
 
     .cascade-nodes-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      position: relative;
+      gap: 8px;
     }
 
-    /* Individual Node Card - strictly fixed size */
+    /* Minimal Node Card (Icon + Title Only, No Badge) */
     .cascade-node {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      background: rgba(21, 22, 30, 0.9);
+      border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 10px 14px;
       cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-      user-select: none;
       position: relative;
-      box-sizing: border-box;
+      user-select: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
     }
 
     .cascade-node:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.35);
+      background: #1c1d27;
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
-    .cascade-node:focus-visible {
-      outline: 2px solid #38bdf8;
-      outline-offset: 2px;
-    }
-
-    /* Active Highlight States per level */
     .l1-node.is-active {
-      background: rgba(56, 189, 248, 0.09) !important;
+      background: rgba(56, 189, 248, 0.08) !important;
       border-color: #38bdf8 !important;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3) !important;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28) !important;
     }
 
     .l1-node.is-active .node-title {
@@ -266,9 +466,9 @@
     }
 
     .l2-node.is-active {
-      background: rgba(168, 85, 247, 0.09) !important;
+      background: rgba(168, 85, 247, 0.08) !important;
       border-color: #a855f7 !important;
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.3) !important;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.28) !important;
     }
 
     .l2-node.is-active .node-title {
@@ -276,9 +476,9 @@
     }
 
     .l3-node.is-active {
-      background: rgba(16, 185, 129, 0.09) !important;
+      background: rgba(16, 185, 129, 0.08) !important;
       border-color: #10b981 !important;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.3) !important;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.28) !important;
     }
 
     .l3-node.is-active .node-title {
@@ -289,57 +489,42 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      width: 100%;
     }
 
     .node-icon {
-      font-size: 18px;
+      font-size: 17px;
       flex-shrink: 0;
-      line-height: 1;
-    }
-
-    .node-text-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .node-badge {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: #94a3b8;
-      letter-spacing: 0.05em;
       line-height: 1;
     }
 
     .node-title {
       font-size: 13px;
-      font-weight: 700;
-      color: #f3f4f6;
+      font-weight: 600;
+      color: #e2e8f0;
       margin: 0;
-      line-height: 1.35;
-      transition: color 0.18s ease;
+      line-height: 1.3;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Expand / Collapse Toggle Badge (+ / −) */
     .expand-toggle-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       margin-left: auto;
       flex-shrink: 0;
       color: #94a3b8;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       transition: all 0.15s ease;
     }
 
@@ -350,19 +535,19 @@
 
     .l1-node.is-active .expand-toggle-icon {
       color: #38bdf8;
-      background: rgba(56, 189, 248, 0.22);
+      background: rgba(56, 189, 248, 0.2);
       border-color: #38bdf8;
     }
 
     .l2-node.is-active .expand-toggle-icon {
       color: #c084fc;
-      background: rgba(168, 85, 247, 0.22);
+      background: rgba(168, 85, 247, 0.2);
       border-color: #a855f7;
     }
 
     .leaf-dot-icon {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.2);
       margin-left: auto;
@@ -374,26 +559,23 @@
       box-shadow: 0 0 8px #10b981;
     }
 
-    /* Vertical connector arrow ↓ between nodes in same column */
     .cascade-v-arrow {
       text-align: center;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.25);
-      margin: -2px 0;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.2);
+      margin: -3px 0;
       font-family: var(--font-mono);
       line-height: 1;
       user-select: none;
     }
 
-    /* Gutter spacer between columns */
     .cascade-col-gutter {
       width: 40px;
     }
 
     .empty-column-state {
-      padding: 40px 16px;
+      padding: 36px 14px;
       text-align: center;
-      font-family: var(--font-sans);
       font-size: 12.5px;
       color: #64748b;
       background: rgba(255, 255, 255, 0.02);
@@ -401,19 +583,17 @@
       border-radius: 10px;
     }
 
-    /* ==========================================================================
-       FLOATING HOVER & CLICK POPUP
-       ========================================================================== */
+    /* Floating Popover (Why Hire Me hover + click) */
     .cascade-hover-popover {
       position: fixed;
       z-index: 9999;
       width: 420px;
       max-width: calc(100vw - 32px);
-      background: #15161c;
-      border: 1.5px solid #10b981;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(16, 185, 129, 0.25);
+      background: #14151e;
+      border: 1.5px solid #38bdf8;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(56, 189, 248, 0.25);
       border-radius: 14px;
-      padding: 20px 22px;
+      padding: 18px 20px;
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
@@ -431,89 +611,67 @@
     .popover-header-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .popover-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .popover-icon {
-      font-size: 22px;
+      font-size: 20px;
       line-height: 1;
     }
 
     .popover-title {
-      font-family: var(--font-sans);
       font-size: 14px;
       font-weight: 700;
       color: #ffffff;
       margin: 0;
     }
 
-    .popover-badge-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 3px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .popover-grid {
+    .popover-points-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .popover-item {
+    .popover-point-item {
       display: flex;
       align-items: flex-start;
       gap: 12px;
     }
 
-    .popover-badge {
+    .popover-point-badge {
       width: 24px;
       height: 24px;
-      border-radius: 6px;
+      border-radius: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       color: #38bdf8;
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.35);
       flex-shrink: 0;
       margin-top: 1px;
     }
 
-    .popover-badge.badge-c {
+    .popover-point-badge.badge-impact {
       color: #34d399;
       background: rgba(16, 185, 129, 0.15);
       border-color: rgba(16, 185, 129, 0.35);
     }
 
-    .popover-content {
+    .popover-point-content {
       display: flex;
       flex-direction: column;
       gap: 2px;
       flex: 1;
     }
 
-    .popover-label {
-      font-family: var(--font-sans);
+    .popover-point-label {
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
@@ -521,10 +679,9 @@
       color: #94a3b8;
     }
 
-    .popover-text {
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      line-height: 1.55;
+    .popover-point-text {
+      font-size: 13px;
+      line-height: 1.5;
       color: #e2e8f0;
       margin: 0;
     }
@@ -537,82 +694,57 @@
       margin-top: 2px;
     }
 
-    .popover-impact-item .popover-label {
+    .popover-impact-item .popover-point-label {
       color: #34d399;
     }
 
-    .popover-impact-item .popover-text {
+    .popover-impact-item .popover-point-text {
       color: #f0fdf4;
       font-weight: 500;
     }
 
-    /* Ground Reality Breakdown Card (Bottom Banner) */
+    /* Ground Reality Detail Card below Why Hire Me */
     .cascade-detail-card {
-      background: #141417;
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 14px;
-      padding: 24px 28px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cascade-detail-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 4px;
-      background: linear-gradient(180deg, #10b981, #38bdf8, #a855f7);
+      background: rgba(18, 19, 26, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 48px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .detail-header-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .detail-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .detail-icon-circle {
       width: 44px;
       height: 44px;
       border-radius: 10px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      font-size: 22px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 22px;
       flex-shrink: 0;
     }
 
     .detail-title {
-      font-size: 1.25rem;
+      font-size: 18px;
       font-weight: 700;
       color: #ffffff;
       margin: 0;
     }
 
-    .detail-level-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #34d399;
-    }
-
     .detail-points-grid {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 16px;
     }
 
@@ -688,29 +820,42 @@
 
 <body>
   <div class="container">
+    <!-- Top Prototype Banner -->
     <div class="proto-badge-banner">
       <div class="proto-title">
         <span>⚡</span>
-        <span>Technical Skills & Architecture Matrix — Cascading V2</span>
+        <span>Unified Portfolio Matrix — Technical Skills &amp; Why Hire Me</span>
       </div>
       <div class="proto-links-group">
-        <a href="why_hire_me_cascade_v2.html" class="proto-link">
-          <span>Why Hire Me (V2)</span>
-        </a>
-        <a href="index.html#skills-section" class="proto-link">
-          <span>Main Portfolio</span>
-        </a>
+        <a href="#skills-section" class="proto-link">Skills (Level 3 Only)</a>
+        <a href="#why-hire-me-section" class="proto-link">Why Hire Me (Cascade)</a>
+        <a href="index.html" class="proto-link">Main Site</a>
       </div>
     </div>
 
-    <h1 class="page-title">Technical Skills & Architecture Matrix</h1>
-    <p class="page-subtitle">Hover or click any technical domain, architectural requirement, or concrete tool to inspect practical execution, internals & production impact</p>
+    <!-- Section Quick Navigation Pills -->
+    <div class="section-nav-pills">
+      <a href="#skills-section" class="nav-pill-btn active">
+        <span>⚡</span>
+        <span>Technical Skills (Level 3)</span>
+      </a>
+      <a href="#why-hire-me-section" class="nav-pill-btn">
+        <span>📋</span>
+        <span>Why You Should Hire Me</span>
+      </a>
+    </div>
 
-    <!-- Container for dynamic render -->
-    <div id="skills-section"></div>
+    <!-- SECTION 1: Technical Skills (Level 3 Only, No Badge, No Popup) -->
+    <div id="skills-section" class="skills-section-wrap"></div>
+
+    <!-- Personal Story & Awards Banner -->
+    <div id="headline-container"></div>
+
+    <!-- SECTION 2: Why You Should Hire Me (Cascading Pipeline) -->
+    <div id="why-hire-me-section"></div>
   </div>
 
-  <!-- Global Floating Hover & Click Popover -->
+  <!-- Global Floating Hover & Click Popover for Why Hire Me -->
   <div class="cascade-hover-popover" id="cascade-hover-popover"></div>
 
   <script type="module">
@@ -724,110 +869,164 @@
     }
 
     async function initPage() {
-      const container = document.getElementById('skills-section');
       try {
-        const res = await fetch(`assets/data/skills_cascade.json?_t=${Date.now()}`);
+        const res = await fetch(`assets/data/portfolio_cascade.json?_t=${Date.now()}`);
         const data = await res.json();
-        renderSkillsCascadeView(container, data);
+
+        renderHeadline(data.headline);
+        renderSkillsLevel3(document.getElementById('skills-section'), data);
+        renderWhyHireMeCascade(document.getElementById('why-hire-me-section'), data);
       } catch (err) {
-        console.error('Failed to load JSON:', err);
-        container.innerHTML = `<p style="color:red;">Error loading data: ${err.message}</p>`;
+        console.error('Failed to load portfolio cascade JSON:', err);
       }
     }
 
-    function renderSkillsCascadeView(container, data = {}) {
-      const domains = data.domains || [];
+    function renderHeadline(headline) {
+      const container = document.getElementById('headline-container');
+      if (!headline || !container) return;
+
+      container.innerHTML = `
+        <div class="why-hire-personal-card">
+          <div class="personal-card-top">
+            <span class="heart-badge">❤️ ${esc(headline.tag || 'Straight from the heart')}</span>
+            <span class="awards-badge">🏆 ${esc(headline.awardsPill || '5x Awards from Tech Mahindra')}</span>
+          </div>
+          <h2 class="personal-title">${esc(headline.title || 'I am more than my resume.')}</h2>
+          <p class="personal-text">${esc(headline.subtitle || '')}</p>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       SECTION: Technical Skills (Level 3 Only, Minimal Cards, No Badges, No Popup)
+       ========================================================================== */
+    function renderSkillsLevel3(container, data = {}) {
+      const groups = data.skillsLevel3Groups || [];
+
+      const groupsHtml = groups.map(group => {
+        const techsHtml = (group.techs || []).map(tc => {
+          return `
+            <div class="skill-l3-card" data-id="${esc(tc.id)}" title="${esc(tc.title)}">
+              <span class="skill-l3-icon">${esc(tc.icon || '⚡')}</span>
+              <span class="skill-l3-title">${esc(tc.title || '')}</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="skills-domain-card">
+            <div class="skills-domain-header">
+              <span class="skills-domain-icon">${esc(group.domainIcon || '⚡')}</span>
+              <h3 class="skills-domain-title">${esc(group.domainTitle || '')}</h3>
+            </div>
+            <div class="skills-techs-container">
+              ${techsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="section-header-wrap">
+          <h2 class="section-main-title">
+            <span>⚡</span>
+            <span>Technical Skills &amp; Execution Tools</span>
+          </h2>
+          <p class="section-main-sub">Core backend technologies and execution engines (Level 3 Stack)</p>
+        </div>
+
+        <div class="skills-domain-grid">
+          ${groupsHtml}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       SECTION: Why Hire Me Cascading Pipeline
+       ========================================================================== */
+    function renderWhyHireMeCascade(container, data = {}) {
+      const stages = data.stages || (data.whyHireMe && data.whyHireMe.stages) || [];
       const nodeDetails = data.nodeDetails || {};
 
-      // Active selections and expanded states
-      let activeL1Id = 'sk-db';
+      let activeL1Id = 'l1-database';
       let isL1Expanded = true;
 
-      let activeL2Id = 'sk-db-acid';
+      let activeL2Id = 'l2-db-olap';
       let isL2Expanded = true;
 
-      let activeL3Id = 'sk-tech-postgres';
-      let currentLockedId = 'sk-tech-postgres';
+      let activeL3Id = 'l3-db-clickhouse';
+      let currentLockedId = 'l3-db-clickhouse';
 
-      if (!domains.find(d => d.id === activeL1Id) && domains.length > 0) {
-        activeL1Id = domains[0].id;
+      function getActiveStage() {
+        return stages.find(s => s.id === activeL1Id) || stages[0];
       }
 
-      function getActiveDomain() {
-        return domains.find(d => d.id === activeL1Id) || domains[0];
+      function getActiveDomain(stage) {
+        const domains = stage?.domains || [];
+        return domains.find(d => d.id === activeL2Id) || domains[0];
       }
 
-      function getActiveCategory(domain) {
-        const categories = domain?.categories || [];
-        return categories.find(c => c.id === activeL2Id) || categories[0];
-      }
-
-      function getActiveTech(category) {
-        const techs = category?.techs || [];
+      function getActiveTech(domain) {
+        const techs = domain?.techs || [];
         return techs.find(t => t.id === activeL3Id) || techs[0];
       }
 
       const popoverEl = document.getElementById('cascade-hover-popover');
 
-      // 1. Shows the floating POPUP right at the card (on hover or click)
-      function showHoverPopup(cardEl, targetId) {
-        if (!popoverEl || !cardEl) return;
-        const detailData = nodeDetails[targetId] || {};
+      function showHoverPopup(targetEl, id) {
+        const detailData = nodeDetails[id];
+        if (!detailData || !popoverEl) return;
 
         popoverEl.innerHTML = `
           <div class="popover-header-row">
-            <div class="popover-title-wrap">
-              <span class="popover-icon">${esc(detailData.icon || '⚡')}</span>
-              <h4 class="popover-title">${esc(detailData.title || 'Technical Skill')}</h4>
-            </div>
-            <span class="popover-badge-tag">${esc(detailData.level || 'Architecture')}</span>
+            <span class="popover-icon">${esc(detailData.icon || '⚡')}</span>
+            <h4 class="popover-title">${esc(detailData.title || '')}</h4>
           </div>
-
-          <div class="popover-grid">
-            <div class="popover-item">
-              <span class="popover-badge">A</span>
-              <div class="popover-content">
-                <span class="popover-label">A) What I Have Done</span>
-                <p class="popover-text">${esc(detailData.done || '')}</p>
+          <div class="popover-points-list">
+            <div class="popover-point-item">
+              <span class="popover-point-badge">A</span>
+              <div class="popover-point-content">
+                <span class="popover-point-label">A) What I Have Done</span>
+                <p class="popover-point-text">${esc(detailData.done || '')}</p>
               </div>
             </div>
-
-            <div class="popover-item">
-              <span class="popover-badge">B</span>
-              <div class="popover-content">
-                <span class="popover-label">B) What Knowledge I Gained</span>
-                <p class="popover-text">${esc(detailData.knowledge || '')}</p>
+            <div class="popover-point-item">
+              <span class="popover-point-badge">B</span>
+              <div class="popover-point-content">
+                <span class="popover-point-label">B) What Knowledge I Gained</span>
+                <p class="popover-point-text">${esc(detailData.knowledge || '')}</p>
               </div>
             </div>
-
-            <div class="popover-item popover-impact-item">
-              <span class="popover-badge badge-c">C</span>
-              <div class="popover-content">
-                <span class="popover-label">C) Real Business &amp; Technical Impact</span>
-                <p class="popover-text">${esc(detailData.impact || '')}</p>
+            <div class="popover-point-item popover-impact-item">
+              <span class="popover-point-badge badge-impact">C</span>
+              <div class="popover-point-content">
+                <span class="popover-point-label">C) Real Business &amp; Technical Impact</span>
+                <p class="popover-point-text">${esc(detailData.impact || '')}</p>
               </div>
             </div>
           </div>
         `;
 
-        // Intelligent positioning relative to hovered/clicked card
-        const rect = cardEl.getBoundingClientRect();
+        const targetRect = targetEl.getBoundingClientRect();
         const popoverWidth = 420;
         const popoverHeight = 310;
+        const margin = 16;
 
-        let left = rect.right + 14;
-        let top = rect.top - 10;
-
-        // If too close to right edge (e.g. Column 3), position to the left of the card
-        if (left + popoverWidth > window.innerWidth - 16) {
-          left = Math.max(16, rect.left - popoverWidth - 14);
+        let left = targetRect.right + margin;
+        if (left + popoverWidth > window.innerWidth - margin) {
+          left = targetRect.left - popoverWidth - margin;
+        }
+        if (left < margin) {
+          left = Math.max(margin, (window.innerWidth - popoverWidth) / 2);
         }
 
-        // Clamp vertically so popup never overflows top or bottom of screen
-        if (top + popoverHeight > window.innerHeight - 16) {
-          top = Math.max(16, window.innerHeight - popoverHeight - 16);
+        let top = targetRect.top - 20;
+        if (top + popoverHeight > window.innerHeight - margin) {
+          top = window.innerHeight - popoverHeight - margin;
         }
-        if (top < 16) top = 16;
+        if (top < margin) {
+          top = margin;
+        }
 
         popoverEl.style.left = `${Math.round(left)}px`;
         popoverEl.style.top = `${Math.round(top)}px`;
@@ -840,28 +1039,17 @@
         }
       }
 
-      // 2. Renders the bottom breakdown banner
-      function renderDetailCard(targetId) {
-        const currentDomain = getActiveDomain();
-        const currentCat = getActiveCategory(currentDomain);
-        const currentTech = getActiveTech(currentCat);
-
-        const detailData = nodeDetails[targetId] || nodeDetails[currentTech?.id] || nodeDetails[currentDomain?.id] || {};
-        const detailContainer = container.querySelector('#skills-detail-container');
-        if (!detailContainer) return;
+      function renderDetailCard(id) {
+        const detailData = nodeDetails[id];
+        const detailContainer = container.querySelector('#why-detail-container');
+        if (!detailData || !detailContainer) return;
 
         detailContainer.innerHTML = `
           <div class="cascade-detail-card">
             <div class="detail-header-row">
-              <div class="detail-title-wrap">
-                <span class="detail-icon-circle">${esc(detailData.icon || '⚡')}</span>
-                <div>
-                  <h3 class="detail-title">${esc(detailData.title || 'Technical Execution')}</h3>
-                  <span class="detail-level-tag">${esc(detailData.level || 'Architecture')}</span>
-                </div>
-              </div>
+              <span class="detail-icon-circle">${esc(detailData.icon || '⚡')}</span>
+              <h3 class="detail-title">${esc(detailData.title || '')}</h3>
             </div>
-
             <div class="detail-points-grid">
               <div class="detail-point-item">
                 <span class="detail-point-badge">A</span>
@@ -870,7 +1058,6 @@
                   <p class="detail-point-text">${esc(detailData.done || '')}</p>
                 </div>
               </div>
-
               <div class="detail-point-item">
                 <span class="detail-point-badge">B</span>
                 <div class="detail-point-content">
@@ -878,7 +1065,6 @@
                   <p class="detail-point-text">${esc(detailData.knowledge || '')}</p>
                 </div>
               </div>
-
               <div class="detail-point-item impact-highlight-item">
                 <span class="detail-point-badge badge-impact">C</span>
                 <div class="detail-point-content">
@@ -892,24 +1078,21 @@
       }
 
       function renderView() {
-        const currentDomain = getActiveDomain();
-        const currentCat = getActiveCategory(currentDomain);
-        const currentTech = getActiveTech(currentCat);
+        const currentStage = getActiveStage();
+        const currentDomain = getActiveDomain(currentStage);
+        const currentTech = getActiveTech(currentDomain);
 
-        // 1. Column 1: Level 1 Technical Domains (Top Down with + / −)
-        const col1Html = domains.map((dm, i) => {
-          const isActive = isL1Expanded && dm.id === activeL1Id;
+        // Column 1: Level 1 Pipeline Stages (Minimal: Icon + Title + Toggle)
+        const col1Html = stages.map((st, i) => {
+          const isActive = isL1Expanded && st.id === activeL1Id;
           const cls = isActive ? 'cascade-node l1-node is-active' : 'cascade-node l1-node';
           const toggleIcon = isActive ? '−' : '+';
-          const arrowDown = i < domains.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+          const arrowDown = i < stages.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
           return `
-            <div class="${cls}" data-id="${dm.id}" data-level="1" role="button" tabindex="0">
+            <div class="${cls}" data-id="${st.id}" data-level="1" role="button" tabindex="0">
               <div class="node-main-row">
-                <span class="node-icon">${esc(dm.icon)}</span>
-                <div class="node-text-wrap">
-                  <span class="node-badge">${esc(dm.badge)}</span>
-                  <h4 class="node-title">${esc(dm.title)}</h4>
-                </div>
+                <span class="node-icon">${esc(st.icon)}</span>
+                <h4 class="node-title">${esc(st.title)}</h4>
                 <span class="expand-toggle-icon" title="${isActive ? 'Collapse Level 2' : 'Expand Level 2'}">${toggleIcon}</span>
               </div>
             </div>
@@ -917,25 +1100,22 @@
           `;
         }).join('');
 
-        // 2. Column 2: Level 2 Architectural Categories (Top Down with + / −)
-        const categories = currentDomain?.categories || [];
+        // Column 2: Level 2 Domains (Minimal: Icon + Title + Toggle)
+        const domains = currentStage?.domains || [];
         let col2Html = '';
         if (!isL1Expanded) {
-          col2Html = '<div class="empty-column-state">Click <strong>+</strong> on any Domain to expand</div>';
+          col2Html = '<div class="empty-column-state">Click <strong>+</strong> on any Stage to expand</div>';
         } else {
-          col2Html = categories.map((cat, i) => {
-            const isActive = isL2Expanded && cat.id === activeL2Id;
+          col2Html = domains.map((dm, i) => {
+            const isActive = isL2Expanded && dm.id === activeL2Id;
             const cls = isActive ? 'cascade-node l2-node is-active' : 'cascade-node l2-node';
             const toggleIcon = isActive ? '−' : '+';
-            const arrowDown = i < categories.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+            const arrowDown = i < domains.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
             return `
-              <div class="${cls}" data-id="${cat.id}" data-level="2" role="button" tabindex="0">
+              <div class="${cls}" data-id="${dm.id}" data-level="2" role="button" tabindex="0">
                 <div class="node-main-row">
-                  <span class="node-icon">${esc(cat.icon)}</span>
-                  <div class="node-text-wrap">
-                    <span class="node-badge">${esc(cat.badge)}</span>
-                    <h4 class="node-title">${esc(cat.title)}</h4>
-                  </div>
+                  <span class="node-icon">${esc(dm.icon)}</span>
+                  <h4 class="node-title">${esc(dm.title)}</h4>
                   <span class="expand-toggle-icon" title="${isActive ? 'Collapse Level 3' : 'Expand Level 3'}">${toggleIcon}</span>
                 </div>
               </div>
@@ -944,11 +1124,11 @@
           }).join('');
         }
 
-        // 3. Column 3: Level 3 Technologies (Top Down)
-        const techs = currentCat?.techs || [];
+        // Column 3: Level 3 Technologies (Minimal: Icon + Title + Leaf Dot)
+        const techs = currentDomain?.techs || [];
         let col3Html = '';
         if (!isL1Expanded || !isL2Expanded) {
-          col3Html = '<div class="empty-column-state">Click <strong>+</strong> on any Category to expand</div>';
+          col3Html = '<div class="empty-column-state">Click <strong>+</strong> on any Domain to expand</div>';
         } else {
           col3Html = techs.map((tc, i) => {
             const isActive = tc.id === activeL3Id;
@@ -958,10 +1138,7 @@
               <div class="${cls}" data-id="${tc.id}" data-level="3" role="button" tabindex="0">
                 <div class="node-main-row">
                   <span class="node-icon">${esc(tc.icon)}</span>
-                  <div class="node-text-wrap">
-                    <span class="node-badge">${esc(tc.badge)}</span>
-                    <h4 class="node-title">${esc(tc.title)}</h4>
-                  </div>
+                  <h4 class="node-title">${esc(tc.title)}</h4>
                   <span class="leaf-dot-icon"></span>
                 </div>
               </div>
@@ -971,12 +1148,17 @@
         }
 
         container.innerHTML = `
-          <div class="cascade-shell">
-            <!-- 3 Columns Layout with dynamic SVG flow connectors -->
-            <div class="cascade-columns-layout" id="cascade-layout">
+          <div class="section-header-wrap">
+            <h2 class="section-main-title">
+              <span>📋</span>
+              <span>Why You Should Hire Me</span>
+            </h2>
+            <p class="section-main-sub">Click or hover any card in Level 1 ➔ Level 2 ➔ Level 3 to inspect production execution &amp; impact</p>
+          </div>
 
-              <!-- Dynamic SVG Canvas Overlay -->
-              <svg class="cascade-svg-overlay" id="cascade-svg">
+          <div class="cascade-shell">
+            <div class="cascade-columns-layout" id="why-cascade-layout">
+              <svg class="cascade-svg-overlay" id="why-cascade-svg">
                 <defs>
                   <marker id="arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
@@ -985,76 +1167,63 @@
                     <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a855f7" />
                   </marker>
                 </defs>
-                <path id="svg-path-1" class="cascade-flow-path path-cyan" />
-                <path id="svg-path-2" class="cascade-flow-path path-purple" />
+                <path id="why-svg-path-1" class="cascade-flow-path path-cyan" />
+                <path id="why-svg-path-2" class="cascade-flow-path path-purple" />
               </svg>
 
-              <!-- Column 1: Level 1 (Top Down) -->
+              <!-- Column 1 -->
               <div class="cascade-column">
                 <div class="column-header col-hdr-1">
                   <span class="col-step-num">1</span>
                   <div class="col-hdr-text">
-                    <span class="col-hdr-title">Level 1: Technical Domain</span>
-                    <span class="col-hdr-sub">${domains.length} Core Domains (Top-Down)</span>
+                    <span class="col-hdr-title">Level 1: Pipeline Stage</span>
+                    <span class="col-hdr-sub">${stages.length} Stages (Top-Down)</span>
                   </div>
                 </div>
-                <div class="cascade-nodes-list" id="col1-nodes-list">
-                  ${col1Html}
-                </div>
+                <div class="cascade-nodes-list">${col1Html}</div>
               </div>
 
-              <!-- Gutter 1 -> 2 -->
               <div class="cascade-col-gutter"></div>
 
-              <!-- Column 2: Level 2 (Top Down) -->
+              <!-- Column 2 -->
               <div class="cascade-column">
                 <div class="column-header col-hdr-2">
                   <span class="col-step-num">2</span>
                   <div class="col-hdr-text">
-                    <span class="col-hdr-title">Level 2: Architecture Requirement</span>
-                    <span class="col-hdr-sub">${isL1Expanded ? categories.length : 0} Selection Submenu</span>
+                    <span class="col-hdr-title">Level 2: Core Domain</span>
+                    <span class="col-hdr-sub">${isL1Expanded ? domains.length : 0} Domain Submenu</span>
                   </div>
                 </div>
-                <div class="cascade-nodes-list" id="col2-nodes-list">
-                  ${col2Html}
-                </div>
+                <div class="cascade-nodes-list">${col2Html}</div>
               </div>
 
-              <!-- Gutter 2 -> 3 -->
               <div class="cascade-col-gutter"></div>
 
-              <!-- Column 3: Level 3 (Top Down) -->
+              <!-- Column 3 -->
               <div class="cascade-column">
                 <div class="column-header col-hdr-3">
                   <span class="col-step-num">3</span>
                   <div class="col-hdr-text">
-                    <span class="col-hdr-title">Level 3: Concrete Tech &amp; Tools</span>
-                    <span class="col-hdr-sub">${(isL1Expanded && isL2Expanded) ? techs.length : 0} Execution Engines</span>
+                    <span class="col-hdr-title">Level 3: Tools &amp; Tech</span>
+                    <span class="col-hdr-sub">${(isL1Expanded && isL2Expanded) ? techs.length : 0} Technologies</span>
                   </div>
                 </div>
-                <div class="cascade-nodes-list" id="col3-nodes-list">
-                  ${col3Html}
-                </div>
+                <div class="cascade-nodes-list">${col3Html}</div>
               </div>
-
             </div>
           </div>
 
-          <!-- Live Dynamic Detail Breakdown Card -->
-          <div id="skills-detail-container"></div>
+          <div id="why-detail-container"></div>
         `;
 
-        // Render locked detail card
         renderDetailCard(currentLockedId);
 
-        // Attach Click & Hover listeners
-        const nodeElements = container.querySelectorAll('.cascade-node');
-
-        nodeElements.forEach(el => {
+        // Attach listeners for Why Hire Me cards (hover + click)
+        const nodeEls = container.querySelectorAll('.cascade-node');
+        nodeEls.forEach(el => {
           const id = el.getAttribute('data-id');
           const level = parseInt(el.getAttribute('data-level'), 10);
 
-          // 1. ON HOVER: show floating POPUP right at the card + update bottom banner
           el.addEventListener('mouseenter', () => {
             showHoverPopup(el, id);
             renderDetailCard(id);
@@ -1064,7 +1233,6 @@
             hideHoverPopup();
           });
 
-          // 2. ON CLICK: show popup at clicked card, toggle expand/collapse, and select branch
           el.addEventListener('click', (e) => {
             e.stopPropagation();
             currentLockedId = id;
@@ -1075,16 +1243,16 @@
               } else {
                 activeL1Id = id;
                 isL1Expanded = true;
-                const newDomain = domains.find(d => d.id === id);
-                if (newDomain && newDomain.categories && newDomain.categories.length > 0) {
-                  activeL2Id = newDomain.categories[0].id;
+                const newStage = stages.find(s => s.id === id);
+                if (newStage && newStage.domains && newStage.domains.length > 0) {
+                  activeL2Id = newStage.domains[0].id;
                   isL2Expanded = true;
-                  const newCat = newDomain.categories[0];
-                  if (newCat.techs && newCat.techs.length > 0) {
-                    activeL3Id = newCat.techs[0].id;
-                    currentLockedId = newCat.techs[0].id;
+                  const newDm = newStage.domains[0];
+                  if (newDm.techs && newDm.techs.length > 0) {
+                    activeL3Id = newDm.techs[0].id;
+                    currentLockedId = newDm.techs[0].id;
                   } else {
-                    currentLockedId = newCat.id;
+                    currentLockedId = newDm.id;
                   }
                 }
               }
@@ -1094,11 +1262,11 @@
               } else {
                 activeL2Id = id;
                 isL2Expanded = true;
-                const currentDm = getActiveDomain();
-                const newCat = (currentDm.categories || []).find(c => c.id === id);
-                if (newCat && newCat.techs && newCat.techs.length > 0) {
-                  activeL3Id = newCat.techs[0].id;
-                  currentLockedId = newCat.techs[0].id;
+                const currentSt = getActiveStage();
+                const newDm = (currentSt.domains || []).find(d => d.id === id);
+                if (newDm && newDm.techs && newDm.techs.length > 0) {
+                  activeL3Id = newDm.techs[0].id;
+                  currentLockedId = newDm.techs[0].id;
                 } else {
                   currentLockedId = id;
                 }
@@ -1110,7 +1278,6 @@
 
             renderView();
 
-            // Keep popup visible on click right at this card
             requestAnimationFrame(() => {
               const clickedEl = container.querySelector(`.cascade-node[data-id="${id}"]`);
               if (clickedEl) {
@@ -1118,25 +1285,17 @@
               }
             });
           });
-
-          el.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              el.click();
-            }
-          });
         });
 
-        // Draw pixel-perfect connecting paths from clicked cards
         requestAnimationFrame(() => {
-          drawConnectorPaths();
+          drawWhyConnectorPaths();
         });
       }
 
-      function drawConnectorPaths() {
-        const layout = container.querySelector('#cascade-layout');
-        const path1 = container.querySelector('#svg-path-1');
-        const path2 = container.querySelector('#svg-path-2');
+      function drawWhyConnectorPaths() {
+        const layout = container.querySelector('#why-cascade-layout');
+        const path1 = container.querySelector('#why-svg-path-1');
+        const path2 = container.querySelector('#why-svg-path-2');
 
         if (!layout || !path1 || !path2) return;
 
@@ -1152,7 +1311,6 @@
 
         const layoutRect = layout.getBoundingClientRect();
 
-        // 1. Path from Clicked Card in Col 1 to Active Card in Col 2
         if (activeL1 && activeL2) {
           const r1 = activeL1.getBoundingClientRect();
           const r2 = activeL2.getBoundingClientRect();
@@ -1166,13 +1324,11 @@
           const cx1 = x1 + Math.round(dx * 0.45);
           const cx2 = x2 - Math.round(dx * 0.45);
 
-          const d1 = `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2 - 4} ${y2}`;
-          path1.setAttribute('d', d1);
+          path1.setAttribute('d', `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2 - 4} ${y2}`);
         } else {
           path1.setAttribute('d', '');
         }
 
-        // 2. Path from Clicked Card in Col 2 to Active Card in Col 3
         if (isL2Expanded && activeL2 && activeL3) {
           const r2 = activeL2.getBoundingClientRect();
           const r3 = activeL3.getBoundingClientRect();
@@ -1186,16 +1342,14 @@
           const cx3 = x3 + Math.round(dx2 * 0.45);
           const cx4 = x4 - Math.round(dx2 * 0.45);
 
-          const d2 = `M ${x3} ${y3} C ${cx3} ${y3}, ${cx4} ${y4}, ${x4 - 4} ${y4}`;
-          path2.setAttribute('d', d2);
+          path2.setAttribute('d', `M ${x3} ${y3} C ${cx3} ${y3}, ${cx4} ${y4}, ${x4 - 4} ${y4}`);
         } else {
           path2.setAttribute('d', '');
         }
       }
 
-      window.addEventListener('resize', drawConnectorPaths);
+      window.addEventListener('resize', drawWhyConnectorPaths);
 
-      // Dismiss popup on outside click or Escape
       document.addEventListener('click', (e) => {
         if (!e.target.closest('.cascade-node') && !e.target.closest('#cascade-hover-popover')) {
           hideHoverPopup();
@@ -1205,7 +1359,6 @@
         if (e.key === 'Escape') hideHoverPopup();
       });
 
-      // Initial render
       renderView();
     }
 
