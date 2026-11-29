@@ -1112,9 +1112,9 @@
             hideHoverPopup();
           });
 
-          // 2. ON CLICK: toggle expand/collapse and select branch
-          el.addEventListener('click', () => {
-            hideHoverPopup();
+          // 2. ON CLICK: show popup at clicked card, toggle expand/collapse, and select branch
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
             currentLockedId = id;
 
             if (level === 1) {
@@ -1157,6 +1157,14 @@
             }
 
             renderView();
+
+            // Keep popup visible on click right at this card
+            requestAnimationFrame(() => {
+              const clickedEl = container.querySelector(`.cascade-node[data-id="${id}"]`);
+              if (clickedEl) {
+                showHoverPopup(clickedEl, id);
+              }
+            });
           });
 
           el.addEventListener('keydown', (e) => {
@@ -1234,6 +1242,16 @@
       }
 
       window.addEventListener('resize', drawConnectorPaths);
+
+      // Dismiss popup on outside click or Escape
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.cascade-node') && !e.target.closest('#cascade-hover-popover')) {
+          hideHoverPopup();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') hideHoverPopup();
+      });
 
       // Initial render
       renderView();
