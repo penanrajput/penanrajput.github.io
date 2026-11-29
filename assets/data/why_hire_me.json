@@ -210,6 +210,8 @@
         {
           "title": "Spring Boot & Framework Design",
           "icon": "🍃",
+          "is_skill": true,
+          "skill_name": "Spring Boot & Framework Core",
           "techs": [
             {
               "title": "Spring Boot Microservices",
@@ -225,9 +227,7 @@
               "knowledge": "Deep understanding of JVM internals, multithreading, memory management, garbage collection, and how Java executes without framework magic.",
               "impact": "Delivered stable, low-overhead core services and strong debugging capability down to the thread and memory level during production incidents."
             }
-          ],
-          "is_skill": true,
-          "skill_name": "Spring Boot & Framework Core"
+          ]
         },
         {
           "title": "Distributed Design Patterns",
@@ -276,65 +276,153 @@
       ]
     },
     {
-      "title": "3. Database & Messaging",
+      "title": "3. Database",
       "icon": "🗄️",
       "domains": [
         {
-          "title": "High-Throughput Analytical Storage",
-          "icon": "📊",
+          "title": "Transactions",
+          "icon": "🐘",
+          "is_skill": true,
+          "skill_name": "Databases & Storage Selection",
           "techs": [
             {
-              "title": "ClickHouse Analytical Schemas",
-              "icon": "📈",
-              "done": "Handled high-volume time-series telemetry ingestion and created ReplicatedMergeTree & ReplicatedReplacingMergeTree tables.",
-              "knowledge": "Deep understanding of columnar storage, primary and sorting key indexing, sharding, replication across nodes, and deduplication mechanics.",
-              "impact": "Sub-second analytical queries over massive time-series datasets with zero data loss across nodes."
-            },
-            {
-              "title": "PostgreSQL & NoSQL Models",
-              "icon": "🗄️",
-              "done": "Designed relational schemas in PostgreSQL and document storage in MongoDB for user profiles and configuration metadata.",
-              "knowledge": "Index tuning, query optimization, foreign key integrity, and document schema evolution.",
-              "impact": "Rock-solid data integrity for core customer accounts and fast schema iteration for unstructured configs."
+              "title": "Postgres (ACID / Relational)",
+              "icon": "🐘",
+              "done": "Designed normalized relational schemas, managed complex multi-table joins, and enforced strict ACID transaction boundaries for mission-critical telecom billing.",
+              "knowledge": "Deep mastery of MVCC internals, B-Tree query execution analysis with EXPLAIN ANALYZE, WAL mechanics, table partitioning, and connection pooling tuning via HikariCP.",
+              "impact": "100% financial and billing audit accuracy with zero concurrency race conditions or corrupted balances."
             }
-          ],
-          "is_skill": true,
-          "skill_name": "Databases & Storage Selection"
+          ]
         },
         {
-          "title": "In-Memory Caching Tier",
+          "title": "Flexible Data",
+          "icon": "🍃",
+          "is_skill": true,
+          "skill_name": "Databases & Storage Selection",
+          "techs": [
+            {
+              "title": "MongoDb (Document / NoSQL)",
+              "icon": "🍃",
+              "done": "Modeled polymorphic and rapidly evolving document structures for heterogeneous network equipment configs, customer profiles, and session payloads.",
+              "knowledge": "Document validation rules, compound indexes, aggregation pipelines, replica set failover mechanics, and read concern / write concern trade-offs.",
+              "impact": "Enabled agile feature rollout for new network hardware types without needing disruptive database schema migration scripts."
+            }
+          ]
+        },
+        {
+          "title": "Speed",
           "icon": "⚡",
+          "is_skill": true,
+          "skill_name": "Databases & Storage Selection",
           "techs": [
             {
-              "title": "Redis Caching Layer",
+              "title": "Redis (In-Memory / Caching)",
               "icon": "⚡",
-              "done": "Added distributed Redis caching for customer lookups and frequently hit telecom operational data.",
-              "knowledge": "Setting sensible TTLs, LRU eviction policies, key serialization, and avoiding cache thundering herds during spikes.",
-              "impact": "Brought data retrieval speed up by 90% and took massive read pressure off our primary databases."
+              "done": "Implemented ultra-fast in-memory caching for active subscriber sessions, auth tokens, rate limit counters, and hot operational lookups.",
+              "knowledge": "In-memory data structures (Hashes, Sets, Sorted Sets), Lua scripting for atomic execution, LRU/LFU eviction policies, persistence (RDB/AOF), and cache stampede guards.",
+              "impact": "Delivered sub-millisecond (p99 < 2ms) data retrieval speed and offloaded 80%+ read load from underlying persistent databases."
             }
-          ],
-          "is_skill": true,
-          "skill_name": "In-Memory Caching & Performance"
+          ]
         },
         {
-          "title": "Distributed Event Streaming",
-          "icon": "📨",
+          "title": "Heavy Writes",
+          "icon": "🌪️",
+          "is_skill": true,
+          "skill_name": "Databases & Storage Selection",
           "techs": [
             {
-              "title": "Apache Kafka Event Pipelines",
-              "icon": "🌊",
-              "done": "Built event-driven publishers and consumers processing real-time network alerts and operational telemetry.",
-              "knowledge": "Kafka consumer groups, topic partitioning, manual offset management, and idempotent consumer design.",
-              "impact": "High-throughput asynchronous event handling with zero message loss and complete decoupling between microservices."
+              "title": "Cassandra (Masterless Distributed)",
+              "icon": "🌪️",
+              "done": "Architected high-throughput write-optimized data stores for streaming network CDR logs and high-velocity device heartbeat telemetry.",
+              "knowledge": "Masterless ring topology, peer-to-peer gossip protocol, partition key vs. clustering key design, LSM-tree storage engine, and tunable consistency levels (ONE, QUORUM, ALL).",
+              "impact": "Absorbed continuous heavy write bursts with zero write bottlenecks and guaranteed linear write scaling across multi-node clusters."
             }
-          ],
+          ]
+        },
+        {
+          "title": "Search Based",
+          "icon": "🔍",
           "is_skill": true,
-          "skill_name": "Distributed Event Streaming"
+          "skill_name": "Databases & Storage Selection",
+          "techs": [
+            {
+              "title": "Elastic Search (Inverted Indexing)",
+              "icon": "🔍",
+              "done": "Constructed full-text search and analytical log indexing clusters supporting multi-attribute filtering over millions of audit logs and service traces.",
+              "knowledge": "Inverted index internals, analyzer/tokenizer pipelines, shard allocation, index lifecycle management (ILM), and DSL query aggregation tuning.",
+              "impact": "Reduced complex multi-condition operational log search times from minutes to sub-second responses across distributed teams."
+            }
+          ]
+        },
+        {
+          "title": "Graphs, Nodes & Relationships",
+          "icon": "🕸️",
+          "is_skill": true,
+          "skill_name": "Databases & Storage Selection",
+          "techs": [
+            {
+              "title": "Neo4j (Native Graph Engine)",
+              "icon": "🕸️",
+              "done": "Modeled complex network topology graphs, dependency maps, and inter-connected fiber/tower telecom node relationships.",
+              "knowledge": "Index-free adjacency, Cypher query optimization, graph traversal algorithms (shortest path, Dijkstra), and property graph data modeling.",
+              "impact": "Eliminated costly recursive relational self-joins, executing deep multi-hop dependency traversals in milliseconds."
+            }
+          ]
+        },
+        {
+          "title": "Real-Time Telemetry & Heavy OLAP",
+          "icon": "📈",
+          "is_skill": true,
+          "skill_name": "Databases & Storage Selection",
+          "techs": [
+            {
+              "title": "ClickHouse (Columnar Telemetry - Penan's primary production stack)",
+              "icon": "📈",
+              "done": "Built and managed high-volume time-series telemetry ingestion engines creating ReplicatedMergeTree & ReplicatedReplacingMergeTree tables for massive scale (Penan's primary production stack).",
+              "knowledge": "Deep columnar storage mechanics, vector execution, sorting key and primary key design, partitioning strategies, sharding with distributed tables, and ClickHouse Keeper replication.",
+              "impact": "Achieved sub-second analytical aggregations across billions of real-time rows, cutting storage costs by 70% through native LZ4/ZSTD column compression."
+            }
+          ]
         }
       ]
     },
     {
-      "title": "4. Quality & Testing",
+      "title": "4. Messaging",
+      "icon": "📬",
+      "domains": [
+        {
+          "title": "Distributed Event Streaming",
+          "icon": "📨",
+          "is_skill": true,
+          "skill_name": "Distributed Messaging & Streaming",
+          "techs": [
+            {
+              "title": "Apache Kafka Event Pipelines",
+              "icon": "🌊",
+              "done": "Built high-throughput event publishers and consumers streaming real-time network events, billing alerts, and operational telemetry.",
+              "knowledge": "Kafka partition strategies, consumer group rebalancing, commit offset semantics (at-least-once), and backpressure mitigation.",
+              "impact": "Processed hundreds of thousands of events daily with zero data loss and sub-second end-to-end delivery."
+            },
+            {
+              "title": "Kafka Streams & Stateful Processing",
+              "icon": "⚡",
+              "done": "Developed stream processing pipelines performing real-time windowing, stream-table joins (KStream / KTable), and data transformations.",
+              "knowledge": "RocksDB local state store internals, changelog topics, tumbling/sliding windows, and exactly-once processing (EOS).",
+              "impact": "Replaced heavy recurring batch jobs with instant, continuous sub-second stream aggregations."
+            },
+            {
+              "title": "Dead Letter Queues & Retry Topics",
+              "icon": "🛡️",
+              "done": "Implemented non-blocking retry topics and Dead Letter Queues (DLQ) in Spring Kafka for poisonous payloads and network timeouts.",
+              "knowledge": "Exponential backoff retry algorithms, poison pill isolation, and alerting hooks for unprocessable message triage.",
+              "impact": "Prevented single malformed message from blocking consumer partitions, maintaining 100% pipeline flow."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5. Quality & Testing",
       "icon": "🛡️",
       "domains": [
         {
@@ -384,7 +472,7 @@
       ]
     },
     {
-      "title": "5. Build & CI/CD",
+      "title": "6. Build & CI/CD",
       "icon": "⚙️",
       "domains": [
         {
@@ -427,7 +515,7 @@
       ]
     },
     {
-      "title": "6. Deploying & Observability",
+      "title": "7. Deploying & Observability",
       "icon": "🚢",
       "domains": [
         {

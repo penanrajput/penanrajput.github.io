@@ -1350,22 +1350,30 @@
        SECTION 2: Technical Skills (Level 3 Only, Minimal Cards, No Badges, No Popup)
        ========================================================================== */
     function renderSkillsLevel3(container, data = {}) {
-      // Auto-derive skills from stages where `is_skill === true`
-      const groups = [];
+      // Auto-derive skills from stages where `is_skill === true` (grouping by skill_name/domain)
+      const groupMap = new Map();
       (data.stages || []).forEach(stage => {
         (stage.domains || []).forEach(dm => {
           if (dm.is_skill === true && dm.techs && dm.techs.length > 0) {
-            groups.push({
-              domain: dm.skill_name || dm.title,
-              icon: dm.icon || '⚡',
-              techs: dm.techs.map(tc => ({
+            const domainName = dm.skill_name || dm.title;
+            if (!groupMap.has(domainName)) {
+              groupMap.set(domainName, {
+                domain: domainName,
+                icon: dm.icon || '⚡',
+                techs: []
+              });
+            }
+            const grp = groupMap.get(domainName);
+            dm.techs.forEach(tc => {
+              grp.techs.push({
                 title: tc.title,
                 icon: tc.icon || '⚡'
-              }))
+              });
             });
           }
         });
       });
+      const groups = Array.from(groupMap.values());
 
       const groupsHtml = groups.map(group => {
         const domainTitle = group.domain || group.domainTitle || '';
