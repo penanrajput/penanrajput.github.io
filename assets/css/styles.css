@@ -514,38 +514,49 @@ svg {
 }
 
 /* ==========================================================================
-   NEO4J PIPELINE GRAPH (Full LR Hierarchy & Dynamic Breakdown Details)
+   CASCADING PIPELINE EXPLORER (Level 1 Top-Down -> Level 2 -> Level 3)
    ========================================================================== */
-.neo-graph-shell {
+.cascade-shell {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 18px 22px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.55);
-  margin-bottom: 28px;
+  padding: 24px 28px;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.45);
+  margin-bottom: 30px;
 }
 
-.neo-top-bar {
+.cascade-top-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-bottom: 12px;
-  margin-bottom: 12px;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.neo-title-group {
+.cascade-title-group {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.neo-diagram-title {
+.cascade-header-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  letter-spacing: 0.04em;
+}
+
+.cascade-header-title {
   font-family: var(--font-sans);
   font-size: 1.15rem;
   font-weight: 700;
@@ -553,177 +564,270 @@ svg {
   margin: 0;
 }
 
-.neo-pill {
+.cascade-header-hint {
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: 9999px;
+  font-size: 12px;
+  color: #94a3b8;
 }
 
-.neo-pill-badge {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-.neo-pill-level {
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-}
-
-.neo-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.neo-btn {
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #e5e7eb;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 5px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.neo-btn:hover {
-  background: rgba(56, 189, 248, 0.2);
-  border-color: #38bdf8;
-  color: #ffffff;
-}
-
-.neo-legend {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-}
-
-.neo-legend-item {
-  display: inline-flex;
-  align-items: center;
+/* 3-Column Cascading Tree Layout */
+.cascade-columns-layout {
+  display: grid;
+  grid-template-columns: 1fr 28px 1fr 28px 1fr;
+  align-items: start;
   gap: 6px;
 }
 
-.neo-legend-dot {
-  border-radius: 50%;
-  display: inline-block;
+@media (max-width: 960px) {
+  .cascade-columns-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .cascade-col-connector {
+    display: none !important;
+  }
 }
 
-.neo-legend-hint {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: #38bdf8;
-}
-
-.neo-canvas-wrap {
-  position: relative;
-  height: 520px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px), #0b0c10;
-  background-size: 24px 24px;
-}
-
-svg#neo-graph {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-  user-select: none;
-}
-
-svg#neo-graph:active {
-  cursor: grabbing;
-}
-
-.neo-node-group {
-  cursor: grab;
-}
-
-.neo-node-group:active {
-  cursor: grabbing;
-}
-
-.neo-node-halo {
-  opacity: 0;
-  transition: opacity 0.16s ease;
-}
-
-.neo-node-group:hover .neo-node-halo,
-.neo-node-group.selected .neo-node-halo {
-  opacity: 1;
-}
-
-.neo-edge-group {
-  cursor: default;
-}
-
-.neo-edge-label-bg {
-  fill: #121318;
-  stroke: rgba(255, 255, 255, 0.16);
-  stroke-width: 1;
-  rx: 4;
-  ry: 4;
-}
-
-.neo-edge-label-text {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  font-weight: 600;
-  fill: #cbd5e1;
-  text-anchor: middle;
-  dominant-baseline: central;
-  pointer-events: none;
-}
-
-.neo-edge-handle {
-  cursor: move;
-  opacity: 0.85;
-  transition: opacity 0.15s ease;
-}
-
-.neo-edge-group:hover .neo-edge-handle {
-  opacity: 1;
-}
-
-.neo-status-bar {
-  margin-top: 10px;
+.cascade-column {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 14px;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 16px 14px;
+  min-height: 480px;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.col-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
   font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.col-hdr-1 .col-step-num {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.col-hdr-2 .col-step-num {
+  background: #9333ea;
+  color: #ffffff;
+}
+
+.col-hdr-3 .col-step-num {
+  background: #059669;
+  color: #ffffff;
+}
+
+.col-hdr-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.col-hdr-title {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.col-hdr-sub {
+  font-family: var(--font-sans);
   font-size: 11px;
   color: var(--text-muted);
 }
 
-/* Dynamic Live Detail Card */
-.neo-detail-card {
+.cascade-nodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Individual Node Card */
+.cascade-node {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  position: relative;
+}
+
+.cascade-node:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cascade-node:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Active Highlight States per level */
+.l1-node.is-active {
+  background: rgba(56, 189, 248, 0.14) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.25);
+}
+
+.l1-node.is-active .node-title {
+  color: #38bdf8 !important;
+  font-weight: 800;
+}
+
+.l2-node.is-active {
+  background: rgba(168, 85, 247, 0.14) !important;
+  border-color: #a855f7 !important;
+  box-shadow: 0 4px 18px rgba(168, 85, 247, 0.25);
+}
+
+.l2-node.is-active .node-title {
+  color: #c084fc !important;
+  font-weight: 800;
+}
+
+.l3-node.is-active {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: #10b981 !important;
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.25);
+}
+
+.l3-node.is-active .node-title {
+  color: #34d399 !important;
+  font-weight: 800;
+}
+
+.node-main-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.node-icon {
+  font-size: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.node-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.node-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #94a3b8;
+  letter-spacing: 0.04em;
+}
+
+.node-title {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.node-desc {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.node-indicator-arrow {
+  font-size: 14px;
+  color: #38bdf8;
+  font-weight: 800;
+  margin-left: auto;
+  align-self: center;
+}
+
+.l2-node .node-indicator-arrow {
+  color: #c084fc;
+}
+
+.node-indicator-pill {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: auto;
+  align-self: center;
+}
+
+/* Vertical connector arrow ↓ between nodes in same column */
+.cascade-v-arrow {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.25);
+  margin: -3px 0;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+/* Horizontal connector arrow ───> between columns */
+.cascade-col-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 480px;
+}
+
+.connector-arrow {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: -2px;
+}
+
+/* Ground Reality Breakdown Card */
+.cascade-detail-card {
   background: #141417;
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  border: 1px solid rgba(56, 189, 248, 0.4);
   border-radius: 14px;
   padding: 24px 28px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
   position: relative;
   overflow: hidden;
-  animation: neoFadeIn 0.22s ease-out;
+  animation: cascadeFadeIn 0.22s ease-out;
 }
 
-.neo-detail-card::before {
+.cascade-detail-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -733,10 +837,10 @@ svg#neo-graph:active {
   background: linear-gradient(180deg, #38bdf8, #a855f7, #10b981);
 }
 
-@keyframes neoFadeIn {
+@keyframes cascadeFadeIn {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -744,35 +848,37 @@ svg#neo-graph:active {
   }
 }
 
-.neo-detail-header {
+.detail-header-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 18px;
-  padding-bottom: 12px;
+  padding-bottom: 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.neo-detail-title-wrap {
+.detail-title-wrap {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.neo-detail-icon-badge {
+.detail-icon-circle {
   width: 44px;
   height: 44px;
   border-radius: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-size: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
 }
 
-.neo-detail-title {
+.detail-title {
   font-family: var(--font-sans);
   font-size: 1.25rem;
   font-weight: 700;
@@ -780,45 +886,49 @@ svg#neo-graph:active {
   margin: 0;
 }
 
-.neo-detail-sub {
-  font-size: 12.5px;
-  color: #9ca3af;
+.detail-level-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #38bdf8;
 }
 
-.neo-detail-level-pill {
+.detail-ownership-badge {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.28);
   padding: 4px 12px;
   border-radius: 9999px;
 }
 
-.neo-detail-grid {
+.detail-points-grid {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.neo-detail-row {
+.detail-point-item {
   display: flex;
   align-items: flex-start;
   gap: 12px;
 }
 
-.neo-detail-icon {
-  font-size: 16px;
+.detail-point-icon {
+  font-size: 17px;
   margin-top: 2px;
   flex-shrink: 0;
 }
 
-.neo-detail-content {
+.detail-point-content {
   display: flex;
   flex-direction: column;
   gap: 2px;
   flex: 1;
 }
 
-.neo-detail-label {
+.detail-point-label {
   font-family: var(--font-sans);
   font-size: 11.5px;
   font-weight: 700;
@@ -827,7 +937,7 @@ svg#neo-graph:active {
   color: #94a3b8;
 }
 
-.neo-detail-text {
+.detail-point-text {
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.6;
@@ -835,7 +945,7 @@ svg#neo-graph:active {
   margin: 0;
 }
 
-.neo-impact-row {
+.impact-highlight-item {
   background: rgba(16, 185, 129, 0.08);
   border: 1px solid rgba(16, 185, 129, 0.25);
   border-radius: 10px;
@@ -843,11 +953,11 @@ svg#neo-graph:active {
   margin-top: 4px;
 }
 
-.neo-impact-row .neo-detail-label {
+.impact-highlight-item .detail-point-label {
   color: #34d399;
 }
 
-.neo-impact-row .neo-detail-text {
+.impact-highlight-item .detail-point-text {
   color: #f0fdf4;
   font-weight: 500;
 }
