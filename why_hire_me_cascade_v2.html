@@ -148,42 +148,6 @@
       margin-bottom: 30px;
     }
 
-    .cascade-top-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .cascade-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .cascade-header-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 3px 10px;
-      border-radius: 9999px;
-    }
-
-    .cascade-header-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
     /* 3-Column Cascading Tree Layout */
     .cascade-columns-layout {
       position: relative;
@@ -323,22 +287,6 @@
     .cascade-node:hover {
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(255, 255, 255, 0.35);
-    }
-
-    /* When a card is hovered: show a high-visibility inspection ring */
-    .cascade-node.is-hovered {
-      background: rgba(255, 255, 255, 0.09) !important;
-      border-color: #f59e0b !important;
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.35) !important;
-    }
-
-    .cascade-node.is-hovered .node-title {
-      color: #fef3c7 !important;
-    }
-
-    .cascade-node:focus-visible {
-      outline: 2px solid #38bdf8;
-      outline-offset: 2px;
     }
 
     /* Active Highlight States per level */
@@ -488,7 +436,152 @@
       border-radius: 10px;
     }
 
-    /* Ground Reality Breakdown Card (Hover Banner) */
+    /* ==========================================================================
+       FLOATING HOVER POPUP (Appears directly next to hovered card)
+       ========================================================================== */
+    .cascade-hover-popover {
+      position: fixed;
+      z-index: 9999;
+      width: 410px;
+      max-width: calc(100vw - 32px);
+      background: #15161c;
+      border: 1.5px solid #38bdf8;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 20px 22px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px) scale(0.98);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      backdrop-filter: blur(14px);
+    }
+
+    .cascade-hover-popover.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .popover-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .popover-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .popover-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .popover-title {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .popover-badge-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .popover-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .popover-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .popover-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .popover-badge.badge-c {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .popover-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .popover-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+    }
+
+    .popover-text {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin: 0;
+    }
+
+    .popover-impact-item {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 2px;
+    }
+
+    .popover-impact-item .popover-label {
+      color: #34d399;
+    }
+
+    .popover-impact-item .popover-text {
+      color: #f0fdf4;
+      font-weight: 500;
+    }
+
+    /* Ground Reality Breakdown Card (Bottom Banner) */
     .cascade-detail-card {
       background: #141417;
       border: 1px solid rgba(56, 189, 248, 0.4);
@@ -497,12 +590,6 @@
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
       position: relative;
       overflow: hidden;
-      transition: border-color 0.18s ease;
-    }
-
-    .cascade-detail-card.is-hover-state {
-      border-color: #f59e0b;
-      box-shadow: 0 12px 36px rgba(245, 158, 11, 0.2);
     }
 
     .cascade-detail-card::before {
@@ -556,19 +643,6 @@
       font-family: var(--font-mono);
       font-size: 11px;
       color: #38bdf8;
-    }
-
-    .hover-inspect-badge {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #f59e0b;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 3px 10px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
     }
 
     .detail-points-grid {
@@ -652,7 +726,7 @@
     <div class="proto-badge-banner">
       <div class="proto-title">
         <span>⚡</span>
-        <span>Why You Should Hire Me — V2 (Instant Hover Inspection)</span>
+        <span>Why You Should Hire Me — V2 (Instant Hover Popup)</span>
       </div>
       <div class="proto-links-group">
         <a href="why_hire_me_cascade.html" class="proto-link">
@@ -667,6 +741,9 @@
     <!-- Container for dynamic render -->
     <div id="why-hire-me-section"></div>
   </div>
+
+  <!-- Global Floating Hover Popover -->
+  <div class="cascade-hover-popover" id="cascade-hover-popover"></div>
 
   <script type="module">
     function esc(str = '') {
@@ -715,7 +792,7 @@
       let isL2Expanded = true;
 
       let activeL3Id = 'l3-des-spring';
-      let currentInspectedId = 'l3-des-spring';
+      let currentLockedId = 'l3-des-spring';
 
       if (!stages.find(s => s.id === activeL1Id) && stages.length > 0) {
         activeL1Id = stages[0].id;
@@ -735,10 +812,81 @@
         return techs.find(t => t.id === activeL3Id) || techs[0];
       }
 
-      // Renders the bottom breakdown banner dynamically on HOVER
-      function renderDetailCard(targetId, isHover = false) {
-        currentInspectedId = targetId;
+      const popoverEl = document.getElementById('cascade-hover-popover');
 
+      // 1. Shows the floating POPUP right at the card
+      function showHoverPopup(cardEl, targetId) {
+        if (!popoverEl || !cardEl) return;
+        const detailData = nodeDetails[targetId] || {};
+
+        popoverEl.innerHTML = `
+          <div class="popover-header-row">
+            <div class="popover-title-wrap">
+              <span class="popover-icon">${esc(detailData.icon || '⚡')}</span>
+              <h4 class="popover-title">${esc(detailData.title || 'Engineering Breakdown')}</h4>
+            </div>
+            <span class="popover-badge-tag">${esc(detailData.level || 'Technical Execution')}</span>
+          </div>
+
+          <div class="popover-grid">
+            <div class="popover-item">
+              <span class="popover-badge">A</span>
+              <div class="popover-content">
+                <span class="popover-label">A) What I Have Done</span>
+                <p class="popover-text">${esc(detailData.done || '')}</p>
+              </div>
+            </div>
+
+            <div class="popover-item">
+              <span class="popover-badge">B</span>
+              <div class="popover-content">
+                <span class="popover-label">B) What Knowledge I Gained</span>
+                <p class="popover-text">${esc(detailData.knowledge || '')}</p>
+              </div>
+            </div>
+
+            <div class="popover-item popover-impact-item">
+              <span class="popover-badge badge-c">C</span>
+              <div class="popover-content">
+                <span class="popover-label">C) Real Business &amp; Technical Impact</span>
+                <p class="popover-text">${esc(detailData.impact || '')}</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Intelligent positioning relative to hovered card
+        const rect = cardEl.getBoundingClientRect();
+        const popoverWidth = 410;
+        const popoverHeight = 310;
+
+        let left = rect.right + 14;
+        let top = rect.top - 10;
+
+        // If too close to right edge (e.g. Column 3), position to the left of the card
+        if (left + popoverWidth > window.innerWidth - 16) {
+          left = Math.max(16, rect.left - popoverWidth - 14);
+        }
+
+        // Clamp vertically so popup never overflows top or bottom of screen
+        if (top + popoverHeight > window.innerHeight - 16) {
+          top = Math.max(16, window.innerHeight - popoverHeight - 16);
+        }
+        if (top < 16) top = 16;
+
+        popoverEl.style.left = `${Math.round(left)}px`;
+        popoverEl.style.top = `${Math.round(top)}px`;
+        popoverEl.classList.add('is-visible');
+      }
+
+      function hideHoverPopup() {
+        if (popoverEl) {
+          popoverEl.classList.remove('is-visible');
+        }
+      }
+
+      // 2. Renders the bottom breakdown banner
+      function renderDetailCard(targetId) {
         const currentStage = getActiveStage();
         const currentDomain = getActiveDomain(currentStage);
         const currentTech = getActiveTech(currentDomain);
@@ -748,7 +896,7 @@
         if (!detailContainer) return;
 
         detailContainer.innerHTML = `
-          <div class="cascade-detail-card ${isHover ? 'is-hover-state' : ''}">
+          <div class="cascade-detail-card">
             <div class="detail-header-row">
               <div class="detail-title-wrap">
                 <span class="detail-icon-circle">${esc(detailData.icon || '⚡')}</span>
@@ -757,7 +905,6 @@
                   <span class="detail-level-tag">${esc(detailData.level || 'Technical Execution')}</span>
                 </div>
               </div>
-              ${isHover ? '<span class="hover-inspect-badge">Hover Inspect</span>' : ''}
             </div>
 
             <div class="detail-points-grid">
@@ -873,14 +1020,7 @@
           ${headlineHtml}
 
           <div class="cascade-shell">
-            <div class="cascade-top-header">
-              <div class="cascade-title-group">
-                <span class="cascade-header-badge">Architecture Explorer</span>
-                <h3 class="cascade-header-title">${esc(explorer.title || 'Engineering Architecture Pipeline')}</h3>
-              </div>
-            </div>
-
-            <!-- 3 Columns Layout with dynamic SVG flow connectors -->
+            <!-- 3 Columns Layout with dynamic SVG flow connectors (Header line removed) -->
             <div class="cascade-columns-layout" id="cascade-layout">
 
               <!-- Dynamic SVG Canvas Overlay -->
@@ -952,8 +1092,8 @@
           <div id="cascade-detail-container"></div>
         `;
 
-        // Render current detail card
-        renderDetailCard(currentInspectedId);
+        // Render locked detail card
+        renderDetailCard(currentLockedId);
 
         // Attach Click & Hover listeners
         const nodeElements = container.querySelectorAll('.cascade-node');
@@ -962,19 +1102,20 @@
           const id = el.getAttribute('data-id');
           const level = parseInt(el.getAttribute('data-level'), 10);
 
-          // 1. ON HOVER: immediately update banner below with A, B, C!
+          // 1. ON HOVER: show floating POPUP right at the card + update bottom banner
           el.addEventListener('mouseenter', () => {
-            // Remove previous hover highlight
-            container.querySelectorAll('.cascade-node.is-hovered').forEach(node => {
-              node.classList.remove('is-hovered');
-            });
-            el.classList.add('is-hovered');
-            renderDetailCard(id, true);
+            showHoverPopup(el, id);
+            renderDetailCard(id);
+          });
+
+          el.addEventListener('mouseleave', () => {
+            hideHoverPopup();
           });
 
           // 2. ON CLICK: toggle expand/collapse and select branch
           el.addEventListener('click', () => {
-            currentInspectedId = id;
+            hideHoverPopup();
+            currentLockedId = id;
 
             if (level === 1) {
               if (activeL1Id === id && isL1Expanded) {
@@ -989,9 +1130,9 @@
                   const newDomain = newStage.domains[0];
                   if (newDomain.techs && newDomain.techs.length > 0) {
                     activeL3Id = newDomain.techs[0].id;
-                    currentInspectedId = newDomain.techs[0].id;
+                    currentLockedId = newDomain.techs[0].id;
                   } else {
-                    currentInspectedId = newDomain.id;
+                    currentLockedId = newDomain.id;
                   }
                 }
               }
@@ -1005,14 +1146,14 @@
                 const newDomain = (currentSt.domains || []).find(d => d.id === id);
                 if (newDomain && newDomain.techs && newDomain.techs.length > 0) {
                   activeL3Id = newDomain.techs[0].id;
-                  currentInspectedId = newDomain.techs[0].id;
+                  currentLockedId = newDomain.techs[0].id;
                 } else {
-                  currentInspectedId = id;
+                  currentLockedId = id;
                 }
               }
             } else if (level === 3) {
               activeL3Id = id;
-              currentInspectedId = id;
+              currentLockedId = id;
             }
 
             renderView();
