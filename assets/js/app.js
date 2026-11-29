@@ -114,12 +114,13 @@ async function init() {
   const eduSection = document.getElementById('education-section');
 
   try {
-    const [portfolio, whyHireMe, experience, domains, awards] = await Promise.all([
+    const [portfolio, whyHireMe, experience, domains, awards, dbMatrix] = await Promise.all([
       fetchJson('assets/data/portfolio.json'),
       fetchJson('assets/data/why_hire_me.json'),
       fetchJson('assets/data/experience.json'),
       fetchJson('assets/data/domains_skills.json'),
-      fetchJson('assets/data/awards.json')
+      fetchJson('assets/data/awards.json'),
+      fetchJson('assets/data/database_matrix.json')
     ]);
 
     // 1. Render Hero Profile & Contact Information
@@ -139,9 +140,9 @@ async function init() {
       renderExperienceView(expSection, experience);
     }
 
-    // Third: Skills & Technical Domains
+    // Third: Skills & Technical Domains + Database Selection Matrix
     if (skillsSection) {
-      const skillsCtrl = createSkillsViewController(domains);
+      const skillsCtrl = createSkillsViewController(domains, dbMatrix);
       skillsCtrl.render(skillsSection);
     }
 

@@ -1,0 +1,45 @@
+{
+  "sectionTitle": "Database Selection Matrix",
+  "sectionSubtitle": "Choosing the right storage engine based on architectural requirements — hover over any requirement to see the corresponding database",
+  "columns": {
+    "col1": "Requirement",
+    "col2": "Database"
+  },
+  "rows": [
+    {
+      "requirement": "Transactions",
+      "database": "Postgres",
+      "tag": "ACID / Relational"
+    },
+    {
+      "requirement": "Flexible Data",
+      "database": "MongoDb",
+      "tag": "Document / NoSQL"
+    },
+    {
+      "requirement": "Speed",
+      "database": "Redis",
+      "tag": "In-Memory / Caching"
+    },
+    {
+      "requirement": "Heavy Writes",
+      "database": "Cassandra",
+      "tag": "Masterless Distributed"
+    },
+    {
+      "requirement": "Search Based",
+      "database": "Elastic Search",
+      "tag": "Inverted Indexing"
+    },
+    {
+      "requirement": "Graphs, Nodes & Relationships",
+      "database": "Neo4j",
+      "tag": "Native Graph Engine"
+    },
+    {
+      "requirement": "Real-Time Telemetry & Heavy OLAP",
+      "database": "ClickHouse",
+      "tag": "Columnar Telemetry"
+    }
+  ]
+}

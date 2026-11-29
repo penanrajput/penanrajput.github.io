@@ -964,6 +964,220 @@ svg {
 }
 
 /* ==========================================================================
+   INTERACTIVE DATABASE SELECTION MATRIX (Requirement -> Database Mapping)
+   ========================================================================== */
+.db-matrix-container {
+  margin-top: 48px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 30px 32px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.db-matrix-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.db-matrix-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.db-pill-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+.db-pill-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.db-matrix-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--text-white);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.db-matrix-desc {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.db-matrix-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.db-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.db-matrix-table thead th {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.035);
+  padding: 14px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.db-th-req {
+  width: 52%;
+}
+
+.db-th-db {
+  width: 48%;
+}
+
+/* Table body rows */
+.db-matrix-row {
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.db-matrix-row:last-child {
+  border-bottom: none;
+}
+
+.db-matrix-row td {
+  padding: 16px 22px;
+  vertical-align: middle;
+  transition: color 0.2s ease, font-weight 0.2s ease;
+}
+
+.db-col-req {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.db-req-title {
+  display: inline-block;
+  transition: transform 0.2s ease, color 0.2s ease, font-weight 0.2s ease;
+}
+
+.db-col-db {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.db-name-badge {
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  padding: 5px 14px;
+  border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0.01em;
+}
+
+.db-tag-pill {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 3px 9px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   HOVER & ACTIVE STATES (Color change for whole row + bold row + highlight DB)
+   ========================================================================== */
+/* Dim sibling rows when hovering over the table */
+.db-matrix-table tbody:hover .db-matrix-row:not(:hover):not(.is-pinned) {
+  opacity: 0.42;
+}
+
+/* Whole row color change & bold state */
+.db-matrix-row:hover,
+.db-matrix-row.is-pinned,
+.db-matrix-row.search-highlight {
+  background: rgba(59, 130, 246, 0.15) !important;
+  box-shadow: inset 4px 0 0 #3b82f6;
+}
+
+.db-matrix-row:hover td,
+.db-matrix-row.is-pinned td,
+.db-matrix-row.search-highlight td {
+  font-weight: 700 !important;
+}
+
+.db-matrix-row:hover .db-req-title,
+.db-matrix-row.is-pinned .db-req-title,
+.db-matrix-row.search-highlight .db-req-title {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  transform: translateX(6px);
+}
+
+/* Highlighted Database Value */
+.db-matrix-row:hover .db-name-badge,
+.db-matrix-row.is-pinned .db-name-badge,
+.db-matrix-row.search-highlight .db-name-badge {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.55);
+  transform: scale(1.05) translateX(2px);
+}
+
+.db-matrix-row:hover .db-tag-pill,
+.db-matrix-row.is-pinned .db-tag-pill,
+.db-matrix-row.search-highlight .db-tag-pill {
+  color: #e2e8f0 !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  font-weight: 600 !important;
+}
+
+/* ==========================================================================
    SECTION 3: HONORS & WORK AWARDS (Tech Mahindra)
    ========================================================================== */
 .awards-grid {

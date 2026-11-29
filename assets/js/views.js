@@ -171,9 +171,9 @@ export function renderExperienceView(container, experienceData) {
 }
 
 /* ==========================================================================
-   SKILLS & TECHNICAL DOMAINS (Seera Cards with Search)
+   SKILLS & TECHNICAL DOMAINS (Seera Cards with Search + Database Matrix)
    ========================================================================== */
-export function createSkillsViewController(domainsData) {
+export function createSkillsViewController(domainsData, dbMatrixData = null) {
   let skillQuery = '';
 
   function render(container) {
@@ -210,6 +210,55 @@ export function createSkillsViewController(domainsData) {
       `;
     }).join('');
 
+    // Database Architectural Decision Matrix
+    let dbMatrixHtml = '';
+    if (dbMatrixData && dbMatrixData.rows) {
+      const rowsHtml = dbMatrixData.rows.map((row, idx) => {
+        const isMatch = q && (row.requirement.toLowerCase().includes(q) || row.database.toLowerCase().includes(q));
+        const rowCls = isMatch ? 'db-matrix-row search-highlight' : 'db-matrix-row';
+        return `
+          <tr class="${rowCls}" data-idx="${idx}" tabindex="0">
+            <td class="db-col-req">
+              <span class="db-req-title">${esc(row.requirement)}</span>
+            </td>
+            <td class="db-col-db">
+              <span class="db-name-badge">${esc(row.database)}</span>
+              ${row.tag ? `<span class="db-tag-pill">${esc(row.tag)}</span>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      dbMatrixHtml = `
+        <div class="db-matrix-container">
+          <div class="db-matrix-header">
+            <div class="db-matrix-title-block">
+              <div class="db-matrix-eyebrow">
+                <span class="db-pill-label">Architecture Decision Matrix</span>
+                <span class="db-pill-sub">⚡ Hover any row to highlight Requirement &amp; Database</span>
+              </div>
+              <h3 class="db-matrix-heading">${esc(dbMatrixData.sectionTitle || 'Database Selection Matrix')}</h3>
+              <p class="db-matrix-desc">${esc(dbMatrixData.sectionSubtitle || 'Architectural mapping: matching business & performance requirements with the optimal database engine.')}</p>
+            </div>
+          </div>
+
+          <div class="db-matrix-table-wrap">
+            <table class="db-matrix-table" aria-label="Database Architectural Selection Matrix">
+              <thead>
+                <tr>
+                  <th scope="col" class="db-th-req">${esc(dbMatrixData.columns?.col1 || 'Requirement')}</th>
+                  <th scope="col" class="db-th-db">${esc(dbMatrixData.columns?.col2 || 'Database')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     container.innerHTML = `
       <div class="skills-controls-row">
         <div>
@@ -228,6 +277,8 @@ export function createSkillsViewController(domainsData) {
       <div class="skills-grid">
         ${cardsHtml.length > 0 ? cardsHtml : `<div style="grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--text-muted);">No skills found matching "<strong>${esc(skillQuery)}</strong>".</div>`}
       </div>
+
+      ${dbMatrixHtml}
     `;
 
     const input = container.querySelector('#skills-search-input');
@@ -243,6 +294,16 @@ export function createSkillsViewController(domainsData) {
         }
       });
     }
+
+    // Touch / mobile click pinning
+    const rows = container.querySelectorAll('.db-matrix-row');
+    rows.forEach((r) => {
+      r.addEventListener('click', () => {
+        const wasActive = r.classList.contains('is-pinned');
+        rows.forEach(other => other.classList.remove('is-pinned'));
+        if (!wasActive) r.classList.add('is-pinned');
+      });
+    });
   }
 
   return { render };
