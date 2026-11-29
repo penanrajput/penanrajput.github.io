@@ -10,23 +10,51 @@ function esc(str = '') {
 /* ==========================================================================
    WHY YOU SHOULD HIRE ME (Data-driven from why_hire_me.json)
    ========================================================================== */
-export function renderWhyHireMeView(container, reasonsData = []) {
-  const cardsHtml = reasonsData.map((r) => `
-    <div class="why-hire-card">
-      <span class="why-hire-badge">${esc(r.badge)}</span>
-      <h3 class="why-hire-card-title">${r.icon || '🚀'} ${esc(r.title)}</h3>
-      <p class="why-hire-card-desc">${r.desc}</p>
-      <ul class="why-hire-points">
-        ${(r.points || []).map((p) => `<li>${p}</li>`).join('')}
-      </ul>
-    </div>
-  `).join('');
+export function renderWhyHireMeView(container, data = {}) {
+  const sections = data.sections || [];
+
+  const sectionsHtml = sections.map((sec) => {
+    const tableRows = (sec.rows || []).map((row) => `
+      <tr class="breakdown-tr">
+        <td class="breakdown-td td-skill">
+          <span class="skill-name-badge">${esc(row.skill)}</span>
+        </td>
+        <td class="breakdown-td td-done">
+          ${esc(row.done)}
+        </td>
+        <td class="breakdown-td td-knowledge">
+          ${esc(row.knowledge)}
+        </td>
+        <td class="breakdown-td td-impact">
+          ${esc(row.impact)}
+        </td>
+      </tr>
+    `).join('');
+
+    return `
+      <div class="breakdown-section-block">
+        <h3 class="breakdown-section-title">${esc(sec.title)}</h3>
+        <div class="breakdown-table-wrapper">
+          <table class="breakdown-table">
+            <thead>
+              <tr>
+                ${(sec.headers || []).map((h) => `<th scope="col">${esc(h)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${tableRows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }).join('');
 
   container.innerHTML = `
     <h2 class="section-title">Why You Should Hire Me</h2>
-    <p class="section-subtitle">Key value propositions, technical strengths, and proven business impact I bring to your engineering team</p>
-    <div class="why-hire-grid">
-      ${cardsHtml}
+    <p class="section-subtitle">Comprehensive breakdown of hands-on technical execution, foundational depth, and business impact</p>
+    <div class="breakdown-container">
+      ${sectionsHtml}
     </div>
   `;
 }

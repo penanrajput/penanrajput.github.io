@@ -444,78 +444,108 @@ svg {
 }
 
 /* ==========================================================================
-   SECTION 0: WHY YOU SHOULD HIRE ME
+   SECTION 0: WHY YOU SHOULD HIRE ME (Structured Breakdown Tables)
    ========================================================================== */
-.why-hire-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 20px;
-}
-
-.why-hire-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 26px 24px;
+.breakdown-container {
   display: flex;
   flex-direction: column;
-  transition: var(--transition);
-  position: relative;
+  gap: 44px;
 }
 
-.why-hire-card:hover {
-  border-color: rgba(59, 130, 246, 0.45);
-  transform: translateY(-2px);
+.breakdown-section-block {
+  display: flex;
+  flex-direction: column;
 }
 
-.why-hire-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #3b82f6;
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.25);
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  margin-bottom: 14px;
-  width: fit-content;
-}
-
-.why-hire-card-title {
+.breakdown-section-title {
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--text-white);
-  margin-bottom: 10px;
-}
-
-.why-hire-card-desc {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  color: var(--text-body);
-  line-height: 1.6;
   margin-bottom: 16px;
 }
 
-.why-hire-points {
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-family: var(--font-sans);
-  font-size: 13.5px;
-  color: var(--text-muted);
-  line-height: 1.55;
-  margin-top: auto;
+.breakdown-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
 }
 
-.why-hire-points li strong {
+.breakdown-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.breakdown-table thead th {
+  background: rgba(255, 255, 255, 0.035);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.breakdown-table thead th:first-child {
+  width: 170px;
+}
+
+.breakdown-table thead th:nth-child(2) {
+  width: 28%;
+}
+
+.breakdown-table thead th:nth-child(3) {
+  width: 30%;
+}
+
+.breakdown-table thead th:nth-child(4) {
+  width: 25%;
+}
+
+.breakdown-tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: var(--transition);
+}
+
+.breakdown-tr:last-child {
+  border-bottom: none;
+}
+
+.breakdown-tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.breakdown-td {
+  padding: 16px 18px;
+  vertical-align: top;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.td-skill {
+  font-weight: 700;
+  color: #3b82f6;
+  white-space: nowrap;
+}
+
+.skill-name-badge {
+  color: #3b82f6;
+  font-size: 14px;
+}
+
+.td-impact {
   color: var(--text-white);
+  font-weight: 500;
 }
 
 /* ==========================================================================

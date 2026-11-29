@@ -1,62 +1,94 @@
-[
-  {
-    "badge": "Production Impact",
-    "icon": "📡",
-    "title": "Telecom Scale & Reliability",
-    "desc": "4.8+ years designing and running mission-critical telemetry ingestion pipelines and microservices for Tier-1 UK telecom leaders (BT Group and 3UK Telecom).",
-    "points": [
-      "Maintained <strong>99.99% service availability SLAs</strong> on mission-critical network performance monitoring systems.",
-      "Full SDLC ownership from distributed architecture design to zero-defect production delivery."
-    ]
-  },
-  {
-    "badge": "Performance & Tuning",
-    "icon": "⚡",
-    "title": "High-Throughput & Analytical Speed",
-    "desc": "Hands-on expertise optimizing distributed architectures, latency reduction, and high-volume analytical query throughput.",
-    "points": [
-      "Delivered a <strong>30% API response time reduction</strong> through distributed Redis caching strategies.",
-      "Engineered scalable telemetry storage with <strong>ClickHouse (ReplicatedMergeTree, ReplacatedReplacingMergeTree)</strong> for sub-second analytical queries."
-    ]
-  },
-  {
-    "badge": "Technical Depth",
-    "icon": "🧠",
-    "title": "Strong DSA & Clean Architecture",
-    "desc": "Deep theoretical and practical grounding in Data Structures, Algorithms, Low-Level Design patterns, and distributed systems.",
-    "points": [
-      "Solved <strong>469+ LeetCode problems</strong> with deep proficiency in concurrency, optimization, and algorithmic complexity.",
-      "Strict adherence to SOLID principles, clean code practices, and maintainable modular microservice design."
-    ]
-  },
-  {
-    "badge": "DevOps & Cloud",
-    "icon": "🐳",
-    "title": "End-to-End Container Governance",
-    "desc": "Proactive ownership of production containerization, automated pipelines, and continuous deployment workflows.",
-    "points": [
-      "Containerized & orchestrated microservices with <strong>Docker & Kubernetes</strong> for high availability and horizontal auto-scaling.",
-      "Automated CI/CD with <strong>Jenkins, Ansible, Nexus</strong>, and container image governance in Harbour."
-    ]
-  },
-  {
-    "badge": "Proven Excellence",
-    "icon": "🏆",
-    "title": "5x Recognized by Leadership",
-    "desc": "Consistent track record of technical ownership, rapid incident response, and value creation recognized by leadership at Tech Mahindra.",
-    "points": [
-      "Honored with <strong>5 work awards</strong> (1x Pat on the Back + 4x Ovation Awards).",
-      "Commended for high-impact telemetry enhancements, production stability, and exceptional delivery."
-    ]
-  },
-  {
-    "badge": "Team Velocity",
-    "icon": "🤝",
-    "title": "Agile Ownership & Stakeholder Trust",
-    "desc": "Direct cross-border collaboration with international clients and UK stakeholders in fast-moving Agile environments.",
-    "points": [
-      "Effective technical communication with cross-functional product, QA, and business stakeholders.",
-      "Fast ramp-up on complex enterprise domain logic with immediate production contribution."
-    ]
-  }
-]
+{
+  "sections": [
+    {
+      "id": "tech-infra",
+      "title": "1. Core Tech Stack & Infrastructure Breakdown",
+      "headers": [
+        "Skill / Area",
+        "What I Have Done",
+        "What Knowledge I Gained",
+        "Business / Technical Impact"
+      ],
+      "rows": [
+        {
+          "skill": "Core Java",
+          "done": "Built foundational standalone and backend services using Core Java.",
+          "knowledge": "Deep understanding of JVM internals, multithreading, memory management, and how applications execute from scratch without framework magic.",
+          "impact": "Delivered stable, low-overhead core services and strong debugging capability down to the thread/memory level."
+        },
+        {
+          "skill": "Spring Boot",
+          "done": "Designed and implemented enterprise-grade Spring Boot microservices from scratch (including Saga orchestration and design patterns).",
+          "knowledge": "Mastery of auto-configuration, Spring Security, JPA/Hibernate, REST API design, and distributed transaction handling.",
+          "impact": "Accelerated feature delivery and supported 10× platform growth in the telecom domain."
+        },
+        {
+          "skill": "Redis",
+          "done": "Implemented caching layers for frequently accessed telecom and operational data.",
+          "knowledge": "Hands-on knowledge of caching patterns (Cache-Aside, Write-Through), eviction policies (LRU, TTL), and data serialization.",
+          "impact": "Achieved 90% faster data retrieval and significantly reduced primary database read load."
+        },
+        {
+          "skill": "ClickHouse",
+          "done": "Handled high-volume time-series ingestion and created ReplicatedMergeTree & ReplicatedReplacingMergeTree tables from scratch.",
+          "knowledge": "Deep understanding of columnar storage, primary/sorting key indexing, sharding, replication, and deduplication mechanics.",
+          "impact": "Enabled sub-second analytical queries over massive time-series datasets with zero data loss across nodes."
+        },
+        {
+          "skill": "CI/CD & Deployment",
+          "done": "Built automated Jenkins and GitLab CI/CD pipelines from scratch.",
+          "knowledge": "End-to-end knowledge of build lifecycles, automated testing gates, artifact versioning, and zero-downtime deployment workflows.",
+          "impact": "Eliminated manual deployment errors and drastically shortened release turnaround times."
+        },
+        {
+          "skill": "Observability",
+          "done": "Built Grafana dashboards and configured ELK (Elasticsearch, Logstash, Kibana) log monitoring.",
+          "knowledge": "Practical understanding of monitoring both functional KPIs (API success/business flows) and non-functional metrics (latency, CPU/heap, throughput).",
+          "impact": "Reduced Mean Time to Detection (MTTD) and Mean Time to Resolution (MTTR) during production incidents."
+        },
+        {
+          "skill": "Docker & Kubernetes",
+          "done": "Containerized Spring Boot services and deployed workloads using container registries like Harbor.",
+          "knowledge": "Strong grasp of multi-stage Docker builds, container networking, pod orchestration, resource limits, and health probes.",
+          "impact": "Ensured environment parity across dev/QA/prod and simplified horizontal scaling under peak traffic."
+        },
+        {
+          "skill": "Sonatype Nexus",
+          "done": "Packaged and published shared internal libraries and compiled binaries for cross-service reuse.",
+          "knowledge": "Understanding of Maven artifact lifecycles, semantic versioning, dependency proxying, and private repository governance.",
+          "impact": "Eliminated code duplication across teams and standardized shared utilities across multiple microservices."
+        }
+      ]
+    },
+    {
+      "id": "architecture-dsa",
+      "title": "2. Problem Solving & Architecture Breakdown",
+      "headers": [
+        "Focus Area",
+        "What I Have Done",
+        "What Knowledge I Gained",
+        "Business / Technical Impact"
+      ],
+      "rows": [
+        {
+          "skill": "Scalable Apps (HLD & LLD)",
+          "done": "Architected horizontally scalable microservices using clean Low-Level Design (LLD) and High-Level Design (HLD) principles.",
+          "knowledge": "Trade-off analysis across stateless services, load balancing, partitioning, caching, and fault tolerance.",
+          "impact": "Built systems capable of absorbing 10× traffic/data growth without architectural rewrites."
+        },
+        {
+          "skill": "DSA & Algorithmic Thinking",
+          "done": "Applied optimal data structures and algorithms to data-processing, aggregation, and lookup bottlenecks.",
+          "knowledge": "Time/space complexity optimization, efficient collection selection, and algorithmic problem decomposition.",
+          "impact": "Kept critical API paths and batch processors within strict latency SLAs."
+        },
+        {
+          "skill": "Distributed Patterns (Spring Boot)",
+          "done": "Implemented Orchestration-based Saga workflows alongside Singleton, Abstract Factory, Adapter, and Observer patterns.",
+          "knowledge": "Managing distributed transactions without two-phase commit (2PC) locks, compensating rollbacks, and decoupled extensible code.",
+          "impact": "Maintained eventual consistency across microservices while keeping the codebase modular and easy to extend."
+        }
+      ]
+    }
+  ]
+}
