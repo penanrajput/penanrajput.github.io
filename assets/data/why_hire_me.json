@@ -17,7 +17,7 @@
             {
               "title": "Telecom Workflows",
               "icon": "📶",
-              "done": "Captured network event lifecycles, billing mediation, and customer provisioning flows across British Telecom systems.",
+              "done": "Captured network event lifecycles, billing mediation, and customer provisioning flows across enterprise telecom carrier systems.",
               "knowledge": "Learned end-to-end telecom operational realities and regulatory data retention compliance.",
               "impact": "Delivered domain-aligned backend microservices adopted across multiple internal operational teams.",
               "subtechs": []
@@ -240,7 +240,7 @@
             {
               "title": "Spring Boot Microservices",
               "icon": "☕",
-              "done": "Designed and coded production microservices from scratch for major UK telecom clients (BT Group and 3UK).",
+              "done": "Designed and coded production microservices from scratch for tier-1 telecom carrier operations.",
               "knowledge": "Mastered auto-configuration, Spring Security, JPA/Hibernate, REST API design, and distributed transaction handling.",
               "impact": "Accelerated feature delivery on tight sprint deadlines and comfortably supported 10× platform growth.",
               "subtechs": []
@@ -490,7 +490,7 @@
               "icon": "🛡️",
               "done": "Enforced zero blocker / critical bugs and zero high-severity third-party dependencies before build promotion.",
               "knowledge": "Interpreting static analysis security rules, dependency vulnerability patching, and code smell remediation.",
-              "impact": "Clean, audit-ready codebases meeting strict British Telecom security guidelines.",
+              "impact": "Clean, audit-ready codebases meeting strict enterprise security guidelines.",
               "subtechs": []
             }
           ],

@@ -445,7 +445,7 @@ data = {
       "level": "Level 1: Microservices",
       "done": "Designed and implemented enterprise-grade Spring Boot microservices following domain-driven design and architectural patterns.",
       "knowledge": "Inversion of Control (IoC), Dependency Injection, Spring Bean lifecycles, AOP proxies, and clean onion architecture.",
-      "impact": "Delivered resilient, loosely coupled microservices powering high-volume British Telecom & Three UK applications."
+      "impact": "Delivered resilient, loosely coupled microservices powering high-volume enterprise telecom applications."
     },
     "sk-bk-spring": {
       "title": "Spring Boot Microservices & Ecosystem",
