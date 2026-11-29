@@ -1183,7 +1183,6 @@
         }
 
         // Column 4: Level 4 Sub-topics / Components (Minimal: Icon + Title)
-        const currentTech = getActiveTech(currentDomain);
         const subtechs = currentTech?.subtechs || currentTech?.items || currentTech?.level4 || [];
         let col4Html = '';
         if (!isL1Expanded || !isL2Expanded || !isL3Expanded) {
