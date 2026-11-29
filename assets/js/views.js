@@ -687,7 +687,7 @@ export function renderSkillsView(container, data = {}) {
     const domainIcon = group.icon || group.domainIcon || '⚡';
     const techsHtml = (group.techs || []).map(tc => {
       return `
-        <div class="skill-l3-card" title="${esc(tc.title)}">
+        <div class="skill-l3-card" data-title="${esc(tc.title)}" title="${esc(tc.title)}">
           <span class="skill-l3-icon">${esc(tc.icon || '⚡')}</span>
           <span class="skill-l3-title">${esc(tc.title || '')}</span>
         </div>
@@ -695,7 +695,7 @@ export function renderSkillsView(container, data = {}) {
     }).join('');
 
     return `
-      <div class="skills-domain-card">
+      <div class="skills-domain-card" data-domain="${esc(domainTitle)}">
         <div class="skills-domain-header">
           <span class="skills-domain-icon">${esc(domainIcon)}</span>
           <h3 class="skills-domain-title">${esc(domainTitle)}</h3>
@@ -708,18 +708,124 @@ export function renderSkillsView(container, data = {}) {
   }).join('');
 
   container.innerHTML = `
-    <div class="section-header-wrap">
-      <h2 class="section-main-title">
-        <span>⚡</span>
-        <span>Technical Skills &amp; Execution Tools</span>
-      </h2>
-      <p class="section-main-sub">Core backend technologies and execution engines</p>
+    <div class="skills-controls-row">
+      <div class="section-header-wrap" style="margin-bottom: 0;">
+        <h2 class="section-main-title">
+          <span>⚡</span>
+          <span>Technical Skills &amp; Execution Tools</span>
+        </h2>
+        <p class="section-main-sub">Core backend technologies and execution engines</p>
+      </div>
+
+      <div class="skills-search-wrap">
+        <span class="skills-search-icon">🔍</span>
+        <input 
+          type="search" 
+          id="skills-search-input" 
+          class="skills-search-input" 
+          placeholder="Search skills (e.g. Kafka, Redis, Docker)..." 
+          autocomplete="off" 
+          aria-label="Search skills"
+        />
+        <button type="button" id="skills-search-clear" class="skills-search-clear" title="Clear search" aria-label="Clear search" style="display: none;">✕</button>
+      </div>
     </div>
 
-    <div class="skills-domain-grid">
+    <div class="skills-search-feedback" id="skills-search-feedback" style="display: none;"></div>
+
+    <div class="skills-domain-grid" id="skills-domain-grid">
       ${groupsHtml}
     </div>
+
+    <div class="skills-empty-message" id="skills-empty-message" style="display: none;">
+      <span style="font-size: 20px;">🔍</span>
+      <span>No skills found matching "<strong id="skills-empty-query"></strong>"</span>
+    </div>
   `;
+
+  // Attach interactive search filtering
+  const searchInput = container.querySelector('#skills-search-input');
+  const clearBtn = container.querySelector('#skills-search-clear');
+  const feedbackEl = container.querySelector('#skills-search-feedback');
+  const emptyEl = container.querySelector('#skills-empty-message');
+  const emptyQueryEl = container.querySelector('#skills-empty-query');
+  const domainCards = container.querySelectorAll('.skills-domain-card');
+
+  if (!searchInput) return;
+
+  function handleFilter() {
+    const rawVal = searchInput.value || '';
+    const q = rawVal.trim().toLowerCase();
+
+    if (clearBtn) {
+      clearBtn.style.display = q ? 'flex' : 'none';
+    }
+
+    if (!q) {
+      domainCards.forEach(card => {
+        card.style.display = '';
+        card.querySelectorAll('.skill-l3-card').forEach(s => {
+          s.style.display = '';
+          s.classList.remove('is-highlight');
+        });
+      });
+      if (feedbackEl) feedbackEl.style.display = 'none';
+      if (emptyEl) emptyEl.style.display = 'none';
+      return;
+    }
+
+    let totalMatches = 0;
+
+    domainCards.forEach(card => {
+      const domainName = (card.getAttribute('data-domain') || '').toLowerCase();
+      const domainMatches = domainName.includes(q);
+      const skillCards = card.querySelectorAll('.skill-l3-card');
+      let domainMatchCount = 0;
+
+      skillCards.forEach(s => {
+        const skillName = (s.getAttribute('data-title') || '').toLowerCase();
+        if (domainMatches || skillName.includes(q)) {
+          s.style.display = '';
+          s.classList.add('is-highlight');
+          domainMatchCount++;
+          totalMatches++;
+        } else {
+          s.style.display = 'none';
+          s.classList.remove('is-highlight');
+        }
+      });
+
+      if (domainMatchCount > 0) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    if (totalMatches === 0) {
+      if (emptyEl) {
+        emptyEl.style.display = 'flex';
+        if (emptyQueryEl) emptyQueryEl.textContent = rawVal.trim();
+      }
+      if (feedbackEl) feedbackEl.style.display = 'none';
+    } else {
+      if (emptyEl) emptyEl.style.display = 'none';
+      if (feedbackEl) {
+        feedbackEl.style.display = 'block';
+        feedbackEl.innerHTML = `Showing <strong style="color: #38bdf8;">${totalMatches}</strong> matching ${totalMatches === 1 ? 'skill' : 'skills'}`;
+      }
+    }
+  }
+
+  searchInput.addEventListener('input', handleFilter);
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      handleFilter();
+    });
+  }
 }
 // Keep legacy export for backwards-compatibility if needed
 export function createSkillsViewController(domainsData, dbMatrixData = null) {
