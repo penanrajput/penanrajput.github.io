@@ -20,12 +20,7 @@
               "done": "Captured network event lifecycles, billing mediation, and customer provisioning flows across enterprise telecom carrier systems.",
               "knowledge": "Learned end-to-end telecom operational realities and regulatory data retention compliance.",
               "impact": "Delivered domain-aligned backend microservices adopted across multiple internal operational teams.",
-              "subtechs": [
-                {
-                  "title": "A",
-                  "icon": "🔹"
-                }
-              ]
+              "subtechs": []
             },
             {
               "title": "SLA & Alert Boundaries",
@@ -33,12 +28,7 @@
               "done": "Defined strict p95 and p99 latency thresholds alongside maximum allowable downtime metrics for telecom APIs.",
               "knowledge": "Understood business consequences of breached SLAs and how to set proactive warning thresholds before outages occur.",
               "impact": "Maintained 99.9% uptime compliance across mission-critical customer-facing endpoints.",
-              "subtechs": [
-                {
-                  "title": "B",
-                  "icon": "🔹"
-                }
-              ]
+              "subtechs": []
             }
           ],
           "is_skill": false

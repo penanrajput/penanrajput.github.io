@@ -713,7 +713,7 @@ export function renderSkillsView(container, data = {}) {
         <span>⚡</span>
         <span>Technical Skills &amp; Execution Tools</span>
       </h2>
-      <p class="section-main-sub">Core backend technologies and execution engines (Level 3 Stack)</p>
+      <p class="section-main-sub">Core backend technologies and execution engines</p>
     </div>
 
     <div class="skills-domain-grid">
