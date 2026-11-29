@@ -69,9 +69,7 @@ export function renderWhyHireMeView(container, data = {}) {
             <div class="node-text-wrap">
               <span class="node-badge">${esc(st.badge)}</span>
               <h4 class="node-title">${esc(st.title)}</h4>
-              <p class="node-desc">${esc(st.desc)}</p>
             </div>
-            ${isActive ? '<span class="node-indicator-arrow">➔</span>' : ''}
           </div>
         </div>
         ${arrowDown}
@@ -91,9 +89,7 @@ export function renderWhyHireMeView(container, data = {}) {
             <div class="node-text-wrap">
               <span class="node-badge">${esc(dm.badge)}</span>
               <h4 class="node-title">${esc(dm.title)}</h4>
-              <p class="node-desc">${esc(dm.desc)}</p>
             </div>
-            ${isActive ? '<span class="node-indicator-arrow">➔</span>' : ''}
           </div>
         </div>
         ${arrowDown}
@@ -113,9 +109,7 @@ export function renderWhyHireMeView(container, data = {}) {
             <div class="node-text-wrap">
               <span class="node-badge">${esc(tc.badge)}</span>
               <h4 class="node-title">${esc(tc.title)}</h4>
-              <p class="node-desc">${esc(tc.desc)}</p>
             </div>
-            ${isActive ? '<span class="node-indicator-pill">ACTIVE</span>' : ''}
           </div>
         </div>
         ${arrowDown}
@@ -191,14 +185,17 @@ export function renderWhyHireMeView(container, data = {}) {
                 <span class="col-hdr-sub">${stages.length} End-to-End Stages (Top-Down)</span>
               </div>
             </div>
-            <div class="cascade-nodes-list">
+            <div class="cascade-nodes-list" id="col1-nodes-list">
               ${col1Html}
             </div>
           </div>
 
-          <!-- Connector Arrow 1 -> 2 -->
-          <div class="cascade-col-connector">
-            <span class="connector-arrow">───></span>
+          <!-- Connector Arrow 1 -> 2 (Starts from clicked Level 1 card) -->
+          <div class="cascade-col-connector" id="connector-1-2">
+            <div class="connector-line-arrow conn-l1">
+              <span class="conn-stem"></span>
+              <span class="conn-head">▶</span>
+            </div>
           </div>
 
           <!-- Column 2: Level 2 (Top Down) -->
@@ -210,14 +207,17 @@ export function renderWhyHireMeView(container, data = {}) {
                 <span class="col-hdr-sub">${domains.length} Domain Submenu (Top-Down)</span>
               </div>
             </div>
-            <div class="cascade-nodes-list">
+            <div class="cascade-nodes-list" id="col2-nodes-list">
               ${col2Html}
             </div>
           </div>
 
-          <!-- Connector Arrow 2 -> 3 -->
-          <div class="cascade-col-connector">
-            <span class="connector-arrow">───></span>
+          <!-- Connector Arrow 2 -> 3 (Starts from clicked Level 2 card) -->
+          <div class="cascade-col-connector" id="connector-2-3">
+            <div class="connector-line-arrow conn-l2">
+              <span class="conn-stem"></span>
+              <span class="conn-head">▶</span>
+            </div>
           </div>
 
           <!-- Column 3: Level 3 (Top Down) -->
@@ -229,7 +229,7 @@ export function renderWhyHireMeView(container, data = {}) {
                 <span class="col-hdr-sub">${techs.length} Technologies (Top-Down)</span>
               </div>
             </div>
-            <div class="cascade-nodes-list">
+            <div class="cascade-nodes-list" id="col3-nodes-list">
               ${col3Html}
             </div>
           </div>
@@ -289,7 +289,58 @@ export function renderWhyHireMeView(container, data = {}) {
         }
       });
     });
+
+    // Realign columns and arrows with active card
+    alignCascadingColumns();
+    requestAnimationFrame(alignCascadingColumns);
   }
+
+  function alignCascadingColumns() {
+    const col1List = container.querySelector('#col1-nodes-list');
+    const col2List = container.querySelector('#col2-nodes-list');
+    const col3List = container.querySelector('#col3-nodes-list');
+    const conn1 = container.querySelector('#connector-1-2');
+    const conn2 = container.querySelector('#connector-2-3');
+
+    if (window.innerWidth <= 960) {
+      if (col2List) col2List.style.marginTop = '0px';
+      if (col3List) col3List.style.marginTop = '0px';
+      if (conn1) conn1.style.marginTop = '0px';
+      if (conn2) conn2.style.marginTop = '0px';
+      return;
+    }
+
+    const activeL1 = container.querySelector(`.l1-node[data-id="${activeL1Id}"]`);
+    if (!activeL1 || !col1List) return;
+
+    const offsetL1 = activeL1.offsetTop;
+    const cardH1 = activeL1.offsetHeight || 44;
+    const arrowCenter1 = Math.max(0, offsetL1 + Math.round(cardH1 / 2) - 8);
+
+    if (col2List) {
+      col2List.style.marginTop = `${offsetL1}px`;
+    }
+    if (conn1) {
+      conn1.style.marginTop = `${arrowCenter1}px`;
+    }
+
+    const activeL2 = container.querySelector(`.l2-node[data-id="${activeL2Id}"]`);
+    if (activeL2 && col2List) {
+      const offsetL2 = activeL2.offsetTop;
+      const cardH2 = activeL2.offsetHeight || 44;
+      const totalOffsetL3 = offsetL1 + offsetL2;
+      const arrowCenter2 = Math.max(0, totalOffsetL3 + Math.round(cardH2 / 2) - 8);
+
+      if (col3List) {
+        col3List.style.marginTop = `${totalOffsetL3}px`;
+      }
+      if (conn2) {
+        conn2.style.marginTop = `${arrowCenter2}px`;
+      }
+    }
+  }
+
+  window.addEventListener('resize', alignCascadingColumns);
 
   // Initial render
   renderView();
