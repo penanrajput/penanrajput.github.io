@@ -20,8 +20,8 @@
   "kpis": [
     {
       "id": "exp",
-      "value": "4.6+ Years",
-      "label": "Backend Experience (Telecom)",
+      "value": "4.8+ Years",
+      "label": "Backend Experience (Telecom • Joined Mar 2022)",
       "color": "blue"
     },
     {
@@ -43,7 +43,7 @@
       "color": "purple"
     }
   ],
-  "profileSummary": "Experienced Senior Java Backend Developer with 4.6+ years of experience in designing and deploying scalable backend systems in the Telecom domain. Proficient in Java, Spring Boot, and Microservices architecture, with a strong focus on building resilient APIs and enterprise-grade applications. Skilled in Docker, Kubernetes, Jenkins, and Ansible, with experience in performance optimization, Redis caching, ClickHouse telemetry schemas, CI/CD, observability, and Agile delivery.",
+  "profileSummary": "Experienced Senior Java Backend Developer with 4.8+ years of experience (joined Tech Mahindra in March 2022) in designing and deploying scalable backend systems in the Telecom domain. Proficient in Java, Spring Boot, and Microservices architecture, with a strong focus on building resilient APIs and enterprise-grade applications. Skilled in Docker, Kubernetes, Jenkins, and Ansible, with deep expertise in performance optimization, Redis caching, ClickHouse telemetry schemas (ReplicatedMergeTree, ReplacatedReplacingMergeTree), CI/CD, observability, and Agile delivery.",
   "education": [
     {
       "degree": "Bachelor of Technology (B.Tech.) in Computer Science & Engineering",

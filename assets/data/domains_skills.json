@@ -35,7 +35,7 @@
     "domain": "Databases & Caching",
     "description": "OLTP, OLAP telemetry engines, graph & in-memory caching",
     "skills": [
-      "ClickHouse (ReplicatedMergeTree)",
+      "ClickHouse (ReplicatedMergeTree, ReplacatedReplacingMergeTree)",
       "PostgreSQL",
       "Redis",
       "MySQL",

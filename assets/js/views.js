@@ -8,6 +8,93 @@ function esc(str = '') {
 }
 
 /* ==========================================================================
+   WHY YOU SHOULD HIRE ME (Recruiter Highlights)
+   ========================================================================== */
+export function renderWhyHireMeView(container) {
+  const reasons = [
+    {
+      badge: "Production Impact",
+      icon: "📡",
+      title: "Telecom Scale & Reliability",
+      desc: "4.8+ years designing and running mission-critical telemetry ingestion pipelines and microservices for Tier-1 UK telecom leaders (BT Group and 3UK Telecom).",
+      points: [
+        "Maintained <strong>99.99% service availability SLAs</strong> on mission-critical network performance monitoring systems.",
+        "Full SDLC ownership from distributed architecture design to zero-defect production delivery."
+      ]
+    },
+    {
+      badge: "Performance & Tuning",
+      icon: "⚡",
+      title: "High-Throughput & Analytical Speed",
+      desc: "Hands-on expertise optimizing distributed architectures, latency reduction, and high-volume analytical query throughput.",
+      points: [
+        "Delivered a <strong>30% API response time reduction</strong> through distributed Redis caching strategies.",
+        "Engineered scalable telemetry storage with <strong>ClickHouse (ReplicatedMergeTree, ReplacatedReplacingMergeTree)</strong> for sub-second analytical queries."
+      ]
+    },
+    {
+      badge: "Technical Depth",
+      icon: "🧠",
+      title: "Strong DSA & Clean Architecture",
+      desc: "Deep theoretical and practical grounding in Data Structures, Algorithms, Low-Level Design patterns, and distributed systems.",
+      points: [
+        "Solved <strong>469+ LeetCode problems</strong> with deep proficiency in concurrency, optimization, and algorithmic complexity.",
+        "Strict adherence to SOLID principles, clean code practices, and maintainable modular microservice design."
+      ]
+    },
+    {
+      badge: "DevOps & Cloud",
+      icon: "🐳",
+      title: "End-to-End Container Governance",
+      desc: "Proactive ownership of production containerization, automated pipelines, and continuous deployment workflows.",
+      points: [
+        "Containerized & orchestrated microservices with <strong>Docker & Kubernetes</strong> for high availability and horizontal auto-scaling.",
+        "Automated CI/CD with <strong>Jenkins, Ansible, Nexus</strong>, and container image governance in Harbour."
+      ]
+    },
+    {
+      badge: "Proven Excellence",
+      icon: "🏆",
+      title: "5x Recognized by Leadership",
+      desc: "Consistent track record of technical ownership, rapid incident response, and value creation recognized by leadership at Tech Mahindra.",
+      points: [
+        "Honored with <strong>5 work awards</strong> (1x Pat on the Back + 4x Ovation Awards).",
+        "Commended for high-impact telemetry enhancements, production stability, and exceptional delivery."
+      ]
+    },
+    {
+      badge: "Team Velocity",
+      icon: "🤝",
+      title: "Agile Ownership & Stakeholder Trust",
+      desc: "Direct cross-border collaboration with international clients and UK stakeholders in fast-moving Agile environments.",
+      points: [
+        "Effective technical communication with cross-functional product, QA, and business stakeholders.",
+        "Fast ramp-up on complex enterprise domain logic with immediate production contribution."
+      ]
+    }
+  ];
+
+  const cardsHtml = reasons.map((r) => `
+    <div class="why-hire-card">
+      <span class="why-hire-badge">${esc(r.badge)}</span>
+      <h3 class="why-hire-card-title">${r.icon} ${esc(r.title)}</h3>
+      <p class="why-hire-card-desc">${r.desc}</p>
+      <ul class="why-hire-points">
+        ${r.points.map((p) => `<li>${p}</li>`).join('')}
+      </ul>
+    </div>
+  `).join('');
+
+  container.innerHTML = `
+    <h2 class="section-title">Why You Should Hire Me</h2>
+    <p class="section-subtitle">Key value propositions, technical strengths, and proven business impact I bring to your engineering team</p>
+    <div class="why-hire-grid">
+      ${cardsHtml}
+    </div>
+  `;
+}
+
+/* ==========================================================================
    WORK EXPERIENCE (Seera Timeline Style)
    ========================================================================== */
 export function renderExperienceView(container, experienceData) {
@@ -87,7 +174,7 @@ export function renderExperienceView(container, experienceData) {
 
   container.innerHTML = `
     <h2 class="section-title">Work Experience</h2>
-    <p class="section-subtitle">4.6+ years engineering high-throughput backend systems in telecom telemetry</p>
+    <p class="section-subtitle">4.8+ years engineering high-throughput backend systems in telecom telemetry (Joined Mar 2022)</p>
     <div class="experience-list">
       ${companiesHtml}
     </div>

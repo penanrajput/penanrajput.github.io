@@ -1,4 +1,5 @@
 import {
+  renderWhyHireMeView,
   renderExperienceView,
   createSkillsViewController,
   renderAwardsView,
@@ -27,6 +28,7 @@ function renderHero(portfolio) {
   const heroTitle = document.getElementById('hero-title');
   const heroBio = document.getElementById('hero-bio');
   const getInTouchBtn = document.getElementById('btn-get-in-touch');
+  const navTouchBtn = document.getElementById('nav-touch-btn');
   const downloadResumeBtn = document.getElementById('btn-download-resume');
   const navResumeBtn = document.getElementById('nav-resume-btn');
   const socialStrip = document.getElementById('hero-social-strip');
@@ -38,6 +40,7 @@ function renderHero(portfolio) {
   if (heroBio) heroBio.textContent = portfolio.profileSummary;
 
   if (getInTouchBtn) getInTouchBtn.href = `mailto:${portfolio.email}`;
+  if (navTouchBtn) navTouchBtn.href = `mailto:${portfolio.email}`;
   if (downloadResumeBtn) downloadResumeBtn.href = portfolio.resumeUrl;
   if (navResumeBtn) navResumeBtn.href = portfolio.resumeUrl;
 
@@ -90,6 +93,7 @@ function renderKpis(portfolio) {
 }
 
 async function init() {
+  const whyHireMeSection = document.getElementById('why-hire-me-section');
   const expSection = document.getElementById('experience-section');
   const skillsSection = document.getElementById('skills-section');
   const awardsSection = document.getElementById('awards-section');
@@ -110,12 +114,17 @@ async function init() {
     renderKpis(portfolio);
 
     // 3. Render Top-to-Down Sections:
-    // First: Work Experience & Multi-Client Projects
+    // First: Why You Should Hire Me
+    if (whyHireMeSection) {
+      renderWhyHireMeView(whyHireMeSection);
+    }
+
+    // Second: Work Experience & Multi-Client Projects
     if (expSection) {
       renderExperienceView(expSection, experience);
     }
 
-    // Second: Skills & Technical Domains
+    // Third: Skills & Technical Domains
     if (skillsSection) {
       const skillsCtrl = createSkillsViewController(domains);
       skillsCtrl.render(skillsSection);

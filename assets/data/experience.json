@@ -4,7 +4,7 @@
       "id": "tech-mahindra",
       "company": "Tech Mahindra",
       "role": "Senior Software Engineer",
-      "duration": "Apr 2022 – Present (4.6+ Years)",
+      "duration": "Mar 2022 – Present (4.8+ Years)",
       "location": "Pune, Maharashtra",
       "careerLadder": [
         "Associate Software Engineer",
@@ -51,7 +51,7 @@
             "Progressed from Software Engineer to Senior Software Engineer, contributing across the full SDLC and owning critical backend modules.",
             "Developed scalable microservices and high-performance RESTful APIs using Java and Spring Boot for enterprise telecom systems and a high-throughput NPMS supporting automated network traffic analysis and anomaly detection.",
             "Optimized API performance with Redis caching, improving response times by 30%, alongside SQL/schema tuning and query optimization.",
-            "Designed scalable ClickHouse schemas using ReplicatedMergeTree and Distributed table engines for high-throughput network telemetry and sub-second analytical queries.",
+            "Designed scalable ClickHouse schemas using ReplicatedMergeTree, ReplacatedReplacingMergeTree, and Distributed table engines for high-throughput network telemetry and sub-second analytical queries.",
             "Containerized services with Docker and Kubernetes, ensuring high availability, fault tolerance, and horizontal scalability.",
             "Automated build, test, and deployment workflows using Jenkins and Ansible; managed artifact versioning with Nexus and container image governance with Harbour.",
             "Engineered Grafana-based observability dashboards and real-time telemetry alerting for proactive incident resolution."
