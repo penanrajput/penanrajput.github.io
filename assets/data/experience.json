@@ -1,0 +1,96 @@
+{
+  "companies": [
+    {
+      "id": "tech-mahindra",
+      "company": "Tech Mahindra",
+      "role": "Senior Software Engineer",
+      "duration": "Apr 2022 – Present (4.6+ Years)",
+      "location": "Pune, Maharashtra",
+      "careerLadder": [
+        "Associate Software Engineer",
+        "Software Engineer",
+        "Senior Software Engineer"
+      ],
+      "clients": [
+        {
+          "id": "bt-group",
+          "clientName": "BT Group (British Telecom)",
+          "region": "United Kingdom • Telecom Telemetry",
+          "projectTitle": "NPMS — Network Performance Monitoring System",
+          "duration": "2023 – Present",
+          "impactMetrics": [
+            {
+              "label": "API Latency Cut",
+              "value": "30% Faster"
+            },
+            {
+              "label": "Service Availability",
+              "value": "99.99% SLAs"
+            },
+            {
+              "label": "Query Speed",
+              "value": "Sub-second Telemetry"
+            }
+          ],
+          "techStack": [
+            "Java",
+            "Spring Boot",
+            "Microservices",
+            "Redis",
+            "ClickHouse",
+            "Apache Kafka",
+            "Docker",
+            "Kubernetes",
+            "Jenkins",
+            "Ansible",
+            "Grafana",
+            "Nexus",
+            "Harbour"
+          ],
+          "contributions": [
+            "Progressed from Software Engineer to Senior Software Engineer, contributing across the full SDLC and owning critical backend modules.",
+            "Developed scalable microservices and high-performance RESTful APIs using Java and Spring Boot for enterprise telecom systems and a high-throughput NPMS supporting automated network traffic analysis and anomaly detection.",
+            "Optimized API performance with Redis caching, improving response times by 30%, alongside SQL/schema tuning and query optimization.",
+            "Designed scalable ClickHouse schemas using ReplicatedMergeTree and Distributed table engines for high-throughput network telemetry and sub-second analytical queries.",
+            "Containerized services with Docker and Kubernetes, ensuring high availability, fault tolerance, and horizontal scalability.",
+            "Automated build, test, and deployment workflows using Jenkins and Ansible; managed artifact versioning with Nexus and container image governance with Harbour.",
+            "Engineered Grafana-based observability dashboards and real-time telemetry alerting for proactive incident resolution."
+          ]
+        },
+        {
+          "id": "3uk-telecom",
+          "clientName": "3UK Telecom (Three UK)",
+          "region": "United Kingdom • Order & Inventory Systems",
+          "projectTitle": "Order Tracking & Inventory Management Platform",
+          "duration": "2022 – 2023",
+          "impactMetrics": [
+            {
+              "label": "Delivery",
+              "value": "Zero-Defect UAT"
+            },
+            {
+              "label": "Reliability",
+              "value": "Enterprise Grade"
+            }
+          ],
+          "techStack": [
+            "Spring Boot",
+            "Core Java",
+            "Microservices",
+            "PostgreSQL",
+            "HBase",
+            "Hibernate",
+            "JUnit",
+            "Mockito"
+          ],
+          "contributions": [
+            "Progressed from Associate Software Engineer to Software Engineer while delivering backend modules using Spring Boot, Core Java, Microservices, PostgreSQL, HBase, and Hibernate.",
+            "Implemented resilient REST APIs for telecom order tracking and inventory management.",
+            "Participated in UAT, test-case creation, defect resolution, sprint planning, and cross-team Agile collaboration.",
+            "Recognized for strong stakeholder communication and consistent delivery of clean, well-tested production code."
+          ]
+        }
+      ]
+    }
+  ]
+}

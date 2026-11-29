@@ -1,0 +1,57 @@
+{
+  "fullName": "PENAN RAJPUT",
+  "designation": "Senior Java Spring Boot Backend Developer",
+  "shortTitle": "Senior Software Engineer",
+  "companyName": "Tech Mahindra",
+  "companyLocation": "Pune, Maharashtra, India",
+  "email": "penanrajput1998@gmail.com",
+  "mobileNo": "+917020140334",
+  "avatarUrl": "https://i.ibb.co/pW7KNSM/profile-pic.png",
+  "resumeUrl": "https://drive.google.com/file/d/12bnuyBTL2lxNnSRdRt2mX3UiwThDn9_g/view?usp=drive_link",
+  "statusText": "Open to Senior Backend / Java / Microservices Roles",
+  "domainTagline": "Telecom Telemetry • High-Throughput Microservices • Distributed Systems • Event-Driven Architecture",
+  "lastUpdated": "Nov 2026",
+  "links": {
+    "linkedin": "https://linkedin.com/in/penanrajput",
+    "github": "https://github.com/penanrajput",
+    "leetcode": "https://leetcode.com/penan_rajput",
+    "geeksforgeeks": "https://auth.geeksforgeeks.org/user/penanrajput"
+  },
+  "kpis": [
+    {
+      "id": "exp",
+      "value": "4.6+ Years",
+      "label": "Backend Experience (Telecom)",
+      "color": "blue"
+    },
+    {
+      "id": "perf",
+      "value": "30% Faster APIs",
+      "label": "Redis & ClickHouse Optimization",
+      "color": "teal"
+    },
+    {
+      "id": "dsa",
+      "value": "469 Solved",
+      "label": "LeetCode & Problem Solving",
+      "color": "amber"
+    },
+    {
+      "id": "awards",
+      "value": "5x Awards",
+      "label": "Pat on Back & 4x Ovations",
+      "color": "purple"
+    }
+  ],
+  "profileSummary": "Experienced Senior Java Backend Developer with 4.6+ years of experience in designing and deploying scalable backend systems in the Telecom domain. Proficient in Java, Spring Boot, and Microservices architecture, with a strong focus on building resilient APIs and enterprise-grade applications. Skilled in Docker, Kubernetes, Jenkins, and Ansible, with experience in performance optimization, Redis caching, ClickHouse telemetry schemas, CI/CD, observability, and Agile delivery.",
+  "education": [
+    {
+      "degree": "Bachelor of Technology (B.Tech.) in Computer Science & Engineering",
+      "institution": "Dr. Babasaheb Ambedkar Technological University",
+      "duration": "Aug 2017 – Jul 2021",
+      "location": "Maharashtra, India",
+      "scoreLabel": "CGPA",
+      "scoreValue": "8.86"
+    }
+  ]
+}

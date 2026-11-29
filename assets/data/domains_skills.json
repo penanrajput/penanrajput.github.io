@@ -1,0 +1,97 @@
+[
+  {
+    "id": "core-java",
+    "emoji": "💻",
+    "domain": "Core Java & JVM",
+    "description": "High-concurrency backend foundations & JVM internals",
+    "skills": [
+      "Java 8 / 11 / 17",
+      "Multithreading & Concurrency",
+      "JVM Memory Model & GC",
+      "Streams & Lambdas",
+      "Collections Framework",
+      "CompletableFuture & ExecutorService"
+    ]
+  },
+  {
+    "id": "backend-frameworks",
+    "emoji": "📦",
+    "domain": "Backend Frameworks & Technologies",
+    "description": "Production microservices & enterprise API engineering",
+    "skills": [
+      "Spring Boot",
+      "Spring MVC",
+      "Spring Data JPA",
+      "Hibernate",
+      "Spring Security & OAuth2",
+      "RESTful APIs",
+      "Maven",
+      "Gradle"
+    ]
+  },
+  {
+    "id": "databases-caching",
+    "emoji": "🗄️",
+    "domain": "Databases & Caching",
+    "description": "OLTP, OLAP telemetry engines, graph & in-memory caching",
+    "skills": [
+      "ClickHouse (ReplicatedMergeTree)",
+      "PostgreSQL",
+      "Redis",
+      "MySQL",
+      "MongoDB",
+      "Neo4j",
+      "Apache Druid",
+      "HBase",
+      "Oracle & SQL Server"
+    ]
+  },
+  {
+    "id": "messaging-architecture",
+    "emoji": "🏛️",
+    "domain": "Messaging & Architecture",
+    "description": "Distributed systems, resilience & design patterns",
+    "skills": [
+      "Apache Kafka",
+      "Event-Driven Architecture",
+      "Microservices",
+      "Saga Design Pattern",
+      "SOLID Principles",
+      "High-Throughput Telemetry"
+    ]
+  },
+  {
+    "id": "cloud-devops",
+    "emoji": "🛠️",
+    "domain": "Cloud, DevOps & Tools",
+    "description": "Containerization, CI/CD automation & observability",
+    "skills": [
+      "Docker",
+      "Kubernetes (K8s)",
+      "Jenkins",
+      "Ansible",
+      "GitLab CI/CD",
+      "Prometheus & Grafana",
+      "Elasticsearch",
+      "Git",
+      "Postman",
+      "JUnit & Mockito",
+      "JIRA & Confluence",
+      "Kiro IDE & Amazon Q"
+    ]
+  },
+  {
+    "id": "soft-skills",
+    "emoji": "🤝",
+    "domain": "Soft Skills & Methodologies",
+    "description": "Engineering ownership & cross-functional delivery",
+    "skills": [
+      "Agile / Scrum",
+      "Problem Solving (469+ LeetCode)",
+      "Stakeholder Communication",
+      "Team Leadership",
+      "Full SDLC Ownership",
+      "UAT & Incident Resolution"
+    ]
+  }
+]
