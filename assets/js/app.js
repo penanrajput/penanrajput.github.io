@@ -16,7 +16,8 @@ function esc(str = '') {
 }
 
 async function fetchJson(path) {
-  const res = await fetch(path);
+  const url = `${path}?_t=${Date.now()}`;
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`);
   return res.json();
 }
