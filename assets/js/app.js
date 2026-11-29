@@ -1,7 +1,7 @@
 import {
   renderWhyHireMeView,
   renderExperienceView,
-  createSkillsViewController,
+  renderSkillsView,
   renderAwardsView,
   renderEducationView
 } from './views.js';
@@ -114,13 +114,11 @@ async function init() {
   const eduSection = document.getElementById('education-section');
 
   try {
-    const [portfolio, whyHireMe, experience, domains, awards, dbMatrix] = await Promise.all([
+    const [portfolio, whyHireMe, experience, awards] = await Promise.all([
       fetchJson('assets/data/portfolio.json'),
       fetchJson('assets/data/why_hire_me.json'),
       fetchJson('assets/data/experience.json'),
-      fetchJson('assets/data/domains_skills.json'),
-      fetchJson('assets/data/awards.json'),
-      fetchJson('assets/data/database_matrix.json')
+      fetchJson('assets/data/awards.json')
     ]);
 
     // 1. Render Hero Profile & Contact Information
@@ -130,7 +128,7 @@ async function init() {
     renderKpis(portfolio);
 
     // 3. Render Top-to-Down Sections:
-    // First: Why You Should Hire Me
+    // First: Why You Should Hire Me (4-Column Cascading Pipeline)
     if (whyHireMeSection) {
       renderWhyHireMeView(whyHireMeSection, whyHireMe);
     }
@@ -140,18 +138,17 @@ async function init() {
       renderExperienceView(expSection, experience);
     }
 
-    // Third: Skills & Technical Domains + Database Selection Matrix
+    // Third: Skills & Technical Domains (Auto-derived strictly from Level 3 in why_hire_me.json)
     if (skillsSection) {
-      const skillsCtrl = createSkillsViewController(domains, dbMatrix);
-      skillsCtrl.render(skillsSection);
+      renderSkillsView(skillsSection, whyHireMe);
     }
 
-    // Third: Honors & Work Awards (All Tech Mahindra)
+    // Fourth: Honors & Work Awards (All Tech Mahindra)
     if (awardsSection) {
       renderAwardsView(awardsSection, awards);
     }
 
-    // Fourth: Academic Education
+    // Fifth: Academic Education
     if (eduSection && portfolio.education) {
       renderEducationView(eduSection, portfolio.education);
     }
@@ -160,4 +157,8 @@ async function init() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', init);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

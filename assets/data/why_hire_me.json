@@ -15,12 +15,17 @@
           "icon": "📐",
           "techs": [
             {
-              "title": "Telecom Workflows",
+              "title": "Understanding the Requirement Workflow",
               "icon": "📶",
               "done": "Captured network event lifecycles, billing mediation, and customer provisioning flows across enterprise telecom carrier systems.",
               "knowledge": "Learned end-to-end telecom operational realities and regulatory data retention compliance.",
               "impact": "Delivered domain-aligned backend microservices adopted across multiple internal operational teams.",
-              "subtechs": []
+              "subtechs": [
+                {
+                  "title": "A",
+                  "icon": "🔹"
+                }
+              ]
             },
             {
               "title": "SLA & Alert Boundaries",
@@ -28,7 +33,12 @@
               "done": "Defined strict p95 and p99 latency thresholds alongside maximum allowable downtime metrics for telecom APIs.",
               "knowledge": "Understood business consequences of breached SLAs and how to set proactive warning thresholds before outages occur.",
               "impact": "Maintained 99.9% uptime compliance across mission-critical customer-facing endpoints.",
-              "subtechs": []
+              "subtechs": [
+                {
+                  "title": "B",
+                  "icon": "🔹"
+                }
+              ]
             }
           ],
           "is_skill": false

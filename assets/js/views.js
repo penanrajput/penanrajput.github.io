@@ -11,32 +11,47 @@ function esc(str = '') {
    WHY YOU SHOULD HIRE ME (Cascading Top-Down Pipeline Explorer)
    ========================================================================== */
 export function renderWhyHireMeView(container, data = {}) {
+  const stages = data.stages || (data.whyHireMe && data.whyHireMe.stages) || [];
   const headline = data.headline;
-  const explorer = data.cascadeExplorer || {};
-  const stages = explorer.stages || [];
-  const nodeDetails = explorer.nodeDetails || {};
+  const nodeDetails = data.nodeDetails || {};
 
-  const headlineHtml = headline ? `
-    <div class="why-hire-personal-card">
-      <div class="personal-card-top">
-        <span class="heart-badge">❤️ ${esc(headline.tag || 'Straight from the heart')}</span>
-        <span class="award-pill">🏆 ${esc(headline.awardsPill || '5x Awards from Tech Mahindra')}</span>
-      </div>
-      <h3 class="personal-card-heading">${esc(headline.title)}</h3>
-      <p class="personal-card-text">${esc(headline.subtitle)}</p>
-    </div>
-  ` : '';
+  // Auto-assign IDs if omitted and index Level 3 details
+  stages.forEach((st, sIdx) => {
+    st.id = st.id || `s-${sIdx}`;
+    (st.domains || []).forEach((dm, dIdx) => {
+      dm.id = dm.id || `s-${sIdx}-d-${dIdx}`;
+      (dm.techs || []).forEach((tc, tIdx) => {
+        tc.id = tc.id || `s-${sIdx}-d-${dIdx}-t-${tIdx}`;
+        if (tc.done || tc.knowledge || tc.impact) {
+          nodeDetails[tc.id] = {
+            title: tc.title,
+            icon: tc.icon,
+            done: tc.done,
+            knowledge: tc.knowledge,
+            impact: tc.impact
+          };
+        }
+        // Auto-assign Level 4 IDs
+        const subtechs = tc.subtechs || tc.items || tc.level4 || [];
+        subtechs.forEach((sub, subIdx) => {
+          sub.id = sub.id || `${tc.id}-sub-${subIdx}`;
+        });
+      });
+    });
+  });
 
-  // Initial active selections
-  let activeL1Id = 'l1-design'; // Default: Stage 2 Backend Design
-  let activeL2Id = 'l2-des-microservices';
-  let activeL3Id = 'l3-des-spring';
-  let activeNodeId = 'l3-des-spring';
+  let activeL1Id = stages[0]?.id || 's-0';
+  let isL1Expanded = true;
 
-  // Ensure initial activeL1 exists
-  if (!stages.find(s => s.id === activeL1Id) && stages.length > 0) {
-    activeL1Id = stages[0].id;
-  }
+  let activeL2Id = stages[0]?.domains[0]?.id || 's-0-d-0';
+  let isL2Expanded = true;
+
+  let activeL3Id = stages[0]?.domains[0]?.techs[0]?.id || 's-0-d-0-t-0';
+  let isL3Expanded = true;
+
+  const firstSubs = stages[0]?.domains[0]?.techs[0]?.subtechs || stages[0]?.domains[0]?.techs[0]?.items || [];
+  let activeL4Id = firstSubs[0]?.id || '';
+  let currentLockedId = activeL3Id;
 
   function getActiveStage() {
     return stages.find(s => s.id === activeL1Id) || stages[0];
@@ -52,302 +67,497 @@ export function renderWhyHireMeView(container, data = {}) {
     return techs.find(t => t.id === activeL3Id) || techs[0];
   }
 
-  function renderView() {
-    const currentStage = getActiveStage();
-    const currentDomain = getActiveDomain(currentStage);
-    const currentTech = getActiveTech(currentDomain);
+  // Popover functions
+  const popoverEl = document.getElementById('cascade-hover-popover');
 
-    // 1. Column 1: Level 1 Pipeline Stages (Top Down)
-    const col1Html = stages.map((st, i) => {
-      const isActive = st.id === activeL1Id;
-      const cls = isActive ? 'cascade-node l1-node is-active' : 'cascade-node l1-node';
-      const arrowDown = i < stages.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
-      return `
-        <div class="${cls}" data-id="${st.id}" data-level="1" role="button" tabindex="0">
-          <div class="node-main-row">
-            <span class="node-icon">${esc(st.icon)}</span>
-            <div class="node-text-wrap">
-              <span class="node-badge">${esc(st.badge)}</span>
-              <h4 class="node-title">${esc(st.title)}</h4>
-            </div>
+  function showHoverPopup(targetEl, id) {
+    const detailData = nodeDetails[id];
+    if (!detailData || !popoverEl) return;
+
+    popoverEl.innerHTML = `
+      <div class="popover-header-row">
+        <span class="popover-icon">${esc(detailData.icon || '⚡')}</span>
+        <h4 class="popover-title">${esc(detailData.title || '')}</h4>
+      </div>
+      <div class="popover-points-list">
+        <div class="popover-point-item">
+          <span class="popover-point-badge">A</span>
+          <div class="popover-point-content">
+            <span class="popover-point-label">A) What I Have Done</span>
+            <p class="popover-point-text">${esc(detailData.done || '')}</p>
           </div>
         </div>
-        ${arrowDown}
-      `;
-    }).join('');
-
-    // 2. Column 2: Level 2 Domains for Selected Stage (Top Down)
-    const domains = currentStage?.domains || [];
-    const col2Html = domains.map((dm, i) => {
-      const isActive = dm.id === activeL2Id;
-      const cls = isActive ? 'cascade-node l2-node is-active' : 'cascade-node l2-node';
-      const arrowDown = i < domains.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
-      return `
-        <div class="${cls}" data-id="${dm.id}" data-level="2" role="button" tabindex="0">
-          <div class="node-main-row">
-            <span class="node-icon">${esc(dm.icon)}</span>
-            <div class="node-text-wrap">
-              <span class="node-badge">${esc(dm.badge)}</span>
-              <h4 class="node-title">${esc(dm.title)}</h4>
-            </div>
+        <div class="popover-point-item">
+          <span class="popover-point-badge">B</span>
+          <div class="popover-point-content">
+            <span class="popover-point-label">B) What Knowledge I Gained</span>
+            <p class="popover-point-text">${esc(detailData.knowledge || '')}</p>
           </div>
         </div>
-        ${arrowDown}
-      `;
-    }).join('');
-
-    // 3. Column 3: Level 3 Technologies for Selected Domain (Top Down)
-    const techs = currentDomain?.techs || [];
-    const col3Html = techs.map((tc, i) => {
-      const isActive = tc.id === activeL3Id;
-      const cls = isActive ? 'cascade-node l3-node is-active' : 'cascade-node l3-node';
-      const arrowDown = i < techs.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
-      return `
-        <div class="${cls}" data-id="${tc.id}" data-level="3" role="button" tabindex="0">
-          <div class="node-main-row">
-            <span class="node-icon">${esc(tc.icon)}</span>
-            <div class="node-text-wrap">
-              <span class="node-badge">${esc(tc.badge)}</span>
-              <h4 class="node-title">${esc(tc.title)}</h4>
-            </div>
+        <div class="popover-point-item popover-impact-item">
+          <span class="popover-point-badge badge-impact">C</span>
+          <div class="popover-point-content">
+            <span class="popover-point-label">C) Real Business &amp; Technical Impact</span>
+            <p class="popover-point-text">${esc(detailData.impact || '')}</p>
           </div>
         </div>
-        ${arrowDown}
-      `;
-    }).join('');
+      </div>
+    `;
 
-    // 4. Detail Breakdown Card
-    const detailData = nodeDetails[activeNodeId] || nodeDetails[currentTech?.id] || nodeDetails[currentStage?.id] || {};
-    const detailHtml = `
+    const targetRect = targetEl.getBoundingClientRect();
+    const popoverWidth = 420;
+    const popoverHeight = 310;
+    const margin = 16;
+
+    let left = targetRect.right + margin;
+    if (left + popoverWidth > window.innerWidth - margin) {
+      left = targetRect.left - popoverWidth - margin;
+    }
+    if (left < margin) {
+      left = Math.max(margin, (window.innerWidth - popoverWidth) / 2);
+    }
+
+    let top = targetRect.top - 20;
+    if (top + popoverHeight > window.innerHeight - margin) {
+      top = window.innerHeight - popoverHeight - margin;
+    }
+    if (top < margin) {
+      top = margin;
+    }
+
+    popoverEl.style.left = `${Math.round(left)}px`;
+    popoverEl.style.top = `${Math.round(top)}px`;
+    popoverEl.classList.add('is-visible');
+  }
+
+  function hideHoverPopup() {
+    if (popoverEl) {
+      popoverEl.classList.remove('is-visible');
+    }
+  }
+
+  function renderDetailCard(id) {
+    const detailData = nodeDetails[id] || nodeDetails[activeL3Id];
+    const detailContainer = container.querySelector('#why-detail-container');
+    if (!detailData || !detailContainer) return;
+
+    detailContainer.innerHTML = `
       <div class="cascade-detail-card">
         <div class="detail-header-row">
-          <div class="detail-title-wrap">
-            <span class="detail-icon-circle">${esc(detailData.icon || '⚡')}</span>
-            <div>
-              <h3 class="detail-title">${esc(detailData.title || 'Engineering Breakdown')}</h3>
-              <span class="detail-level-tag">${esc(detailData.level || 'Technical Execution')}</span>
-            </div>
-          </div>
-          <span class="detail-ownership-badge">Tech Mahindra • Production Ownership</span>
+          <span class="detail-icon-circle">${esc(detailData.icon || '⚡')}</span>
+          <h3 class="detail-title">${esc(detailData.title || '')}</h3>
         </div>
-
         <div class="detail-points-grid">
           <div class="detail-point-item">
-            <span class="detail-point-icon">🔨</span>
+            <span class="detail-point-badge">A</span>
             <div class="detail-point-content">
-              <span class="detail-point-label">What I Have Done</span>
+              <span class="detail-point-label">A) What I Have Done</span>
               <p class="detail-point-text">${esc(detailData.done || '')}</p>
             </div>
           </div>
-
           <div class="detail-point-item">
-            <span class="detail-point-icon">💡</span>
+            <span class="detail-point-badge">B</span>
             <div class="detail-point-content">
-              <span class="detail-point-label">What Knowledge I Gained</span>
+              <span class="detail-point-label">B) What Knowledge I Gained</span>
               <p class="detail-point-text">${esc(detailData.knowledge || '')}</p>
             </div>
           </div>
-
           <div class="detail-point-item impact-highlight-item">
-            <span class="detail-point-icon">🚀</span>
+            <span class="detail-point-badge badge-impact">C</span>
             <div class="detail-point-content">
-              <span class="detail-point-label">Real Business &amp; Technical Impact</span>
+              <span class="detail-point-label">C) Real Business &amp; Technical Impact</span>
               <p class="detail-point-text">${esc(detailData.impact || '')}</p>
             </div>
           </div>
         </div>
       </div>
     `;
+  }
+
+  function renderView() {
+    const currentStage = getActiveStage();
+    const currentDomain = getActiveDomain(currentStage);
+    const currentTech = getActiveTech(currentDomain);
+
+    const headlineHtml = headline ? `
+      <div class="why-hire-personal-card">
+        <div class="personal-card-top">
+          <span class="heart-badge">❤️ ${esc(headline.tag || 'Straight from the heart')}</span>
+          <span class="awards-badge">🏆 ${esc(headline.awardsPill || '5x Awards from Tech Mahindra')}</span>
+        </div>
+        <h2 class="personal-title">${esc(headline.title || 'I am more than my resume.')}</h2>
+        <p class="personal-text">${esc(headline.subtitle || '')}</p>
+      </div>
+    ` : '';
+
+    // Column 1: Level 1 Pipeline Stages (Minimal: Icon + Title + Toggle)
+    const col1Html = stages.map((st, i) => {
+      const isActive = isL1Expanded && st.id === activeL1Id;
+      const cls = isActive ? 'cascade-node l1-node is-active' : 'cascade-node l1-node';
+      const toggleIcon = isActive ? '−' : '+';
+      const arrowDown = i < stages.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+      return `
+        <div class="${cls}" data-id="${st.id}" data-level="1" role="button" tabindex="0">
+          <div class="node-main-row">
+            <span class="node-icon">${esc(st.icon)}</span>
+            <h4 class="node-title">${esc(st.title)}</h4>
+            <span class="expand-toggle-icon" title="${isActive ? 'Collapse Level 2' : 'Expand Level 2'}">${toggleIcon}</span>
+          </div>
+        </div>
+        ${arrowDown}
+      `;
+    }).join('');
+
+    // Column 2: Level 2 Domains (Minimal: Icon + Title + Toggle)
+    const domains = currentStage?.domains || [];
+    let col2Html = '';
+    if (!isL1Expanded) {
+      col2Html = '<div class="empty-column-state">Click <strong>+</strong> on any Stage to expand</div>';
+    } else {
+      col2Html = domains.map((dm, i) => {
+        const isActive = isL2Expanded && dm.id === activeL2Id;
+        const cls = isActive ? 'cascade-node l2-node is-active' : 'cascade-node l2-node';
+        const toggleIcon = isActive ? '−' : '+';
+        const arrowDown = i < domains.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+        return `
+          <div class="${cls}" data-id="${dm.id}" data-level="2" role="button" tabindex="0">
+            <div class="node-main-row">
+              <span class="node-icon">${esc(dm.icon)}</span>
+              <h4 class="node-title">${esc(dm.title)}</h4>
+              <span class="expand-toggle-icon" title="${isActive ? 'Collapse Level 3' : 'Expand Level 3'}">${toggleIcon}</span>
+            </div>
+          </div>
+          ${arrowDown}
+        `;
+      }).join('');
+    }
+
+    // Column 3: Level 3 Technologies (Minimal: Icon + Title + Leaf Dot / Toggle)
+    const techs = currentDomain?.techs || [];
+    let col3Html = '';
+    if (!isL1Expanded || !isL2Expanded) {
+      col3Html = '<div class="empty-column-state">Click <strong>+</strong> on any Domain to expand</div>';
+    } else {
+      col3Html = techs.map((tc, i) => {
+        const isActive = tc.id === activeL3Id;
+        const subs = tc.subtechs || tc.items || tc.level4 || [];
+        const hasSubs = subs.length > 0;
+        const cls = isActive ? 'cascade-node l3-node is-active' : 'cascade-node l3-node';
+        const arrowDown = i < techs.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+        const indicator = hasSubs
+          ? `<span class="expand-toggle-icon" title="${isActive && isL3Expanded ? 'Collapse Level 4' : 'Expand Level 4'}">${isActive && isL3Expanded ? '−' : '+'}</span>`
+          : `<span class="leaf-dot-icon"></span>`;
+        return `
+          <div class="${cls}" data-id="${tc.id}" data-level="3" role="button" tabindex="0">
+            <div class="node-main-row">
+              <span class="node-icon">${esc(tc.icon)}</span>
+              <h4 class="node-title">${esc(tc.title)}</h4>
+              ${indicator}
+            </div>
+          </div>
+          ${arrowDown}
+        `;
+      }).join('');
+    }
+
+    // Column 4: Level 4 Sub-topics / Components (Minimal: Icon + Title)
+    const subtechs = currentTech?.subtechs || currentTech?.items || currentTech?.level4 || [];
+    let col4Html = '';
+    if (!isL1Expanded || !isL2Expanded || !isL3Expanded) {
+      col4Html = '<div class="empty-column-state">Click <strong>+</strong> on any Technology to expand</div>';
+    } else if (subtechs.length === 0) {
+      col4Html = '<div class="empty-column-state">No Level 4 sub-topics added yet</div>';
+    } else {
+      col4Html = subtechs.map((sub, i) => {
+        const isActive = sub.id === activeL4Id;
+        const cls = isActive ? 'cascade-node l4-node is-active' : 'cascade-node l4-node';
+        const arrowDown = i < subtechs.length - 1 ? '<div class="cascade-v-arrow">↓</div>' : '';
+        return `
+          <div class="${cls}" data-id="${sub.id}" data-level="4" role="button" tabindex="0">
+            <div class="node-main-row">
+              <span class="node-icon">${esc(sub.icon || '⚡')}</span>
+              <h4 class="node-title">${esc(sub.title || '')}</h4>
+              <span class="leaf-dot-icon"></span>
+            </div>
+          </div>
+          ${arrowDown}
+        `;
+      }).join('');
+    }
 
     container.innerHTML = `
-      <h2 class="section-title">Why You Should Hire Me</h2>
-      <p class="section-subtitle">Cascading Engineering Pipeline: Click Level 1 to open Level 2, then click Level 2 to open Level 3</p>
       ${headlineHtml}
 
+      <div class="section-header-wrap">
+        <h2 class="section-main-title">
+          <span>📋</span>
+          <span>Why You Should Hire Me</span>
+        </h2>
+        <p class="section-main-sub">Click Level 1 ➔ Level 2 ➔ Level 3 to expand, hover or click Level 3 to inspect practical execution &amp; production impact</p>
+      </div>
+
       <div class="cascade-shell">
-        <div class="cascade-top-header">
-          <div class="cascade-title-group">
-            <span class="cascade-header-badge">Architecture Explorer</span>
-            <h3 class="cascade-header-title">${esc(explorer.title || 'Cascading Engineering Pipeline')}</h3>
-          </div>
-          <span class="cascade-header-hint">💡 Click any card in Level 1 ➔ Level 2 ➔ Level 3</span>
-        </div>
+        <div class="cascade-columns-layout" id="why-cascade-layout">
+          <svg class="cascade-svg-overlay" id="why-cascade-svg">
+            <defs>
+              <marker id="arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
+              </marker>
+              <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a855f7" />
+              </marker>
+              <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10b981" />
+              </marker>
+            </defs>
+            <path id="why-svg-path-1" class="cascade-flow-path path-cyan" />
+            <path id="why-svg-path-2" class="cascade-flow-path path-purple" />
+            <path id="why-svg-path-3" class="cascade-flow-path path-emerald" />
+          </svg>
 
-        <!-- 3 Columns Layout (A ↓ B ↓ C ───> D ───> E) -->
-        <div class="cascade-columns-layout">
-
-          <!-- Column 1: Level 1 (Top Down) -->
+          <!-- Column 1 -->
           <div class="cascade-column">
             <div class="column-header col-hdr-1">
               <span class="col-step-num">1</span>
               <div class="col-hdr-text">
                 <span class="col-hdr-title">Level 1: Pipeline Stage</span>
-                <span class="col-hdr-sub">${stages.length} End-to-End Stages (Top-Down)</span>
+                <span class="col-hdr-sub">${stages.length} Stages (Top-Down)</span>
               </div>
             </div>
-            <div class="cascade-nodes-list" id="col1-nodes-list">
-              ${col1Html}
-            </div>
+            <div class="cascade-nodes-list">${col1Html}</div>
           </div>
 
-          <!-- Connector Arrow 1 -> 2 (Starts from clicked Level 1 card) -->
-          <div class="cascade-col-connector" id="connector-1-2">
-            <div class="connector-line-arrow conn-l1">
-              <span class="conn-stem"></span>
-              <span class="conn-head">▶</span>
-            </div>
-          </div>
+          <div class="cascade-col-gutter"></div>
 
-          <!-- Column 2: Level 2 (Top Down) -->
+          <!-- Column 2 -->
           <div class="cascade-column">
             <div class="column-header col-hdr-2">
               <span class="col-step-num">2</span>
               <div class="col-hdr-text">
                 <span class="col-hdr-title">Level 2: Core Domain</span>
-                <span class="col-hdr-sub">${domains.length} Domain Submenu (Top-Down)</span>
+                <span class="col-hdr-sub">${isL1Expanded ? domains.length : 0} Domain Submenu</span>
               </div>
             </div>
-            <div class="cascade-nodes-list" id="col2-nodes-list">
-              ${col2Html}
-            </div>
+            <div class="cascade-nodes-list">${col2Html}</div>
           </div>
 
-          <!-- Connector Arrow 2 -> 3 (Starts from clicked Level 2 card) -->
-          <div class="cascade-col-connector" id="connector-2-3">
-            <div class="connector-line-arrow conn-l2">
-              <span class="conn-stem"></span>
-              <span class="conn-head">▶</span>
-            </div>
-          </div>
+          <div class="cascade-col-gutter"></div>
 
-          <!-- Column 3: Level 3 (Top Down) -->
+          <!-- Column 3 -->
           <div class="cascade-column">
             <div class="column-header col-hdr-3">
               <span class="col-step-num">3</span>
               <div class="col-hdr-text">
                 <span class="col-hdr-title">Level 3: Tools &amp; Tech</span>
-                <span class="col-hdr-sub">${techs.length} Technologies (Top-Down)</span>
+                <span class="col-hdr-sub">${(isL1Expanded && isL2Expanded) ? techs.length : 0} Technologies</span>
               </div>
             </div>
-            <div class="cascade-nodes-list" id="col3-nodes-list">
-              ${col3Html}
-            </div>
+            <div class="cascade-nodes-list">${col3Html}</div>
           </div>
 
+          <div class="cascade-col-gutter"></div>
+
+          <!-- Column 4 -->
+          <div class="cascade-column">
+            <div class="column-header col-hdr-4">
+              <span class="col-step-num">4</span>
+              <div class="col-hdr-text">
+                <span class="col-hdr-title">Level 4: Component / Use Case</span>
+                <span class="col-hdr-sub">${(isL1Expanded && isL2Expanded && isL3Expanded) ? subtechs.length : 0} Components</span>
+              </div>
+            </div>
+            <div class="cascade-nodes-list">${col4Html}</div>
+          </div>
         </div>
       </div>
 
-      <!-- Live Dynamic Detail Breakdown Card -->
-      <div id="cascade-detail-container">
-        ${detailHtml}
-      </div>
+      <div id="why-detail-container"></div>
     `;
 
-    // Attach click listeners to all nodes
-    const nodeElements = container.querySelectorAll('.cascade-node');
-    nodeElements.forEach(el => {
-      el.addEventListener('click', () => {
-        const id = el.getAttribute('data-id');
-        const level = parseInt(el.getAttribute('data-level'), 10);
-        activeNodeId = id;
+    renderDetailCard(currentLockedId);
+
+    // Attach listeners for Why Hire Me cards: A/B/C popup is ONLY for Level 3
+    const nodeEls = container.querySelectorAll('.cascade-node');
+    nodeEls.forEach(el => {
+      const id = el.getAttribute('data-id');
+      const level = parseInt(el.getAttribute('data-level'), 10);
+
+      el.addEventListener('mouseenter', () => {
+        if (level === 3) {
+          showHoverPopup(el, id);
+          renderDetailCard(id);
+        } else {
+          hideHoverPopup();
+        }
+      });
+
+      el.addEventListener('mouseleave', () => {
+        hideHoverPopup();
+      });
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        hideHoverPopup();
 
         if (level === 1) {
-          activeL1Id = id;
-          const newStage = stages.find(s => s.id === id);
-          if (newStage && newStage.domains && newStage.domains.length > 0) {
-            activeL2Id = newStage.domains[0].id;
-            const newDomain = newStage.domains[0];
-            if (newDomain.techs && newDomain.techs.length > 0) {
-              activeL3Id = newDomain.techs[0].id;
-              activeNodeId = newDomain.techs[0].id;
-            } else {
-              activeNodeId = newDomain.id;
+          if (activeL1Id === id && isL1Expanded) {
+            isL1Expanded = false;
+          } else {
+            activeL1Id = id;
+            isL1Expanded = true;
+            const newStage = stages.find(s => s.id === id);
+            if (newStage && newStage.domains && newStage.domains.length > 0) {
+              activeL2Id = newStage.domains[0].id;
+              isL2Expanded = true;
+              const newDm = newStage.domains[0];
+              if (newDm.techs && newDm.techs.length > 0) {
+                activeL3Id = newDm.techs[0].id;
+                isL3Expanded = true;
+                currentLockedId = newDm.techs[0].id;
+                const subs = newDm.techs[0].subtechs || newDm.techs[0].items || newDm.techs[0].level4 || [];
+                activeL4Id = subs[0]?.id || '';
+              }
             }
           }
         } else if (level === 2) {
-          activeL2Id = id;
-          const currentSt = getActiveStage();
-          const newDomain = (currentSt.domains || []).find(d => d.id === id);
-          if (newDomain && newDomain.techs && newDomain.techs.length > 0) {
-            activeL3Id = newDomain.techs[0].id;
-            activeNodeId = newDomain.techs[0].id;
+          if (activeL2Id === id && isL2Expanded) {
+            isL2Expanded = false;
           } else {
-            activeNodeId = id;
+            activeL2Id = id;
+            isL2Expanded = true;
+            const currentSt = getActiveStage();
+            const newDm = (currentSt.domains || []).find(d => d.id === id);
+            if (newDm && newDm.techs && newDm.techs.length > 0) {
+              activeL3Id = newDm.techs[0].id;
+              isL3Expanded = true;
+              currentLockedId = newDm.techs[0].id;
+              const subs = newDm.techs[0].subtechs || newDm.techs[0].items || newDm.techs[0].level4 || [];
+              activeL4Id = subs[0]?.id || '';
+            }
           }
         } else if (level === 3) {
-          activeL3Id = id;
-          activeNodeId = id;
+          if (activeL3Id === id && isL3Expanded) {
+            isL3Expanded = false;
+          } else {
+            activeL3Id = id;
+            isL3Expanded = true;
+            const currentDm = getActiveDomain(getActiveStage());
+            const newTc = (currentDm.techs || []).find(t => t.id === id);
+            const subs = newTc?.subtechs || newTc?.items || newTc?.level4 || [];
+            activeL4Id = subs[0]?.id || '';
+          }
+          currentLockedId = id;
+        } else if (level === 4) {
+          activeL4Id = id;
         }
 
         renderView();
-      });
 
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          el.click();
+        // ONLY show popup for Level 3 on click
+        if (level === 3) {
+          requestAnimationFrame(() => {
+            const clickedEl = container.querySelector(`.cascade-node[data-id="${id}"]`);
+            if (clickedEl) {
+              showHoverPopup(clickedEl, id);
+            }
+          });
         }
       });
     });
 
-    // Realign columns and arrows with active card
-    alignCascadingColumns();
-    requestAnimationFrame(alignCascadingColumns);
+    requestAnimationFrame(() => {
+      drawWhyConnectorPaths();
+    });
   }
 
-  function alignCascadingColumns() {
-    const col1List = container.querySelector('#col1-nodes-list');
-    const col2List = container.querySelector('#col2-nodes-list');
-    const col3List = container.querySelector('#col3-nodes-list');
-    const conn1 = container.querySelector('#connector-1-2');
-    const conn2 = container.querySelector('#connector-2-3');
+  function drawWhyConnectorPaths() {
+    const layout = container.querySelector('#why-cascade-layout');
+    const path1 = container.querySelector('#why-svg-path-1');
+    const path2 = container.querySelector('#why-svg-path-2');
+    const path3 = container.querySelector('#why-svg-path-3');
 
-    if (window.innerWidth <= 960) {
-      if (col2List) col2List.style.marginTop = '0px';
-      if (col3List) col3List.style.marginTop = '0px';
-      if (conn1) conn1.style.marginTop = '0px';
-      if (conn2) conn2.style.marginTop = '0px';
+    if (!layout || !path1 || !path2) return;
+
+    if (window.innerWidth <= 1080 || !isL1Expanded) {
+      path1.setAttribute('d', '');
+      path2.setAttribute('d', '');
+      if (path3) path3.setAttribute('d', '');
       return;
     }
 
     const activeL1 = container.querySelector(`.l1-node[data-id="${activeL1Id}"]`);
-    if (!activeL1 || !col1List) return;
-
-    // Accurate relative offset using getBoundingClientRect (immune to offsetParent)
-    const col1Rect = col1List.getBoundingClientRect();
-    const activeL1Rect = activeL1.getBoundingClientRect();
-    const offsetL1 = Math.max(0, Math.round(activeL1Rect.top - col1Rect.top));
-    const cardH1 = activeL1.offsetHeight || 44;
-    const arrowCenter1 = Math.max(0, offsetL1 + Math.round(cardH1 / 2) - 8);
-
-    if (col2List) {
-      col2List.style.marginTop = `${offsetL1}px`;
-    }
-    if (conn1) {
-      conn1.style.marginTop = `${arrowCenter1}px`;
-    }
-
     const activeL2 = container.querySelector(`.l2-node[data-id="${activeL2Id}"]`);
-    if (activeL2 && col2List) {
-      const col2Rect = col2List.getBoundingClientRect();
-      const activeL2Rect = activeL2.getBoundingClientRect();
-      const offsetL2 = Math.max(0, Math.round(activeL2Rect.top - col2Rect.top));
-      const cardH2 = activeL2.offsetHeight || 44;
-      const totalOffsetL3 = offsetL1 + offsetL2;
-      const arrowCenter2 = Math.max(0, totalOffsetL3 + Math.round(cardH2 / 2) - 8);
+    const activeL3 = container.querySelector(`.l3-node[data-id="${activeL3Id}"]`);
+    const activeL4 = container.querySelector(`.l4-node[data-id="${activeL4Id}"]`);
 
-      if (col3List) {
-        col3List.style.marginTop = `${totalOffsetL3}px`;
-      }
-      if (conn2) {
-        conn2.style.marginTop = `${arrowCenter2}px`;
-      }
+    const layoutRect = layout.getBoundingClientRect();
+
+    if (activeL1 && activeL2) {
+      const r1 = activeL1.getBoundingClientRect();
+      const r2 = activeL2.getBoundingClientRect();
+
+      const x1 = Math.round(r1.right - layoutRect.left);
+      const y1 = Math.round((r1.top + r1.bottom) / 2 - layoutRect.top);
+      const x2 = Math.round(r2.left - layoutRect.left);
+      const y2 = Math.round((r2.top + r2.bottom) / 2 - layoutRect.top);
+
+      const dx = x2 - x1;
+      const cx1 = x1 + Math.round(dx * 0.45);
+      const cx2 = x2 - Math.round(dx * 0.45);
+
+      path1.setAttribute('d', `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2 - 4} ${y2}`);
+    } else {
+      path1.setAttribute('d', '');
+    }
+
+    if (isL2Expanded && activeL2 && activeL3) {
+      const r2 = activeL2.getBoundingClientRect();
+      const r3 = activeL3.getBoundingClientRect();
+
+      const x3 = Math.round(r2.right - layoutRect.left);
+      const y3 = Math.round((r2.top + r2.bottom) / 2 - layoutRect.top);
+      const x4 = Math.round(r3.left - layoutRect.left);
+      const y4 = Math.round((r3.top + r3.bottom) / 2 - layoutRect.top);
+
+      const dx2 = x4 - x3;
+      const cx3 = x3 + Math.round(dx2 * 0.45);
+      const cx4 = x4 - Math.round(dx2 * 0.45);
+
+      path2.setAttribute('d', `M ${x3} ${y3} C ${cx3} ${y3}, ${cx4} ${y4}, ${x4 - 4} ${y4}`);
+    } else {
+      path2.setAttribute('d', '');
+    }
+
+    if (isL3Expanded && activeL3 && activeL4 && path3) {
+      const r3 = activeL3.getBoundingClientRect();
+      const r4 = activeL4.getBoundingClientRect();
+
+      const x5 = Math.round(r3.right - layoutRect.left);
+      const y5 = Math.round((r3.top + r3.bottom) / 2 - layoutRect.top);
+      const x6 = Math.round(r4.left - layoutRect.left);
+      const y6 = Math.round((r4.top + r4.bottom) / 2 - layoutRect.top);
+
+      const dx3 = x6 - x5;
+      const cx5 = x5 + Math.round(dx3 * 0.45);
+      const cx6 = x6 - Math.round(dx3 * 0.45);
+
+      path3.setAttribute('d', `M ${x5} ${y5} C ${cx5} ${y5}, ${cx6} ${y6}, ${x6 - 4} ${y6}`);
+    } else if (path3) {
+      path3.setAttribute('d', '');
     }
   }
 
-  window.addEventListener('resize', alignCascadingColumns);
+  window.addEventListener('resize', drawWhyConnectorPaths);
 
-  // Initial render
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.cascade-node') && !e.target.closest('#cascade-hover-popover')) {
+      hideHoverPopup();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideHoverPopup();
+  });
+
   renderView();
 }
 
@@ -438,142 +648,78 @@ export function renderExperienceView(container, experienceData) {
 }
 
 /* ==========================================================================
-   SKILLS & TECHNICAL DOMAINS (Seera Cards with Search + Database Matrix)
+   SKILLS SECTION (Level 3 Only, Minimal Cards, Auto-derived from is_skill)
    ========================================================================== */
-export function createSkillsViewController(domainsData, dbMatrixData = null) {
-  let skillQuery = '';
+export function renderSkillsView(container, data = {}) {
+  // Auto-derive skills from stages where `is_skill === true` (grouping by skill_name/domain)
+  const groupMap = new Map();
+  (data.stages || []).forEach(stage => {
+    (stage.domains || []).forEach(dm => {
+      if (dm.is_skill === true && dm.techs && dm.techs.length > 0) {
+        const domainName = dm.skill_name || dm.title;
+        if (!groupMap.has(domainName)) {
+          groupMap.set(domainName, {
+            domain: domainName,
+            icon: dm.icon || '⚡',
+            techs: []
+          });
+        }
+        const grp = groupMap.get(domainName);
+        dm.techs.forEach(tc => {
+          grp.techs.push({
+            title: tc.title,
+            icon: tc.icon || '⚡'
+          });
+        });
+      }
+    });
+  });
+  const groups = Array.from(groupMap.values());
 
-  function render(container) {
-    const q = skillQuery.trim().toLowerCase();
-    const filtered = domainsData.map((d) => {
-      if (!q) return d;
-      const matchDomain = d.domain.toLowerCase().includes(q) || d.description.toLowerCase().includes(q);
-      const matchingSkills = d.skills.filter((s) => s.toLowerCase().includes(q));
-      if (matchDomain) return d;
-      if (matchingSkills.length > 0) return { ...d, skills: matchingSkills };
-      return null;
-    }).filter(Boolean);
-
-    const cardsHtml = filtered.map((d) => {
-      const chips = d.skills.map((s) => {
-        const isMatch = q && s.toLowerCase().includes(q);
-        const cls = isMatch ? 'skill-pill highlight' : 'skill-pill';
-        return `<span class="${cls}">${esc(s)}</span>`;
-      }).join('');
-
+  const groupsHtml = groups.map(group => {
+    const domainTitle = group.domain || group.domainTitle || '';
+    const domainIcon = group.icon || group.domainIcon || '⚡';
+    const techsHtml = (group.techs || []).map(tc => {
       return `
-        <div class="skill-domain-card">
-          <div class="domain-header">
-            <div class="domain-icon">${esc(d.emoji || '💻')}</div>
-            <div>
-              <h3 class="domain-title">${esc(d.domain)}</h3>
-              <p class="domain-desc">${esc(d.description)}</p>
-            </div>
-          </div>
-          <div class="skill-chips-wrap">
-            ${chips}
-          </div>
+        <div class="skill-l3-card" title="${esc(tc.title)}">
+          <span class="skill-l3-icon">${esc(tc.icon || '⚡')}</span>
+          <span class="skill-l3-title">${esc(tc.title || '')}</span>
         </div>
       `;
     }).join('');
 
-    // Database Architectural Decision Matrix
-    let dbMatrixHtml = '';
-    if (dbMatrixData && dbMatrixData.rows) {
-      const rowsHtml = dbMatrixData.rows.map((row, idx) => {
-        const isMatch = q && (row.requirement.toLowerCase().includes(q) || row.database.toLowerCase().includes(q));
-        const rowCls = isMatch ? 'db-matrix-row search-highlight' : 'db-matrix-row';
-        return `
-          <tr class="${rowCls}" data-idx="${idx}" tabindex="0">
-            <td class="db-col-req">
-              <span class="db-req-title">${esc(row.requirement)}</span>
-            </td>
-            <td class="db-col-db">
-              <span class="db-name-badge">${esc(row.database)}</span>
-              ${row.tag ? `<span class="db-tag-pill">${esc(row.tag)}</span>` : ''}
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      dbMatrixHtml = `
-        <div class="db-matrix-container">
-          <div class="db-matrix-header">
-            <div class="db-matrix-title-block">
-              <div class="db-matrix-eyebrow">
-                <span class="db-pill-label">Architecture Decision Matrix</span>
-                <span class="db-pill-sub">⚡ Hover any row to highlight Requirement &amp; Database</span>
-              </div>
-              <h3 class="db-matrix-heading">${esc(dbMatrixData.sectionTitle || 'Database Selection Matrix')}</h3>
-              <p class="db-matrix-desc">${esc(dbMatrixData.sectionSubtitle || 'Architectural mapping: matching business & performance requirements with the optimal database engine.')}</p>
-            </div>
-          </div>
-
-          <div class="db-matrix-table-wrap">
-            <table class="db-matrix-table" aria-label="Database Architectural Selection Matrix">
-              <thead>
-                <tr>
-                  <th scope="col" class="db-th-req">${esc(dbMatrixData.columns?.col1 || 'Requirement')}</th>
-                  <th scope="col" class="db-th-db">${esc(dbMatrixData.columns?.col2 || 'Database')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHtml}
-              </tbody>
-            </table>
-          </div>
+    return `
+      <div class="skills-domain-card">
+        <div class="skills-domain-header">
+          <span class="skills-domain-icon">${esc(domainIcon)}</span>
+          <h3 class="skills-domain-title">${esc(domainTitle)}</h3>
         </div>
-      `;
-    }
-
-    container.innerHTML = `
-      <div class="skills-controls-row">
-        <div>
-          <h2 class="section-title">Skills &amp; Expertise</h2>
-          <p class="section-subtitle" style="margin-bottom:0;">Organized across ${domainsData.length} core backend engineering domains</p>
-        </div>
-        <div class="skills-search-wrap">
-          <svg class="skills-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <input type="search" id="skills-search-input" class="skills-search-input" placeholder="Filter skills (e.g. Kafka, Redis, Docker)..." value="${esc(skillQuery)}" />
+        <div class="skills-techs-container">
+          ${techsHtml}
         </div>
       </div>
-
-      <div class="skills-grid">
-        ${cardsHtml.length > 0 ? cardsHtml : `<div style="grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--text-muted);">No skills found matching "<strong>${esc(skillQuery)}</strong>".</div>`}
-      </div>
-
-      ${dbMatrixHtml}
     `;
+  }).join('');
 
-    const input = container.querySelector('#skills-search-input');
-    if (input) {
-      input.addEventListener('input', (e) => {
-        skillQuery = e.target.value;
-        const pos = e.target.selectionStart;
-        render(container);
-        const nextInput = container.querySelector('#skills-search-input');
-        if (nextInput) {
-          nextInput.focus();
-          nextInput.setSelectionRange(pos, pos);
-        }
-      });
-    }
+  container.innerHTML = `
+    <div class="section-header-wrap">
+      <h2 class="section-main-title">
+        <span>⚡</span>
+        <span>Technical Skills &amp; Execution Tools</span>
+      </h2>
+      <p class="section-main-sub">Core backend technologies and execution engines (Level 3 Stack)</p>
+    </div>
 
-    // Touch / mobile click pinning
-    const rows = container.querySelectorAll('.db-matrix-row');
-    rows.forEach((r) => {
-      r.addEventListener('click', () => {
-        const wasActive = r.classList.contains('is-pinned');
-        rows.forEach(other => other.classList.remove('is-pinned'));
-        if (!wasActive) r.classList.add('is-pinned');
-      });
-    });
-  }
-
-  return { render };
+    <div class="skills-domain-grid">
+      ${groupsHtml}
+    </div>
+  `;
+}
+// Keep legacy export for backwards-compatibility if needed
+export function createSkillsViewController(domainsData, dbMatrixData = null) {
+  return {
+    render: (container) => renderSkillsView(container, { stages: [] })
+  };
 }
 
 /* ==========================================================================
