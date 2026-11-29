@@ -19,14 +19,16 @@
               "icon": "📶",
               "done": "Captured network event lifecycles, billing mediation, and customer provisioning flows across British Telecom systems.",
               "knowledge": "Learned end-to-end telecom operational realities and regulatory data retention compliance.",
-              "impact": "Delivered domain-aligned backend microservices adopted across multiple internal operational teams."
+              "impact": "Delivered domain-aligned backend microservices adopted across multiple internal operational teams.",
+              "subtechs": []
             },
             {
               "title": "SLA & Alert Boundaries",
               "icon": "⏱️",
               "done": "Defined strict p95 and p99 latency thresholds alongside maximum allowable downtime metrics for telecom APIs.",
               "knowledge": "Understood business consequences of breached SLAs and how to set proactive warning thresholds before outages occur.",
-              "impact": "Maintained 99.9% uptime compliance across mission-critical customer-facing endpoints."
+              "impact": "Maintained 99.9% uptime compliance across mission-critical customer-facing endpoints.",
+              "subtechs": []
             }
           ],
           "is_skill": false
@@ -40,112 +42,128 @@
               "icon": "🌐",
               "done": "Configured DNS routing policies, geo-routing, and health-check failover to route client requests from domain names to edge and ingress infrastructure.",
               "knowledge": "DNS resolution lifecycles, TTL propagation dynamics, Anycast BGP routing, and minimizing DNS failover lag during edge outages.",
-              "impact": "Zero edge downtime during network maintenance and reduced initial connection setup latency for global telecom traffic."
+              "impact": "Zero edge downtime during network maintenance and reduced initial connection setup latency for global telecom traffic.",
+              "subtechs": []
             },
             {
               "title": "2. Load Balancing",
               "icon": "⚖️",
               "done": "Deployed Layer 4 (TCP) and Layer 7 (HTTP) load balancers distributing ingress traffic across auto-scaled microservice instances across availability zones.",
               "knowledge": "Load balancing algorithms (Round Robin, Least Connections, IP Hash), SSL/TLS offloading, sticky sessions, and proactive health checks.",
-              "impact": "Eliminated node hotspots and enabled zero-downtime rolling service deployments across active clusters."
+              "impact": "Eliminated node hotspots and enabled zero-downtime rolling service deployments across active clusters.",
+              "subtechs": []
             },
             {
               "title": "3. CDNs",
               "icon": "⚡",
               "done": "Implemented CDN edge caching rules to serve static assets, schema definitions, and public telemetry datasets from points of presence close to users.",
               "knowledge": "Cache-Control header tuning, edge invalidation strategies, origin shield patterns, and stale-while-revalidate execution.",
-              "impact": "Offloaded 85%+ of repetitive static traffic from core origin servers and reduced client page/asset load times to sub-second."
+              "impact": "Offloaded 85%+ of repetitive static traffic from core origin servers and reduced client page/asset load times to sub-second.",
+              "subtechs": []
             },
             {
               "title": "4. Caching",
               "icon": "🚀",
               "done": "Architected dedicated read/write caching tiers between ingress API gateways/services and origin persistent databases.",
               "knowledge": "Cache sizing, cache-aside vs. write-through/write-behind topologies, cache stampede prevention, and cold-start protection.",
-              "impact": "Reduced database query pressure by 75% and dropped p95 read latency from 180ms to sub-15ms for high-frequency operations."
+              "impact": "Reduced database query pressure by 75% and dropped p95 read latency from 180ms to sub-15ms for high-frequency operations.",
+              "subtechs": []
             },
             {
               "title": "5. Rate Limiting",
               "icon": "🛡️",
               "done": "Enforced gateway-level and edge rate limiting to throttle incoming traffic spikes and protect downstream telecom services from resource starvation.",
               "knowledge": "Token Bucket, Leaky Bucket, and Sliding Window Log algorithms, IP/Token-based quotas, and HTTP 429 Retry-After handling.",
-              "impact": "Shielded downstream microservices during sudden 10× traffic bursts with zero cascading service degradation."
+              "impact": "Shielded downstream microservices during sudden 10× traffic bursts with zero cascading service degradation.",
+              "subtechs": []
             },
             {
               "title": "6. Horizontal Scaling",
               "icon": "📈",
               "done": "Designed completely stateless microservice architectures enabling elastic horizontal scaling across container pods and worker instances.",
               "knowledge": "Stateless application principles, externalizing session state, graceful shutdown handling, and database connection pooling under auto-scaling.",
-              "impact": "Smoothly scaled service capacity from 3 pods to 30 pods during heavy billing cycles without manual operator intervention."
+              "impact": "Smoothly scaled service capacity from 3 pods to 30 pods during heavy billing cycles without manual operator intervention.",
+              "subtechs": []
             },
             {
               "title": "7. SQL vs NoSQL",
               "icon": "🗄️",
               "done": "Defined architectural storage criteria selecting PostgreSQL for strict relational ACID billing and MongoDB/ClickHouse for document/columnar time-series workloads.",
               "knowledge": "Workload access patterns, schema evolution flexibility, relational joins vs. denormalization, and write-amplification trade-offs.",
-              "impact": "100% financial transaction accuracy in SQL alongside sub-second OLAP aggregation over billions of rows in NoSQL/columnar stores."
+              "impact": "100% financial transaction accuracy in SQL alongside sub-second OLAP aggregation over billions of rows in NoSQL/columnar stores.",
+              "subtechs": []
             },
             {
               "title": "8. Replication",
               "icon": "🔄",
               "done": "Configured primary-replica database replication for read scalability and multi-availability-zone standby nodes for disaster recovery.",
               "knowledge": "Synchronous vs. asynchronous replication, replication lag monitoring, read-your-own-writes consistency guarantees, and failover promotion.",
-              "impact": "5× read throughput scalability and high availability with automated replica promotion during node failures."
+              "impact": "5× read throughput scalability and high availability with automated replica promotion during node failures.",
+              "subtechs": []
             },
             {
               "title": "9. Sharding",
               "icon": "🧩",
               "done": "Architected horizontal data sharding strategies partitioning massive telecom subscriber datasets across independent database nodes.",
               "knowledge": "Sharding key selection, cross-shard query minimization, data re-balancing, and avoiding partition hotspotting.",
-              "impact": "Prevented single-node storage limits and sustained linear throughput scaling past tens of millions of telecom subscribers."
+              "impact": "Prevented single-node storage limits and sustained linear throughput scaling past tens of millions of telecom subscribers.",
+              "subtechs": []
             },
             {
               "title": "10. Consistent Hashing",
               "icon": "🎯",
               "done": "Designed consistent hashing ring topologies with virtual nodes for distributed cache tiers and partition routing algorithms.",
               "knowledge": "Virtual node distribution, minimizing key remapping churn (only K/N keys moved) when nodes join or leave a cluster.",
-              "impact": "Prevented catastrophic cache stampedes and massive data re-syncing when cluster worker nodes were added or removed."
+              "impact": "Prevented catastrophic cache stampedes and massive data re-syncing when cluster worker nodes were added or removed.",
+              "subtechs": []
             },
             {
               "title": "11. CAP Theorem",
               "icon": "⚖️",
               "done": "Engineered system boundaries balancing Consistency, Availability, and Partition Tolerance (CP for billing transactions, AP for telemetry feeds).",
               "knowledge": "PACELC theorem, distributed failure modes, network split realities, and trade-off decisions aligned with business cost of stale reads vs. downtime.",
-              "impact": "Zero ledger state corruptions during network blips while maintaining 99.99% uptime for continuous streaming ingestion."
+              "impact": "Zero ledger state corruptions during network blips while maintaining 99.99% uptime for continuous streaming ingestion.",
+              "subtechs": []
             },
             {
               "title": "12. Eventual Consistency",
               "icon": "⏳",
               "done": "Implemented asynchronous distributed data convergence where secondary replicas converge to true state via background Kafka event streams.",
               "knowledge": "Conflict resolution mechanisms, Last-Write-Wins, version vectors, and designing resilient UI workflows tolerant of brief replica lag.",
-              "impact": "Unlocked ultra-low write latencies by removing synchronous distributed two-phase commit database locks."
+              "impact": "Unlocked ultra-low write latencies by removing synchronous distributed two-phase commit database locks.",
+              "subtechs": []
             },
             {
               "title": "13. Consensus",
               "icon": "🤝",
               "done": "Leveraged consensus protocols (Raft / ClickHouse Keeper / ZooKeeper) for distributed cluster coordination, metadata synchronization, and leader election.",
               "knowledge": "Quorum math (Q = N/2 + 1), leader lease heartbeats, distributed log replication, and split-brain mitigation.",
-              "impact": "Guaranteed strict cluster agreement and zero split-brain corruptions across distributed database and streaming clusters."
+              "impact": "Guaranteed strict cluster agreement and zero split-brain corruptions across distributed database and streaming clusters.",
+              "subtechs": []
             },
             {
               "title": "14. Message Queues",
               "icon": "📬",
               "done": "Built decoupled producer-consumer architectures utilizing Apache Kafka topics for asynchronous message buffering between ingress services and worker fleets.",
               "knowledge": "Topic partitioning, producer acknowledgment modes (acks=all), consumer offset commits, backpressure mitigation, and Dead Letter Queues.",
-              "impact": "Absorbed sudden multi-thousand event traffic spikes without message loss, insulating backend processing workers."
+              "impact": "Absorbed sudden multi-thousand event traffic spikes without message loss, insulating backend processing workers.",
+              "subtechs": []
             },
             {
               "title": "15. Microservices",
               "icon": "🏗️",
               "done": "Decomposed monolithic telecom systems into independently deployable, domain-driven Spring Boot microservices communicating via REST and Kafka.",
               "knowledge": "Domain-Driven Design (bounded contexts), microservice API contract management, decentralized data management, and CI/CD autonomy.",
-              "impact": "Cut release delivery cycles from monthly monolith rollouts down to weekly independent zero-downtime microservice deployments."
+              "impact": "Cut release delivery cycles from monthly monolith rollouts down to weekly independent zero-downtime microservice deployments.",
+              "subtechs": []
             },
             {
               "title": "16. Observability",
               "icon": "🔍",
               "done": "Constructed an integrated full-stack observability mesh unifying Prometheus metrics, ELK distributed log tracing, and Grafana telemetry dashboards.",
               "knowledge": "Distributed tracing with trace/span correlation IDs, four golden signals (Latency, Traffic, Errors, Saturation), and actionable alerting.",
-              "impact": "Reduced Mean Time to Detect (MTTD) from hours to under 3 minutes across complex distributed microservice call graphs."
+              "impact": "Reduced Mean Time to Detect (MTTD) from hours to under 3 minutes across complex distributed microservice call graphs.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
@@ -160,42 +178,48 @@
               "icon": "⚡",
               "done": "Implemented concrete cache eviction policies (LRU/LFU), explicit TTL expirations, and cache-aside/write-through mechanics in Redis & Caffeine.",
               "knowledge": "Cache stampede protection via mutex locking (single-flight execution), key collision prevention, and serialization overhead tuning.",
-              "impact": "Achieved 99.2% cache hit rates on critical customer lookup endpoints and prevented thundering herd outages."
+              "impact": "Achieved 99.2% cache hit rates on critical customer lookup endpoints and prevented thundering herd outages.",
+              "subtechs": []
             },
             {
               "title": "2. Rate Limiting (Algorithms)",
               "icon": "⏱️",
               "done": "Coded custom Token Bucket and Sliding Window rate limiting filters inside Spring Boot services backed by atomic Redis Lua scripts.",
               "knowledge": "Atomic script execution, memory efficiency of sliding window logs, token bucket replenishment rate math, and concurrency safety.",
-              "impact": "Accurately throttled abusive client spikes at the service filter level with sub-millisecond overhead."
+              "impact": "Accurately throttled abusive client spikes at the service filter level with sub-millisecond overhead.",
+              "subtechs": []
             },
             {
               "title": "3. Indexing",
               "icon": "📑",
               "done": "Designed composite, covering, and partial B-Tree indexes in PostgreSQL and sorting keys in ClickHouse, analyzing EXPLAIN ANALYZE query plans.",
               "knowledge": "Index selectivity, left-most prefix rules, index-only scans, avoiding sequential scans, and balancing write-amplification penalties.",
-              "impact": "Slashed critical analytical query latencies from 6.4 seconds down to 38 milliseconds on tables with 10M+ rows."
+              "impact": "Slashed critical analytical query latencies from 6.4 seconds down to 38 milliseconds on tables with 10M+ rows.",
+              "subtechs": []
             },
             {
               "title": "4. ACID Transactions",
               "icon": "🔒",
               "done": "Engineered strict transactional boundaries using Spring @Transactional, explicit database isolation levels, and pessimistic/optimistic locking (@Version).",
               "knowledge": "Dirty reads, non-repeatable reads, phantom reads, MVCC transaction visibility, and deterministic lock acquisition ordering to avoid deadlocks.",
-              "impact": "Zero balance inconsistencies, double-spending errors, or lost updates across multi-threaded telecom billing operations."
+              "impact": "Zero balance inconsistencies, double-spending errors, or lost updates across multi-threaded telecom billing operations.",
+              "subtechs": []
             },
             {
               "title": "5. Idempotency",
               "icon": "🔁",
               "done": "Implemented distributed idempotency keys with unique database constraints and atomic Redis locks to ensure safe retry handling across API endpoints and consumers.",
               "knowledge": "At-least-once message delivery realities, idempotency key TTL lifecycles, and atomic check-then-set deduplication patterns.",
-              "impact": "100% protection against duplicate order creation and duplicate billing charges during network retry storms."
+              "impact": "100% protection against duplicate order creation and duplicate billing charges during network retry storms.",
+              "subtechs": []
             },
             {
               "title": "6. Circuit Breakers",
               "icon": "🔌",
               "done": "Configured Resilience4j circuit breakers with sliding window failure rate monitoring, automatic state transitions, and graceful fallback methods.",
               "knowledge": "State machine mechanics (CLOSED, OPEN, HALF_OPEN), slow-call thresholds, bulkhead thread isolation, and fail-safe fallback responses.",
-              "impact": "Prevented downstream third-party telecom latency spikes from exhausting backend thread pools and causing cascading system outages."
+              "impact": "Prevented downstream third-party telecom latency spikes from exhausting backend thread pools and causing cascading system outages.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
@@ -218,14 +242,16 @@
               "icon": "☕",
               "done": "Designed and coded production microservices from scratch for major UK telecom clients (BT Group and 3UK).",
               "knowledge": "Mastered auto-configuration, Spring Security, JPA/Hibernate, REST API design, and distributed transaction handling.",
-              "impact": "Accelerated feature delivery on tight sprint deadlines and comfortably supported 10× platform growth."
+              "impact": "Accelerated feature delivery on tight sprint deadlines and comfortably supported 10× platform growth.",
+              "subtechs": []
             },
             {
               "title": "Core Java & JVM Internals",
               "icon": "⚙️",
               "done": "Built foundational backend services, standalone batch tools, and socket processors using pure Core Java before touching heavy frameworks.",
               "knowledge": "Deep understanding of JVM internals, multithreading, memory management, garbage collection, and how Java executes without framework magic.",
-              "impact": "Delivered stable, low-overhead core services and strong debugging capability down to the thread and memory level during production incidents."
+              "impact": "Delivered stable, low-overhead core services and strong debugging capability down to the thread and memory level during production incidents.",
+              "subtechs": []
             }
           ]
         },
@@ -238,14 +264,16 @@
               "icon": "🔀",
               "done": "Implemented orchestrator services to coordinate multi-service transactions with compensating rollback actions on failures.",
               "knowledge": "Learned how to guarantee data reliability in distributed microservices without distributed database locks.",
-              "impact": "Zero corrupted or half-processed customer transaction states across multi-service calls."
+              "impact": "Zero corrupted or half-processed customer transaction states across multi-service calls.",
+              "subtechs": []
             },
             {
               "title": "Factory, Adapter & Singleton",
               "icon": "🧩",
               "done": "Applied Gang of Four patterns to decouple external telecom vendor protocols into standard internal data contracts.",
               "knowledge": "Writing code open for extension but closed for modification, preventing brittle copy-pasting.",
-              "impact": "Adding a new telecom vendor or format integration takes 2 days instead of rewriting existing code."
+              "impact": "Adding a new telecom vendor or format integration takes 2 days instead of rewriting existing code.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
@@ -260,14 +288,16 @@
               "icon": "🏆",
               "done": "Consistently solved 469+ LeetCode problems covering Arrays, HashMaps, Trees, Graphs, Heap, and Dynamic Programming.",
               "knowledge": "Fast algorithmic problem decomposition, selecting optimal data structures for lookup, insertion, and traversal.",
-              "impact": "I write clean, efficient production code on the first attempt without performance bottlenecks."
+              "impact": "I write clean, efficient production code on the first attempt without performance bottlenecks.",
+              "subtechs": []
             },
             {
               "title": "Time & Space Optimization",
               "icon": "⏱️",
               "done": "Profiled memory allocation and collection lookups in critical API paths to optimize performance.",
               "knowledge": "Replacing nested loop lookups with HashMap/HashSet lookups (O(1)), streaming pipelines, and memory footprint management.",
-              "impact": "Cut processing latency by 60% on heavy multi-thousand row batch lookups."
+              "impact": "Cut processing latency by 60% on heavy multi-thousand row batch lookups.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
@@ -290,7 +320,8 @@
               "icon": "🐘",
               "done": "Designed normalized relational schemas, managed complex multi-table joins, and enforced strict ACID transaction boundaries for mission-critical telecom billing.",
               "knowledge": "Deep mastery of MVCC internals, B-Tree query execution analysis with EXPLAIN ANALYZE, WAL mechanics, table partitioning, and connection pooling tuning via HikariCP.",
-              "impact": "100% financial and billing audit accuracy with zero concurrency race conditions or corrupted balances."
+              "impact": "100% financial and billing audit accuracy with zero concurrency race conditions or corrupted balances.",
+              "subtechs": []
             }
           ]
         },
@@ -305,7 +336,8 @@
               "icon": "🍃",
               "done": "Modeled polymorphic and rapidly evolving document structures for heterogeneous network equipment configs, customer profiles, and session payloads.",
               "knowledge": "Document validation rules, compound indexes, aggregation pipelines, replica set failover mechanics, and read concern / write concern trade-offs.",
-              "impact": "Enabled agile feature rollout for new network hardware types without needing disruptive database schema migration scripts."
+              "impact": "Enabled agile feature rollout for new network hardware types without needing disruptive database schema migration scripts.",
+              "subtechs": []
             }
           ]
         },
@@ -320,7 +352,8 @@
               "icon": "⚡",
               "done": "Implemented ultra-fast in-memory caching for active subscriber sessions, auth tokens, rate limit counters, and hot operational lookups.",
               "knowledge": "In-memory data structures (Hashes, Sets, Sorted Sets), Lua scripting for atomic execution, LRU/LFU eviction policies, persistence (RDB/AOF), and cache stampede guards.",
-              "impact": "Delivered sub-millisecond (p99 < 2ms) data retrieval speed and offloaded 80%+ read load from underlying persistent databases."
+              "impact": "Delivered sub-millisecond (p99 < 2ms) data retrieval speed and offloaded 80%+ read load from underlying persistent databases.",
+              "subtechs": []
             }
           ]
         },
@@ -335,7 +368,8 @@
               "icon": "🌪️",
               "done": "Architected high-throughput write-optimized data stores for streaming network CDR logs and high-velocity device heartbeat telemetry.",
               "knowledge": "Masterless ring topology, peer-to-peer gossip protocol, partition key vs. clustering key design, LSM-tree storage engine, and tunable consistency levels (ONE, QUORUM, ALL).",
-              "impact": "Absorbed continuous heavy write bursts with zero write bottlenecks and guaranteed linear write scaling across multi-node clusters."
+              "impact": "Absorbed continuous heavy write bursts with zero write bottlenecks and guaranteed linear write scaling across multi-node clusters.",
+              "subtechs": []
             }
           ]
         },
@@ -350,7 +384,8 @@
               "icon": "🔍",
               "done": "Constructed full-text search and analytical log indexing clusters supporting multi-attribute filtering over millions of audit logs and service traces.",
               "knowledge": "Inverted index internals, analyzer/tokenizer pipelines, shard allocation, index lifecycle management (ILM), and DSL query aggregation tuning.",
-              "impact": "Reduced complex multi-condition operational log search times from minutes to sub-second responses across distributed teams."
+              "impact": "Reduced complex multi-condition operational log search times from minutes to sub-second responses across distributed teams.",
+              "subtechs": []
             }
           ]
         },
@@ -365,7 +400,8 @@
               "icon": "🕸️",
               "done": "Modeled complex network topology graphs, dependency maps, and inter-connected fiber/tower telecom node relationships.",
               "knowledge": "Index-free adjacency, Cypher query optimization, graph traversal algorithms (shortest path, Dijkstra), and property graph data modeling.",
-              "impact": "Eliminated costly recursive relational self-joins, executing deep multi-hop dependency traversals in milliseconds."
+              "impact": "Eliminated costly recursive relational self-joins, executing deep multi-hop dependency traversals in milliseconds.",
+              "subtechs": []
             }
           ]
         },
@@ -380,7 +416,8 @@
               "icon": "📈",
               "done": "Built and managed high-volume time-series telemetry ingestion engines creating ReplicatedMergeTree & ReplicatedReplacingMergeTree tables for massive scale (Penan's primary production stack).",
               "knowledge": "Deep columnar storage mechanics, vector execution, sorting key and primary key design, partitioning strategies, sharding with distributed tables, and ClickHouse Keeper replication.",
-              "impact": "Achieved sub-second analytical aggregations across billions of real-time rows, cutting storage costs by 70% through native LZ4/ZSTD column compression."
+              "impact": "Achieved sub-second analytical aggregations across billions of real-time rows, cutting storage costs by 70% through native LZ4/ZSTD column compression.",
+              "subtechs": []
             }
           ]
         }
@@ -401,21 +438,24 @@
               "icon": "🌊",
               "done": "Built high-throughput event publishers and consumers streaming real-time network events, billing alerts, and operational telemetry.",
               "knowledge": "Kafka partition strategies, consumer group rebalancing, commit offset semantics (at-least-once), and backpressure mitigation.",
-              "impact": "Processed hundreds of thousands of events daily with zero data loss and sub-second end-to-end delivery."
+              "impact": "Processed hundreds of thousands of events daily with zero data loss and sub-second end-to-end delivery.",
+              "subtechs": []
             },
             {
               "title": "Kafka Streams & Stateful Processing",
               "icon": "⚡",
               "done": "Developed stream processing pipelines performing real-time windowing, stream-table joins (KStream / KTable), and data transformations.",
               "knowledge": "RocksDB local state store internals, changelog topics, tumbling/sliding windows, and exactly-once processing (EOS).",
-              "impact": "Replaced heavy recurring batch jobs with instant, continuous sub-second stream aggregations."
+              "impact": "Replaced heavy recurring batch jobs with instant, continuous sub-second stream aggregations.",
+              "subtechs": []
             },
             {
               "title": "Dead Letter Queues & Retry Topics",
               "icon": "🛡️",
               "done": "Implemented non-blocking retry topics and Dead Letter Queues (DLQ) in Spring Kafka for poisonous payloads and network timeouts.",
               "knowledge": "Exponential backoff retry algorithms, poison pill isolation, and alerting hooks for unprocessable message triage.",
-              "impact": "Prevented single malformed message from blocking consumer partitions, maintaining 100% pipeline flow."
+              "impact": "Prevented single malformed message from blocking consumer partitions, maintaining 100% pipeline flow.",
+              "subtechs": []
             }
           ]
         }
@@ -434,7 +474,8 @@
               "icon": "🎯",
               "done": "Built automated unit and slice tests verifying service logic, boundary conditions, and error handlers.",
               "knowledge": "Mocking HTTP clients, database repositories, Kafka producers, and testing transactional rollbacks.",
-              "impact": "Caught regressions immediately in local dev and CI before code could ever be merged."
+              "impact": "Caught regressions immediately in local dev and CI before code could ever be merged.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
@@ -449,7 +490,8 @@
               "icon": "🛡️",
               "done": "Enforced zero blocker / critical bugs and zero high-severity third-party dependencies before build promotion.",
               "knowledge": "Interpreting static analysis security rules, dependency vulnerability patching, and code smell remediation.",
-              "impact": "Clean, audit-ready codebases meeting strict British Telecom security guidelines."
+              "impact": "Clean, audit-ready codebases meeting strict British Telecom security guidelines.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
@@ -464,7 +506,8 @@
               "icon": "✅",
               "done": "Configured build gates to fail if instruction or branch coverage drops below agreed project thresholds.",
               "knowledge": "Measuring line vs branch coverage, configuring Checkstyle XML rule definitions, and team linting.",
-              "impact": "Eliminated code style arguments in pull requests and ensured continuous test coverage."
+              "impact": "Eliminated code style arguments in pull requests and ensured continuous test coverage.",
+              "subtechs": []
             }
           ],
           "is_skill": false
@@ -484,7 +527,8 @@
               "icon": "🏛️",
               "done": "Managed private Maven artifact repositories, publishing versioned JARs for cross-service consumption.",
               "knowledge": "Snapshot vs release repositories, Maven settings security, and dependency caching proxies.",
-              "impact": "Clean dependency management across multiple telecom microservices without version conflicts."
+              "impact": "Clean dependency management across multiple telecom microservices without version conflicts.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
@@ -499,14 +543,16 @@
               "icon": "🔧",
               "done": "Set up automated multi-stage pipelines triggering on Git merges to build, test, package, and deploy artifacts.",
               "knowledge": "Pipeline as Code, artifact archiving, environmental promotion, and rollback automation.",
-              "impact": "Shortened release deployment cycles from hours to minutes with complete auditability."
+              "impact": "Shortened release deployment cycles from hours to minutes with complete auditability.",
+              "subtechs": []
             },
             {
               "title": "Ansible & OpenAPI / Swagger Specs",
               "icon": "📄",
               "done": "Automated server configuration provisioning with Ansible playbooks and documented all REST endpoints with Swagger / OpenAPI 3.",
               "knowledge": "Infrastructure-as-code principles and interactive API contract documentation for frontend / client consumers.",
-              "impact": "Sped up partner team integrations and made API testing self-service."
+              "impact": "Sped up partner team integrations and made API testing self-service.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
@@ -527,7 +573,8 @@
               "icon": "🐳",
               "done": "Built lean multi-stage Docker images running on non-root users, orchestrated on Kubernetes pods.",
               "knowledge": "Pod resource requests/limits, horizontal pod autoscaling (HPA), rolling update configurations, and secret mounts.",
-              "impact": "Predictable memory usage and zero-downtime application updates during production hours."
+              "impact": "Predictable memory usage and zero-downtime application updates during production hours.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
@@ -542,7 +589,8 @@
               "icon": "📊",
               "done": "Created operational dashboards graphing throughput, p99 latency, JVM GC pauses, and configured centralized Logstash filters.",
               "knowledge": "Structured JSON logging with correlation IDs, tracing distributed calls across microservices in Kibana.",
-              "impact": "Root-cause identification in minutes during production triage instead of grepping server log files."
+              "impact": "Root-cause identification in minutes during production triage instead of grepping server log files.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
@@ -557,7 +605,8 @@
               "icon": "⚡",
               "done": "Implemented an Alerting module in Spring Boot: all backend apps push telemetry events to Kafka, and the alerting app automatically dispatches Emails, creates JIRA tickets, and posts to Microsoft Teams channels.",
               "knowledge": "Mastered Kafka consumer groups, event pub/sub, alert throttling (preventing spam of duplicate alerts), and webhook integrations.",
-              "impact": "Quick identification of critical data loss, missing files, slow data ingestion, or sudden volume drops (<20% of baseline regular volume) before clients notice."
+              "impact": "Quick identification of critical data loss, missing files, slow data ingestion, or sudden volume drops (<20% of baseline regular volume) before clients notice.",
+              "subtechs": []
             }
           ],
           "is_skill": true,
