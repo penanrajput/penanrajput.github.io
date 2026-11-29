@@ -28,7 +28,8 @@
               "knowledge": "Understood business consequences of breached SLAs and how to set proactive warning thresholds before outages occur.",
               "impact": "Maintained 99.9% uptime compliance across mission-critical customer-facing endpoints."
             }
-          ]
+          ],
+          "is_skill": false
         },
         {
           "title": "HLD",
@@ -146,7 +147,9 @@
               "knowledge": "Distributed tracing with trace/span correlation IDs, four golden signals (Latency, Traffic, Errors, Saturation), and actionable alerting.",
               "impact": "Reduced Mean Time to Detect (MTTD) from hours to under 3 minutes across complex distributed microservice call graphs."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "High-Level Design (HLD)"
         },
         {
           "title": "LLD",
@@ -194,7 +197,9 @@
               "knowledge": "State machine mechanics (CLOSED, OPEN, HALF_OPEN), slow-call thresholds, bulkhead thread isolation, and fail-safe fallback responses.",
               "impact": "Prevented downstream third-party telecom latency spikes from exhausting backend thread pools and causing cascading system outages."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Low-Level Design (LLD)"
         }
       ]
     },
@@ -220,7 +225,9 @@
               "knowledge": "Deep understanding of JVM internals, multithreading, memory management, garbage collection, and how Java executes without framework magic.",
               "impact": "Delivered stable, low-overhead core services and strong debugging capability down to the thread and memory level during production incidents."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Spring Boot & Framework Core"
         },
         {
           "title": "Distributed Design Patterns",
@@ -240,7 +247,9 @@
               "knowledge": "Writing code open for extension but closed for modification, preventing brittle copy-pasting.",
               "impact": "Adding a new telecom vendor or format integration takes 2 days instead of rewriting existing code."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Distributed Design Patterns"
         },
         {
           "title": "Algorithmic Problem Solving",
@@ -260,7 +269,9 @@
               "knowledge": "Replacing nested loop lookups with HashMap/HashSet lookups (O(1)), streaming pipelines, and memory footprint management.",
               "impact": "Cut processing latency by 60% on heavy multi-thousand row batch lookups."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Algorithmic Problem Solving (DSA)"
         }
       ]
     },
@@ -286,7 +297,9 @@
               "knowledge": "Index tuning, query optimization, foreign key integrity, and document schema evolution.",
               "impact": "Rock-solid data integrity for core customer accounts and fast schema iteration for unstructured configs."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Databases & Storage Selection"
         },
         {
           "title": "In-Memory Caching Tier",
@@ -299,7 +312,9 @@
               "knowledge": "Setting sensible TTLs, LRU eviction policies, key serialization, and avoiding cache thundering herds during spikes.",
               "impact": "Brought data retrieval speed up by 90% and took massive read pressure off our primary databases."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "In-Memory Caching & Performance"
         },
         {
           "title": "Distributed Event Streaming",
@@ -312,7 +327,9 @@
               "knowledge": "Kafka consumer groups, topic partitioning, manual offset management, and idempotent consumer design.",
               "impact": "High-throughput asynchronous event handling with zero message loss and complete decoupling between microservices."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Distributed Event Streaming"
         }
       ]
     },
@@ -331,7 +348,9 @@
               "knowledge": "Mocking HTTP clients, database repositories, Kafka producers, and testing transactional rollbacks.",
               "impact": "Caught regressions immediately in local dev and CI before code could ever be merged."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Testing & Quality Gates"
         },
         {
           "title": "Static Analysis & Security Scanning",
@@ -344,7 +363,9 @@
               "knowledge": "Interpreting static analysis security rules, dependency vulnerability patching, and code smell remediation.",
               "impact": "Clean, audit-ready codebases meeting strict British Telecom security guidelines."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Code Quality & Security Scanning"
         },
         {
           "title": "Coverage & Code Standards",
@@ -357,7 +378,8 @@
               "knowledge": "Measuring line vs branch coverage, configuring Checkstyle XML rule definitions, and team linting.",
               "impact": "Eliminated code style arguments in pull requests and ensured continuous test coverage."
             }
-          ]
+          ],
+          "is_skill": false
         }
       ]
     },
@@ -376,7 +398,9 @@
               "knowledge": "Snapshot vs release repositories, Maven settings security, and dependency caching proxies.",
               "impact": "Clean dependency management across multiple telecom microservices without version conflicts."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Build & Artifact Governance"
         },
         {
           "title": "Automated Release Pipelines",
@@ -396,7 +420,9 @@
               "knowledge": "Infrastructure-as-code principles and interactive API contract documentation for frontend / client consumers.",
               "impact": "Sped up partner team integrations and made API testing self-service."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "CI/CD & DevOps Automation"
         }
       ]
     },
@@ -415,7 +441,9 @@
               "knowledge": "Pod resource requests/limits, horizontal pod autoscaling (HPA), rolling update configurations, and secret mounts.",
               "impact": "Predictable memory usage and zero-downtime application updates during production hours."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Containers & Orchestration"
         },
         {
           "title": "Full-Stack Production Observability",
@@ -428,7 +456,9 @@
               "knowledge": "Structured JSON logging with correlation IDs, tracing distributed calls across microservices in Kibana.",
               "impact": "Root-cause identification in minutes during production triage instead of grepping server log files."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Observability & Telemetry"
         },
         {
           "title": "Automated Production Incident Alerting",
@@ -441,7 +471,9 @@
               "knowledge": "Mastered Kafka consumer groups, event pub/sub, alert throttling (preventing spam of duplicate alerts), and webhook integrations.",
               "impact": "Quick identification of critical data loss, missing files, slow data ingestion, or sudden volume drops (<20% of baseline regular volume) before clients notice."
             }
-          ]
+          ],
+          "is_skill": true,
+          "skill_name": "Incident Alerting & Operations"
         }
       ]
     }
