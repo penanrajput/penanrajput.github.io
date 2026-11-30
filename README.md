@@ -1,6 +1,6 @@
 # Penan Rajput — Senior Java Spring Boot Backend Developer Portfolio
 
-Static, 100% client-side portfolio built with Vanilla HTML5, CSS3, and ES Modules for GitHub Pages (`https://penanrajput.github.io/resume-site/`).
+Static, 100% client-side portfolio built with Vanilla HTML5, CSS3, and ES Modules for GitHub Pages (`https://penanrajput.github.io/`).
 
 ## Highlights & Features
 - **Hero Profile & KPI Counter Bar**: Candidate details, contact chips (Email, Phone, LinkedIn, GitHub, LeetCode 469 Solved, GeeksforGeeks), Download Resume CTA, and core KPI metrics (4.8+ Years Telecom Backend, 30% Faster APIs, 469 Solved, 5x Awards).
